@@ -6,7 +6,7 @@ import "time"
 const MaxCommandLine = 512
 
 // MaxTextLine is the longest line of message text, CRLF included. RFC 5321 allows 1000; real mail breaks that, so
-// Orbit takes 4 KB.
+// Nook takes 4 KB.
 const MaxTextLine = 4096
 
 // TarpitDelay is the pause before each refused recipient answer, so address guessing is slow.

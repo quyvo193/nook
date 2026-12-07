@@ -17,7 +17,7 @@ import (
 // MaxTeams is the most teams one scan lists.
 const MaxTeams = 1_000
 
-// Team is LinearImportTeam: a Linear team in the scan tree; importing it makes one Orbit project.
+// Team is LinearImportTeam: a Linear team in the scan tree; importing it makes one Nook project.
 type Team struct {
 	// ID is what team_ids takes to import this team.
 	ID string `json:"id"`

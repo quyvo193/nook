@@ -1,5 +1,5 @@
 // Package oauth is the OAuth 2 authorization code flow (with S256 PKCE) that MCP clients use to get a
-// token for Orbit's MCP resource. Clients, requests, grants and tokens keep the rows of Orbit 0.5.1: secrets are stored as
+// token for Nook's MCP resource. Clients, requests, grants and tokens keep the rows of Nook 0.5.1: secrets are stored as
 // their SHA-256, the PKCE challenge as oxide-auth's private value (challenge + "S").
 package oauth
 

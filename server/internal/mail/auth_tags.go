@@ -9,7 +9,7 @@ import (
 	"unicode/utf8"
 )
 
-// maErr is one variant of mail-auth's `Error` (DNS, DKIM and crypto errors flattened). Orbit only keeps verdicts, so
+// maErr is one variant of mail-auth's `Error` (DNS, DKIM and crypto errors flattened). Nook only keeps verdicts, so
 // the variants matter for how they map to results, not for their text.
 type maErr int
 
@@ -317,7 +317,7 @@ outer:
 	return lowerString(lossyString(tag))
 }
 
-// skipThroughSemicolon is `headers_qp` and `ignore` for values Orbit does not use: both stop after the first `;`.
+// skipThroughSemicolon is `headers_qp` and `ignore` for values Nook does not use: both stop after the first `;`.
 func (t *tagIter) skipThroughSemicolon() {
 	_, t.b = splitTagValue(t.b)
 }

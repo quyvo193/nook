@@ -50,6 +50,6 @@ export function finishResult(code: string | undefined): ConnectResult {
 export const CONNECT_MESSAGES: Record<ConnectResult, string> = {
   connected: 'GitHub connected',
   failed: 'Could not connect GitHub. Try again.',
-  taken: 'This GitHub account is already connected to another Orbit user.',
+  taken: 'This GitHub account is already connected to another Nook user.',
   mismatch: 'Another member started this GitHub connection. Connect from your own Account settings.',
 }

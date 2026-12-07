@@ -266,12 +266,12 @@ func chatFailure(err error) error {
 		errors.As(err, &tooLong) || slices.ContainsFunc([]error{chat.ErrNotFound, chat.ErrEmojiNameTaken,
 		chat.ErrEmojiLimit, chat.ErrStickerNameTaken, chat.ErrStickerLimit},
 		func(known error) bool { return errors.Is(err, known) }) {
-		return taskimport.ItemFailure("Orbit refused the channel: " + err.Error() + ".")
+		return taskimport.ItemFailure("Nook refused the channel: " + err.Error() + ".")
 	}
 	return taskimport.TransientFailure("database error: " + err.Error())
 }
 
-// channelName is a channel name as Orbit stores them: lower case, `-` for spaces, at most 80 characters.
+// channelName is a channel name as Nook stores them: lower case, `-` for spaces, at most 80 characters.
 func channelName(raw, fallback string) string {
 	joined := strings.Join(strings.Fields(strings.ToLower(raw)), "-")
 	name := firstChars(strings.Map(func(r rune) rune {

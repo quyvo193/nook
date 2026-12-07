@@ -85,7 +85,7 @@ func TestTrustedProxyHeaders(t *testing.T) {
 		{name: "mapped peer and hop in a mapped network", peer: "[::ffff:172.16.0.5]:1",
 			headers: [][2]string{{"X-Forwarded-For", "::ffff:198.51.100.7, ::ffff:172.16.0.6"}},
 			status:  200, client: "198.51.100.7"},
-		{name: "a request ID Orbit cannot use is replaced", peer: "10.0.0.1:1",
+		{name: "a request ID Nook cannot use is replaced", peer: "10.0.0.1:1",
 			headers: [][2]string{{"X-Request-Id", "has space"}}, status: 200, client: "10.0.0.1"},
 		{name: "invalid hop", peer: "10.0.0.1:1", headers: [][2]string{{"X-Forwarded-For", "1.2.3.4,"}}, status: 400},
 		{name: "zone in hop", peer: "10.0.0.1:1", headers: [][2]string{{"X-Forwarded-For", "fe80::1%eth0"}}, status: 400},

@@ -1,6 +1,6 @@
 package identity
 
-// The JSON of webauthn-rs 0.6 (with danger-allow-state-serialisation) that Orbit 0.5.1 stored: the passkeys in
+// The JSON of webauthn-rs 0.6 (with danger-allow-state-serialisation) that Nook 0.5.1 stored: the passkeys in
 // user_passkeys.passkey and the ceremony states in auth_pending. Go reads and writes the same shapes, so stored
 // passkeys and ceremony states of older servers keep working.
 // Byte fields are base64url without padding.

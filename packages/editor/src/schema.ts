@@ -1,4 +1,4 @@
-// The BlockNote schema of Orbit's page and task documents. Web and mobile build their editors from
+// The BlockNote schema of Nook's page and task documents. Web and mobile build their editors from
 // `createEditorSchemas`: the block configs here decide the ProseMirror schema both bind to the same Y.Doc, and the
 // server's converter reads it (`apps/server/src/collab/blocknote-schema.json`). Hosts only choose how blocks look.
 import { BlockNoteSchema, defaultBlockSpecs, defaultInlineContentSpecs, defaultStyleSpecs, type BlockNoteEditor, type StyleSchemaFromSpecs } from '@blocknote/core'
@@ -43,7 +43,7 @@ const fileWithPreview = createReactBlockSpec(fileBlock.config, {
   toExternalHTML: FileExternalHtml,
 })()
 
-// Same image props as BlockNote. Only the view changes: an outside image loads through Orbit.
+// Same image props as BlockNote. Only the view changes: an outside image loads through Nook.
 const imageBlock = baseBlockSpecs.image
 const proxiedImage = createReactBlockSpec(imageBlock.config, {
   meta: imageBlock.implementation.meta,

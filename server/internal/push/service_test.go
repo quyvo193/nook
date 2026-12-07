@@ -162,7 +162,7 @@ func newFixture(t *testing.T, database *db.Database) *fixture {
 	Register(f.router, session.NewAuthenticator(database, session.SecureCookies()), f.push)
 	f.owner = testdb.User(t, database, "owner@example.com")
 	f.exec("UPDATE users SET display_name = 'Owner' WHERE id = $1", f.owner)
-	f.ws = testdb.Workspace(t, database, f.owner, "Orbit")
+	f.ws = testdb.Workspace(t, database, f.owner, "Nook")
 	f.ownerTok = testdb.Session(t, database, f.owner)
 	return f
 }
@@ -692,7 +692,7 @@ func TestPhonesRegisterWithApnsGetPushesAndGoWithTheirTokenOrSession(t *testing.
 		}
 		i := slices.IndexFunc(devices, func(d ApnsDevice) bool { return d.Token == strings.Repeat("ab", 32) })
 		if i < 0 || devices[i].Environment != ApnsProduction || messages[i].CollapseID != "test" ||
-			string(messages[i].Payload) != `{"aps":{"alert":{"body":"Push notifications work on this device.","title":"Orbit"},"sound":"default","thread-id":"test"},"url":"/profile/notifications"}` {
+			string(messages[i].Payload) != `{"aps":{"alert":{"body":"Push notifications work on this device.","title":"Nook"},"sound":"default","thread-id":"test"},"url":"/profile/notifications"}` {
 			t.Fatalf("good phone: %v %s", devices, messages[max(i, 0)].Payload)
 		}
 		if n := len(f.list("/api/v1/push/apns", owner)); n != 2 {
@@ -813,7 +813,7 @@ func TestAndroidPhonesRegisterWithFcmGetPushesAndGoWithTheirTokenOrSession(t *te
 			t.Fatalf("sent to %v", devices)
 		}
 		body, _ := json.Marshal(messages[i].Body(good))
-		if string(body) != `{"message":{"android":{"notification":{"channel_id":"default","sound":"default","tag":"test"},"priority":"high","ttl":"86400s"},"data":{"url":"/profile/notifications"},"notification":{"body":"Push notifications work on this device.","title":"Orbit"},"token":"`+good+`"}}` {
+		if string(body) != `{"message":{"android":{"notification":{"channel_id":"default","sound":"default","tag":"test"},"priority":"high","ttl":"86400s"},"data":{"url":"/profile/notifications"},"notification":{"body":"Push notifications work on this device.","title":"Nook"},"token":"`+good+`"}}` {
 			t.Fatalf("body %s", body)
 		}
 		if n := len(f.list("/api/v1/push/fcm", owner)); n != 2 {

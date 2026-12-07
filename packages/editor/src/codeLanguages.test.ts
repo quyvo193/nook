@@ -27,7 +27,7 @@ describe('languageId', () => {
 
 describe('detectLanguage', () => {
   test('code that starts a Mermaid diagram is Mermaid', () => {
-    expect(detectLanguage('graph TD\n    %% Nodes\n    A[Notion] --> C(Orbit)')).toBe('mermaid')
+    expect(detectLanguage('graph TD\n    %% Nodes\n    A[Notion] --> C(Nook)')).toBe('mermaid')
     expect(detectLanguage('\n%% a comment\nflowchart LR;\n A-->B')).toBe('mermaid')
     expect(detectLanguage('sequenceDiagram\n  Alice->>Bob: Hello')).toBe('mermaid')
     expect(detectLanguage('pie title Pets\n  "Dogs" : 3')).toBe('mermaid')

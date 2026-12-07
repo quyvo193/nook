@@ -10,7 +10,7 @@ import (
 	"github.com/coollabsio/orbit/server/internal/platform/timestamp"
 )
 
-// MailWorkspaceProvidersEnabled: workspace admins may set up their own mail providers (on by default; Orbit Cloud
+// MailWorkspaceProvidersEnabled: workspace admins may set up their own mail providers (on by default; Nook Cloud
 // turns it off). Off stops new ones only: existing workspace providers keep receiving.
 func (s *Store) MailWorkspaceProvidersEnabled(ctx context.Context) (bool, error) {
 	var enabled int64

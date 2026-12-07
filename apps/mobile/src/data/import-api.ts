@@ -1,5 +1,5 @@
 /**
- * The workspace imports (Notion and Obsidian into Docs; Asana, Linear and Trello into Tasks; Orbit into all three) over the SDK,
+ * The workspace imports (Notion and Obsidian into Docs; Asana, Linear and Trello into Tasks; Nook into all three) over the SDK,
  * with the web's error sentences, report notes, and the pure tree logic of the "Choose pages" step. No React.
  */
 import {
@@ -115,7 +115,7 @@ const SDK = {
   asana: { list: listAsanaImports, get: getAsanaImport, start: startAsanaImport, cancel: cancelAsanaImport },
   linear: { list: listLinearImports, get: getLinearImport, start: startLinearImport, cancel: cancelLinearImport },
   trello: { list: listTrelloImports, get: getTrelloImport, start: startTrelloImport, cancel: cancelTrelloImport },
-  // the Orbit list is `{ imports }`, not `{ items }`
+  // the Nook list is `{ imports }`, not `{ items }`
   orbit: {
     list: async (options: Parameters<typeof listOrbitImports<true>>[0]) => ({ data: { items: (await listOrbitImports(options)).data.imports } }),
     get: getOrbitImport,
@@ -192,7 +192,7 @@ export async function uploadObsidian(client: OrbitClient, workspaceId: string, f
   return (await createObsidianImport({ client, path: { workspace_id: workspaceId }, body: { file }, bodySerializer: form, signal, throwOnError: true })).data
 }
 
-/** Uploads an Orbit export zip as the `file` part under its own name, and starts reading it. */
+/** Uploads an Nook export zip as the `file` part under its own name, and starts reading it. */
 export async function uploadOrbit(client: OrbitClient, workspaceId: string, file: Blob, name: string, signal: AbortSignal): Promise<OrbitImport> {
   const form = () => {
     const body = new FormData()
@@ -244,7 +244,7 @@ export function importHeadline(status: ImportStatus): string {
 
 export const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`
 
-const SOURCE: Record<ImportKind, string> = { notion: 'Notion', obsidian: 'Obsidian', asana: 'Asana', linear: 'Linear', trello: 'Trello', orbit: 'Orbit' }
+const SOURCE: Record<ImportKind, string> = { notion: 'Notion', obsidian: 'Obsidian', asana: 'Asana', linear: 'Linear', trello: 'Trello', orbit: 'Nook' }
 
 /** A user-facing sentence for a failed import request, as each web import page words it. */
 export function importErrorMessage(kind: ImportKind, error: unknown): string {
@@ -254,7 +254,7 @@ export function importErrorMessage(kind: ImportKind, error: unknown): string {
     const source = SOURCE[kind]
     switch (error.code) {
       case 'app_key_missing':
-        return `Orbit is not ready to import from ${source} yet. Ask the Orbit administrator to set the app key.`
+        return `Nook is not ready to import from ${source} yet. Ask the Nook administrator to set the app key.`
       case 'import_in_progress':
         return 'You already have an import running. Wait for it to finish or cancel it.'
       case `${kind}_unavailable`:
@@ -304,7 +304,7 @@ export function trelloCredentialField(error: unknown): 'key' | 'token' | null {
 
 /** Trello's authorization page for a read-only token that expires in a day, for the given API key. */
 export const trelloTokenUrl = (key: string) =>
-  `https://trello.com/1/authorize?expiration=1day&scope=read&response_type=token&name=Orbit&key=${encodeURIComponent(key)}`
+  `https://trello.com/1/authorize?expiration=1day&scope=read&response_type=token&name=Nook&key=${encodeURIComponent(key)}`
 
 const SKIPPED_LABELS: Record<keyof ObsidianSkippedFiles, [one: string, many: string]> = {
   system: ['settings or system file (.obsidian/, .trash/)', 'settings and system files (.obsidian/, .trash/)'],
@@ -361,7 +361,7 @@ export function importNotes<K extends ImportKind>(kind: K, item: ImportRecord<K>
     if (!report) return notes
     push(report.dependencies_linked, `${report.dependencies_linked} dependencies became “blocked by” relations.`)
     push(report.links_added, `${report.links_added} linked files (Google Drive, Dropbox and others) were added to descriptions as links.`)
-    push(report.unmatched_assignees, `${report.unmatched_assignees} tasks had an assignee with no Orbit member of the same email; they are unassigned and name the assignee. Assign them to a member in Settings → Import.`)
+    push(report.unmatched_assignees, `${report.unmatched_assignees} tasks had an assignee with no Nook member of the same email; they are unassigned and name the assignee. Assign them to a member in Settings → Import.`)
     push(report.missing_files, `${report.missing_files} Asana files could not be downloaded.`)
     push(report.skipped_subtasks, `${report.skipped_subtasks} subtasks deeper than five levels were not imported.`)
     push(report.time_entries_imported, `${report.time_entries_imported} time entries were imported.`)
@@ -370,9 +370,9 @@ export function importNotes<K extends ImportKind>(kind: K, item: ImportRecord<K>
     const report = (item as LinearImport).report
     if (!report) return notes
     push(report.relations_linked, `${report.relations_linked} blocking, related and duplicate relations were linked.`)
-    push(report.relations_skipped, `${report.relations_skipped} relations were skipped: Orbit keeps one relation per pair of tasks and one duplicate per task.`)
+    push(report.relations_skipped, `${report.relations_skipped} relations were skipped: Nook keeps one relation per pair of tasks and one duplicate per task.`)
     push(report.links_added, `${report.links_added} linked attachments (pull requests, threads and links) were added to descriptions.`)
-    push(report.unmatched_assignees, `${report.unmatched_assignees} issues had an assignee with no Orbit member of the same email; they are unassigned and name the assignee. Assign them to a member in Settings → Import.`)
+    push(report.unmatched_assignees, `${report.unmatched_assignees} issues had an assignee with no Nook member of the same email; they are unassigned and name the assignee. Assign them to a member in Settings → Import.`)
     push(report.missing_files, `${report.missing_files} Linear files could not be downloaded.`)
     push(report.detached_sub_issues, `${report.detached_sub_issues} sub-issues are at the top level (parent in another team, or more than five levels deep); their description names the parent.`)
   } else if (kind === 'orbit') {
@@ -384,7 +384,7 @@ export function importNotes<K extends ImportKind>(kind: K, item: ImportRecord<K>
     if (!report) return notes
     push(report.checklists_added, `${plural(report.checklists_added, 'checklist was', 'checklists were')} written into card descriptions.`)
     push(report.links_added, `${plural(report.links_added, 'link attachment was', 'link attachments were')} added to card descriptions.`)
-    push(report.unmatched_members, `${plural(report.unmatched_members, 'card member has', 'card members have')} no Orbit member of the same full name; the card description names them. Assign them to a member in Settings → Import.`)
+    push(report.unmatched_members, `${plural(report.unmatched_members, 'card member has', 'card members have')} no Nook member of the same full name; the card description names them. Assign them to a member in Settings → Import.`)
     push(report.archived_lists_skipped, `${plural(report.archived_lists_skipped, 'archived list and its', 'archived lists and their')} cards were left out.`)
     push(report.archived_cards_skipped, `${plural(report.archived_cards_skipped, 'archived card was', 'archived cards were')} left out.`)
     push(report.refused_files, `Trello refused ${plural(report.refused_files, 'file download', 'file downloads')}; some Enterprise workspaces block them.`)

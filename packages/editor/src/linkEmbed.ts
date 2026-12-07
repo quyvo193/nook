@@ -52,10 +52,10 @@ function frameElement(embed: MediaEmbed): HTMLIFrameElement {
   return frame
 }
 
-/** Turns an Orbit URL into one the page can load: the mobile editor's `resolveFileUrl` adds the session. */
+/** Turns an Nook URL into one the page can load: the mobile editor's `resolveFileUrl` adds the session. */
 type ResolveUrl = (url: string) => Promise<string>
 
-/** The poster (through Orbit) with a play mark; pressing it puts the player in its place, in the same box. */
+/** The poster (through Nook) with a play mark; pressing it puts the player in its place, in the same box. */
 function playButton(embed: MediaEmbed, resolve: ResolveUrl): HTMLButtonElement {
   const button = document.createElement('button')
   button.type = 'button'

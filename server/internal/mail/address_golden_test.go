@@ -1,6 +1,6 @@
 package mail
 
-// The golden file was made by Orbit 0.5.1 (tag v0.5.1); do not regenerate it from Go output. The inputs come
+// The golden file was made by Nook 0.5.1 (tag v0.5.1); do not regenerate it from Go output. The inputs come
 // from testdata/address/gen_inputs.py.
 
 import (

@@ -17,7 +17,7 @@ function linkState(link: MailFileLinkView, now: number): string {
 }
 
 /**
- * The files a sent message carries as secure Orbit links (§9.1 U14), shown only to the member who sent it: size,
+ * The files a sent message carries as secure Nook links (§9.1 U14), shown only to the member who sent it: size,
  * expiry, downloads, and **Revoke** to stop a link at once.
  */
 export function FileLinks({ threadId, messageId, links }: { threadId: string; messageId: string; links: MailFileLinkView[] }) {
@@ -30,7 +30,7 @@ export function FileLinks({ threadId, messageId, links }: { threadId: string; me
       <TitleTip
         as="h4"
         title="Sent as links"
-        text="These files were too large to attach, so the message has a secure Orbit link for each. Only you see this list. Revoke stops a link at once."
+        text="These files were too large to attach, so the message has a secure Nook link for each. Only you see this list. Revoke stops a link at once."
         className="text-xs font-medium text-muted-foreground"
       />
       <ul className="flex flex-col gap-1.5">

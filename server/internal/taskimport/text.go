@@ -44,7 +44,7 @@ type Link struct{ Title, URL string }
 
 var lineBreaks = strings.NewReplacer("\r", " ", "\n", " ")
 
-// WithSourceDetails is with_source_details: appends what Orbit has no field for under a bold source heading
+// WithSourceDetails is with_source_details: appends what Nook has no field for under a bold source heading
 // (**Linear**), then a **Links** section, to body.
 func WithSourceDetails(body, source string, fields []FieldValue, links []Link) string {
 	var markdown strings.Builder
@@ -122,10 +122,10 @@ func MarkdownLinks(markdown string) []MarkdownLink {
 	return links
 }
 
-// FileURL is a (source URL, Orbit URL) pair of RewriteLinks and MentionsAny.
+// FileURL is a (source URL, Nook URL) pair of RewriteLinks and MentionsAny.
 type FileURL struct{ From, To string }
 
-// RewriteLinks is rewrite_links: replaces each source file URL with its Orbit attachment URL.
+// RewriteLinks is rewrite_links: replaces each source file URL with its Nook attachment URL.
 func RewriteLinks(markdown string, files []FileURL) string {
 	for _, file := range files {
 		markdown = strings.ReplaceAll(markdown, file.From, file.To)
@@ -159,7 +159,7 @@ func DispositionFileName(value string) (string, bool) {
 	return "", false
 }
 
-// ParseDateMillis is parse_date_millis: YYYY-MM-DD dates become 12:00 UTC of that day (Orbit due dates are
+// ParseDateMillis is parse_date_millis: YYYY-MM-DD dates become 12:00 UTC of that day (Nook due dates are
 // instants), which falls on the same calendar day from UTC-11 to UTC+11.
 func ParseDateMillis(value string) (int64, bool) {
 	days, ok := taskfilter.ParseYMD(value)

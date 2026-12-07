@@ -379,11 +379,11 @@ func TestWorkspaceSendPolicyNeedsAManager(t *testing.T) {
 		owner := id.MustParse(f.text("SELECT user_id FROM memberships WHERE workspace_id = $1 AND role = 'owner'",
 			f.workspace))
 		view, err := f.store.WorkspaceSendPolicy(ctx, f.workspace, owner, now)
-		if err != nil || view.WorkspaceName != "Orbit" || view.Tier != SendTierUnlimited {
+		if err != nil || view.WorkspaceName != "Nook" || view.Tier != SendTierUnlimited {
 			t.Fatalf("owner %+v %v", view, err)
 		}
 		list, err := f.store.ListSendPolicies(ctx, now)
-		if err != nil || len(list) != 1 || !strings.EqualFold(list[0].WorkspaceName, "orbit") {
+		if err != nil || len(list) != 1 || !strings.EqualFold(list[0].WorkspaceName, "nook") {
 			t.Fatalf("list %+v %v", list, err)
 		}
 	})

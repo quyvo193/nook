@@ -1,9 +1,9 @@
-// Package sanitize sanitizes mail HTML. Its output is byte-identical to that of ammonia 4.2.4, the sanitizer of Orbit 0.5.1 (the golden files), for the configuration that Orbit's mail code uses.
+// Package sanitize sanitizes mail HTML. Its output is byte-identical to that of ammonia 4.2.4, the sanitizer of Nook 0.5.1 (the golden files), for the configuration that Nook's mail code uses.
 // It parses with ./html5, a fork of golang.org/x/net/html (the HTML5 fragment algorithm with a `div` context, as
 // html5ever does), walks the tree the way `ammonia::Builder::clean_dom` does, and serializes it the way html5ever's
 // serializer does, so the output is byte-identical to ammonia's for the same configuration.
 //
-// Not ported, because no Orbit configuration uses them: `url_relative` other than PassThrough (relative URLs pass
+// Not ported, because no Nook configuration uses them: `url_relative` other than PassThrough (relative URLs pass
 // unchanged), `tag_attribute_values`, `id_prefix`, `allowed_classes`, `generic_attribute_prefixes`,
 // `filter_style_properties` and keeping comments.
 package sanitize
@@ -272,7 +272,7 @@ func (b *Builder) cleanChild(node *html.Node) bool {
 		}
 	}
 	node.Attr = kept
-	// SVG animation elements are never in an Orbit tag list, so their extra check is not ported.
+	// SVG animation elements are never in an Nook tag list, so their extra check is not ported.
 	return true
 }
 

@@ -39,7 +39,7 @@ type TaskView struct {
 	ParentTaskID *id.ID `json:"parent_task_id"`
 	// The project key and the task number (ENG-12).
 	Identifier string `json:"identifier"`
-	// The task's page in the Orbit web app.
+	// The task's page in the Nook web app.
 	URL string `json:"url"`
 }
 
@@ -483,7 +483,7 @@ func (a *Authorized) ListTasks(ctx context.Context, query TaskQuery) (tasks.Page
 			return empty, err
 		}
 		if saved.State == nil {
-			return empty, invalid("The view's saved state no longer parses; open the view in Orbit and save it again")
+			return empty, invalid("The view's saved state no longer parses; open the view in Nook and save it again")
 		}
 		view = saved.State
 	}

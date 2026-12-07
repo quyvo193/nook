@@ -1,6 +1,6 @@
 package chat
 
-// routes_links.go: previews of the URLs in messages, and outside images through Orbit.
+// routes_links.go: previews of the URLs in messages, and outside images through Nook.
 
 import (
 	"log/slog"
@@ -50,7 +50,7 @@ type contentImageQuery struct {
 }
 
 // contentImage is an image on another server, for a signed-in user: the images of messages, comments, pages and
-// link cards load through Orbit, so the other server sees Orbit's address, not the reader's, and gets no cookie
+// link cards load through Nook, so the other server sees Nook's address, not the reader's, and gets no cookie
 // and no Referer. Nothing is stored.
 func (h *routes) contentImage(c *httpx.Ctx) error {
 	var query contentImageQuery
@@ -62,7 +62,7 @@ func (h *routes) contentImage(c *httpx.Ctx) error {
 		return err
 	}
 	// One answer for every failure: a 404 for a private target would tell a user which host names resolve
-	// inside Orbit's network.
+	// inside Nook's network.
 	image, err := h.services.ImageProxy.FetchFor(c.Context(), s.User.ID, query.U)
 	if err != nil {
 		slog.Debug("content image proxy", "error", err.Error())

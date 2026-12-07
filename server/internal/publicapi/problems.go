@@ -213,7 +213,7 @@ func pageProblem(err error) *httpx.Error {
 			"A database holds at most 5,000 rows.")
 	case errors.Is(err, pages.ErrLocked):
 		return newProblem(http.StatusLocked, "page_locked", "Doc locked",
-			"The doc is locked. Unlock it in Orbit to change its title, icon or content.")
+			"The doc is locked. Unlock it in Nook to change its title, icon or content.")
 	case errors.Is(err, pages.ErrBusy):
 		return newProblem(http.StatusServiceUnavailable, "page_busy", "Doc busy",
 			"The doc's content is busy on the server. Try again in a moment.")

@@ -1,5 +1,5 @@
-// Package smtpclient is the SMTP client side Orbit sends with, for the account mail and for delivery. It runs one
-// command at a time and keeps the command text, the AUTH choice and the error texts of Orbit 0.5.1 (lettre 0.11),
+// Package smtpclient is the SMTP client side Nook sends with, for the account mail and for delivery. It runs one
+// command at a time and keeps the command text, the AUTH choice and the error texts of Nook 0.5.1 (lettre 0.11),
 // which end up in stored delivery outcomes.
 package smtpclient
 

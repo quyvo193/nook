@@ -1,6 +1,6 @@
 package identity
 
-// The identities that link a provider account to an Orbit account, and the decision a provider sign-in makes.
+// The identities that link a provider account to an Nook account, and the decision a provider sign-in makes.
 
 import (
 	"context"

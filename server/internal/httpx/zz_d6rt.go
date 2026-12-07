@@ -1,7 +1,7 @@
 package httpx
 
 // zz_d6rt.go: the rejection texts of a websocket route with an Id path parameter and a query, for the /events
-// socket (internal/realtime). The texts are those that earlier Orbit servers sent, so clients see no change. Copied from chat/socket.go (the /live socket), which keeps its own copy.
+// socket (internal/realtime). The texts are those that earlier Nook servers sent, so clients see no change. Copied from chat/socket.go (the /live socket), which keeps its own copy.
 
 import (
 	"errors"
@@ -81,7 +81,7 @@ func idParseError(value string) string {
 	return ""
 }
 
-// uuidShapeOK is whether value has a UUID form that earlier Orbit servers accepted: simple, hyphenated, braced
+// uuidShapeOK is whether value has a UUID form that earlier Nook servers accepted: simple, hyphenated, braced
 // or URN.
 func uuidShapeOK(value string) bool {
 	hyphenated := func(s string) bool {
@@ -120,7 +120,7 @@ func uuidShapeOK(value string) bool {
 	return false
 }
 
-// uuidError is the error text that earlier Orbit servers sent for a value that is not a UUID.
+// uuidError is the error text that earlier Nook servers sent for a value that is not a UUID.
 func uuidError(value string) string {
 	requested, input := "any", value
 	switch {

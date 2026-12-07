@@ -1,7 +1,7 @@
 package notion
 
 // A member pastes a Notion token, a notion.scan job lists what the token can see as a page tree,
-// the member picks everything or some pages plus a destination, and a notion.import job creates the Orbit pages.
+// the member picks everything or some pages plus a destination, and a notion.import job creates the Nook pages.
 //
 // State machine (notion_imports.status): scanning → ready → queued → importing → completed; any active state can
 // become failed or cancelled, and a ready import that is not started within 24 hours becomes expired. The token is
@@ -173,7 +173,7 @@ type NotionImportReport struct {
 	FilesImported uint32 `json:"files_imported"`
 	// PreviouslyImported counts selected pages this member imported before (the import creates new copies).
 	PreviouslyImported uint32 `json:"previously_imported"`
-	// DatabasesImported counts Notion data sources imported as Orbit databases.
+	// DatabasesImported counts Notion data sources imported as Nook databases.
 	DatabasesImported uint32 `json:"databases_imported"`
 	// RowsTruncated counts database rows not imported because their database holds the most rows allowed.
 	RowsTruncated uint32 `json:"rows_truncated"`

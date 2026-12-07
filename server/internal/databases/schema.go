@@ -58,7 +58,7 @@ func withPrefix(err error, prefix string) error {
 }
 
 // NewDatabaseSchema checks names, configs, limits and exactly one title property. Filter rules that do not fit
-// their property are dropped (a view of another app can hold rules Orbit has no operator for); the int counts
+// their property are dropped (a view of another app can hold rules Nook has no operator for); the int counts
 // them. Errors name the field path.
 func NewDatabaseSchema(properties []SchemaProperty, views []SchemaView) (*DatabaseSchema, int, error) {
 	if len(properties) == 0 || len(properties) > MaxProperties {

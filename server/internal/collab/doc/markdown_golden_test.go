@@ -1,6 +1,6 @@
 package doc
 
-// Golden tests of BlocksToMarkdownWithSpans, Merge and BlockCount against the oracle of the Orbit 0.5.1 server (see
+// Golden tests of BlocksToMarkdownWithSpans, Merge and BlockCount against the oracle of the Nook 0.5.1 server (see
 // golden_test.go). Made-up content only.
 
 import (

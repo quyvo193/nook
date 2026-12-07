@@ -22,9 +22,9 @@ import { storage } from './storage'
 
 /** What the "This device" card shows. */
 export type ThisDevice =
-  /** Web, or Expo Go: Expo Go's token belongs to Expo Go, not to Orbit. */
+  /** Web, or Expo Go: Expo Go's token belongs to Expo Go, not to Nook. */
   | { state: 'unsupported'; reason: 'expo-go' | 'platform' }
-  /** The system settings turned notifications off for Orbit; the app cannot ask again. */
+  /** The system settings turned notifications off for Nook; the app cannot ask again. */
   | { state: 'denied' }
   /** Not asked yet, or turned off here (the device was removed). */
   | { state: 'off' }

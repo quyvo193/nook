@@ -134,7 +134,7 @@ func EngIssues(base string) []any {
 	ship["priority"] = 1
 	ship["completedAt"] = "1970-01-01T00:01:40.000Z"
 	ship["assignee"] = object{"id": "u4", "name": "Ghost", "displayName": "ghost", "email": "ghost@elsewhere.example"}
-	// The same pair as r1: Orbit keeps one relation per pair.
+	// The same pair as r1: Nook keeps one relation per pair.
 	ship["relations"] = page([]any{relation("r3", "related", "i1")})
 	ship["cycle"] = cycle()
 	ship["projectMilestone"] = milestone()

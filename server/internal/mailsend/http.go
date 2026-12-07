@@ -60,7 +60,7 @@ type userAgent struct{ next http.RoundTripper }
 
 func (u userAgent) RoundTrip(r *http.Request) (*http.Response, error) {
 	if r.Header.Get("User-Agent") == "" {
-		r.Header.Set("User-Agent", "Orbit")
+		r.Header.Set("User-Agent", "Nook")
 	}
 	return u.next.RoundTrip(r)
 }

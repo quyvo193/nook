@@ -185,7 +185,7 @@ func read(response *http.Response, err error, parse func(json.RawMessage) error)
 			err = parse(result)
 		}
 		if err != nil {
-			return false, errors.New("Cloudflare sent an answer Orbit cannot read.")
+			return false, errors.New("Cloudflare sent an answer Nook cannot read.")
 		}
 		return result != nil, nil
 	}

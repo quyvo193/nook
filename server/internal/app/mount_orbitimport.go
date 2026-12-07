@@ -1,6 +1,6 @@
 package app
 
-// D9a: the Orbit-to-Orbit import (its service, routes with a large upload limit and jobs, and the Orbit step of
+// D9a: the Nook-to-Nook import (its service, routes with a large upload limit and jobs, and the Nook step of
 // the notion.cleanup maintenance job).
 
 import (
@@ -48,7 +48,7 @@ func init() {
 		if err := m.Job(orbitimport.ImportJobKind(), service.ImportHandler()); err != nil {
 			return err
 		}
-		m.MaintenanceStep(ImportCleanup, "Orbit import cleanup failed", func(ctx context.Context) error {
+		m.MaintenanceStep(ImportCleanup, "Nook import cleanup failed", func(ctx context.Context) error {
 			_, err := service.ExpireStale(ctx, timestamp.Now())
 			return err
 		})

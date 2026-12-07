@@ -28,7 +28,7 @@ type NotionImportNodeKind string
 
 const (
 	NodePage NotionImportNodeKind = "page"
-	// NodeDatabase is imported as an Orbit database with its properties, views and rows. A database with several
+	// NodeDatabase is imported as an Nook database with its properties, views and rows. A database with several
 	// data sources lists one node per data source (notion_id is then the data source id). An inline database
 	// becomes a database sub-page of its page.
 	NodeDatabase NotionImportNodeKind = "database"

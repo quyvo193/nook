@@ -50,7 +50,7 @@ export function deliverySummary(recipients: readonly DeliveryRecipient[]): { lab
 const BOUNCE_REASONS: Record<string, string> = {
   gave_up: 'Gave up after 5 days',
   route: 'The sending route has a problem',
-  unreadable: 'Orbit could not read the sent message',
+  unreadable: 'Nook could not read the sent message',
 }
 
 /** A `hard` bounce names a bad address only with enhanced status 5.1.x or 5.2.1 (or none); the server's suppression rule. */
@@ -65,7 +65,7 @@ export function recipientProblem(recipient: Pick<MailOutboundRecipient, 'status'
   const state = recipientState({ ...recipient, address: '' })
   if (state === 'suppressed') return 'Not sent: the address bounced or complained before, so it is on the suppression list'
   if (state !== 'bounced') return null
-  if (recipient.bounce_kind === 'rejected') return recipient.last_response?.trim() || 'Orbit refused to send it'
+  if (recipient.bounce_kind === 'rejected') return recipient.last_response?.trim() || 'Nook refused to send it'
   if (recipient.bounce_kind === 'hard') return hardReason(recipient.last_response)
   return (recipient.bounce_kind && BOUNCE_REASONS[recipient.bounce_kind]) || 'The message was not delivered'
 }
@@ -80,7 +80,7 @@ const HOLD_REASONS: Record<string, { text: string; problem: boolean }> = {
   no_route: { text: 'The domain has no send route. Ask an admin', problem: true },
   mailbox_suspended: { text: 'The mailbox is suspended. It goes once it is active again', problem: true },
   file_missing: { text: 'A file of the message is gone. Undo it and attach the file again', problem: true },
-  link_origin_missing: { text: 'Orbit has no public address for file links. Ask an admin', problem: true },
+  link_origin_missing: { text: 'Nook has no public address for file links. Ask an admin', problem: true },
   link_forwarded: { text: 'A forwarded file cannot be sent as a link', problem: true },
   link_inline: { text: 'An image in the text cannot be sent as a link. Undo it and attach it instead', problem: true },
   send_as_denied: { text: 'You can no longer send from this address', problem: true },
@@ -90,7 +90,7 @@ const HOLD_REASONS: Record<string, { text: string; problem: boolean }> = {
   build_failed: { text: 'The message could not be built', problem: true },
   decrypt_failed: { text: 'A file or the original message could not be read', problem: true },
   storage_quota: { text: 'The workspace storage is full', problem: true },
-  release_failed: { text: 'It could not be prepared. Orbit tries again', problem: true },
+  release_failed: { text: 'It could not be prepared. Nook tries again', problem: true },
   release_error: { text: 'Something went wrong while preparing it', problem: true },
 }
 

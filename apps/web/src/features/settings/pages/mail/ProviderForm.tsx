@@ -24,18 +24,18 @@ const MAILGUN_REGIONS = [
   { value: 'eu', label: 'EU' },
 ]
 
-/** The secrets each kind needs from its provider; Orbit makes Cloudflare's and Postmark's. */
+/** The secrets each kind needs from its provider; Nook makes Cloudflare's and Postmark's. */
 const SECRET_FIELDS: Record<MailProviderKind, { name: keyof MailProviderSecretsBody; label: string; hint?: string }[]> = {
   postshiba: [
-    { name: 'api_key', label: 'API key', hint: 'Create it in PostShiba while signed in as a team admin: a key of another role cannot read received messages. Orbit only uses it to read the raw message of each received email.' },
-    { name: 'webhook_secret', label: 'Inbox signing secret', hint: 'In PostShiba, open the inbox of the domain, then its Webhook dialog (webhook URL: the one Orbit shows after you add the provider; format: PostShiba JSON). Copy the signing secret from there.' },
+    { name: 'api_key', label: 'API key', hint: 'Create it in PostShiba while signed in as a team admin: a key of another role cannot read received messages. Nook only uses it to read the raw message of each received email.' },
+    { name: 'webhook_secret', label: 'Inbox signing secret', hint: 'In PostShiba, open the inbox of the domain, then its Webhook dialog (webhook URL: the one Nook shows after you add the provider; format: PostShiba JSON). Copy the signing secret from there.' },
   ],
   cloudflare: [],
   postmark: [],
   mailgun: [{ name: 'signing_key', label: 'HTTP webhook signing key', hint: 'Mailgun → Settings → API Security → HTTP webhook signing key. One key for the whole account; it is not the API key.' }],
   resend: [
     { name: 'api_key', label: 'API key', hint: 'Resend → API keys → Create, with permission Full access. A Sending access key cannot read received emails.' },
-    { name: 'webhook_secret', label: 'Webhook signing secret', hint: 'Resend → Webhooks → add a webhook for the email.received event with the URL that Orbit shows after you add the provider. Its signing secret starts with whsec_.' },
+    { name: 'webhook_secret', label: 'Webhook signing secret', hint: 'Resend → Webhooks → add a webhook for the email.received event with the URL that Nook shows after you add the provider. Its signing secret starts with whsec_.' },
   ],
   ses: [
     { name: 'access_key_id', label: 'Access key ID', hint: 'An access key of an IAM user whose policy allows s3:GetObject and s3:DeleteObject on the bucket (arn:aws:s3:::<bucket>/*). It needs no other permission.' },
@@ -92,7 +92,7 @@ export function ProviderForm({
   return (
     <Modal
       title={provider ? `Change ${provider.name}` : 'Add an incoming provider'}
-      description="Incoming mail: the provider receives the domain's mail and sends each message to Orbit over HTTPS: this server needs no open port 25."
+      description="Incoming mail: the provider receives the domain's mail and sends each message to Nook over HTTPS: this server needs no open port 25."
       onClose={onClose}
       dismissible={!saving}
     >
@@ -114,7 +114,7 @@ export function ProviderForm({
         </div>
         <ProviderLinks kind={kind} purpose="receive" />
         {fields.length === 0 && !provider ? (
-          <p className="m-0 text-[0.8125rem] text-muted-foreground">Orbit makes the secret for this provider and shows it once, after you add it.</p>
+          <p className="m-0 text-[0.8125rem] text-muted-foreground">Nook makes the secret for this provider and shows it once, after you add it.</p>
         ) : null}
         {fields.map((field) => (
           <Field key={field.name}>

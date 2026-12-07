@@ -41,7 +41,7 @@ const SOURCE: FlowSource<'notion'> = {
     text: 'Listing every page the token can see. Large workspaces take a minute.',
   }),
   cancel: {
-    before: 'Orbit deletes the Notion token. You can start a new import at any time.',
+    before: 'Nook deletes the Notion token. You can start a new import at any time.',
     started: 'Pages already imported stay. Empty pages the import created but did not fill yet are moved to the trash.',
   },
   importing: {
@@ -85,7 +85,7 @@ function ConnectStep() {
         <ConnectSection title="Connect Notion"
           intro={
             <Paragraph>
-              Create a personal access token at <ExternalLink url={TOKEN_URL} /> (it can read everything you can see in Notion). Orbit keeps it encrypted only until the import finishes.
+              Create a personal access token at <ExternalLink url={TOKEN_URL} /> (it can read everything you can see in Notion). Nook keeps it encrypted only until the import finishes.
             </Paragraph>
           }
         >
@@ -154,7 +154,7 @@ function Result({ item }: { item: NotionImport }) {
     ...(skipped
       ? [
           <NoteLine key="skipped">
-            Skipped blocks (not supported in Orbit): <Text className="text-[14px] leading-[20px] text-muted-foreground">{skipped}</Text>
+            Skipped blocks (not supported in Nook): <Text className="text-[14px] leading-[20px] text-muted-foreground">{skipped}</Text>
           </NoteLine>,
         ]
       : []),

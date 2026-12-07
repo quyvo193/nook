@@ -4,7 +4,7 @@ package mailstore
 //
 // The limits and the pause cover only mail through a shared route: an instance route (the default route of every
 // workspace without its own) or a Direct route (the server's own IP). A workspace's own relay or API provider
-// enforces its own limits, so Orbit adds none.
+// enforces its own limits, so Nook adds none.
 //
 // A recipient counts (Bcc included) when its message is released (mail_outbound_recipients.released_at). Release
 // inserts those rows, so a message that is `held` and already due but not yet released has no rows: the gate
@@ -88,7 +88,7 @@ func SendPolicyKind() jobs.JobKind {
 	return jobs.NewJobKind(SendPolicyJob).WithConcurrencyLimit(1)
 }
 
-// defaultTier is the tier a workspace without a policy row has: `new` on Orbit Cloud, else `unlimited`.
+// defaultTier is the tier a workspace without a policy row has: `new` on Nook Cloud, else `unlimited`.
 func defaultTier(cloud bool) string {
 	if cloud {
 		return "new"
@@ -344,7 +344,7 @@ func (s *Store) SetSendTiers(ctx context.Context, actorID id.ID, limits TierLimi
 }
 
 // loadLimits is the limits of the workspace: its tier's numbers from the instance settings, its own when the tier
-// is `custom`, or nil when the tier is `unlimited`. A workspace without a policy row is `new` on Orbit Cloud
+// is `custom`, or nil when the tier is `unlimited`. A workspace without a policy row is `new` on Nook Cloud
 // (cloud), else `unlimited`. Numbers that cannot be read fail closed to the `new` tier.
 func loadLimits(ctx context.Context, q db.Querier, workspaceID id.ID, cloud bool) (*Limits, error) {
 	var tier string

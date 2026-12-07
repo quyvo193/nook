@@ -87,7 +87,7 @@ type providerClient struct {
 	endpoints ProviderEndpoints
 }
 
-// newProviderClient: no redirects, a 10 s connect and a 20 s total timeout, user agent "Orbit".
+// newProviderClient: no redirects, a 10 s connect and a 20 s total timeout, user agent "Nook".
 func newProviderClient(endpoints *ProviderEndpoints) *providerClient {
 	e := defaultProviderEndpoints()
 	if endpoints != nil {
@@ -205,7 +205,7 @@ func (p *providerClient) get(ctx context.Context, target, accessToken, accept st
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "Orbit")
+	req.Header.Set("User-Agent", "Nook")
 	if accessToken != "" {
 		req.Header.Set("Authorization", "Bearer "+accessToken)
 	}
@@ -215,7 +215,7 @@ func (p *providerClient) get(ctx context.Context, target, accessToken, accept st
 	return req, nil
 }
 
-// oidcDiscovery is the part of the discovery document Orbit reads.
+// oidcDiscovery is the part of the discovery document Nook reads.
 type oidcDiscovery struct {
 	Issuer                string    `json:"issuer"`
 	AuthorizationEndpoint string    `json:"authorization_endpoint"`
@@ -317,7 +317,7 @@ func (p *providerClient) profile(ctx context.Context, provider instance.Provider
 	if err != nil {
 		return nil, unavailableStep(provider, "token request", err)
 	}
-	req.Header.Set("User-Agent", "Orbit")
+	req.Header.Set("User-Agent", "Nook")
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	if basic {
@@ -492,7 +492,7 @@ func providerDisplayName(name, email *string) string {
 		chosen, _, _ = strings.Cut(*email, "@")
 	}
 	if chosen == "" {
-		chosen = "Orbit user"
+		chosen = "Nook user"
 	}
 	if utf8.RuneCountInString(chosen) > 100 {
 		chosen = string([]rune(chosen)[:100])

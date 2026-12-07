@@ -1164,7 +1164,7 @@ func (s *Store) SetFileAsLink(ctx context.Context, membershipID, draftID, fileID
 		return DraftFile{}, err
 	}
 	if asLink {
-		// A forwarded file is a part of a received message, not an Orbit upload: it has no file of its own to
+		// A forwarded file is a part of a received message, not an Nook upload: it has no file of its own to
 		// link to (it stays an attachment).
 		var source, contentID *string
 		err := tx.QueryRowContext(ctx, "SELECT source_attachment_id, content_id FROM mail_draft_files "+

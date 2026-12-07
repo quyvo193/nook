@@ -61,7 +61,7 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
           </View>
           <Note>
             {options.data?.billing_enabled
-              ? 'Delete them first in Workspace settings → Danger zone on the web. Ownership transfer is not available on Orbit Cloud.'
+              ? 'Delete them first in Workspace settings → Danger zone on the web. Ownership transfer is not available on Nook Cloud.'
               : 'Transfer them to another member (Workspace settings → Members) or delete them (Workspace settings → Danger zone on the web) first.'}
           </Note>
         </View>

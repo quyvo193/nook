@@ -1,5 +1,5 @@
 // Package imageproxy is the image proxy of mail (spec §7 Content, §10): after Load images, remote images
-// in a mail (and outside images in chat and docs) load through Orbit, so the sender sees Orbit's address instead
+// in a mail (and outside images in chat and docs) load through Nook, so the sender sees Nook's address instead
 // of the reader's, and gets no cookie and no Referer.
 //
 // The sender picks the URL, so the fetch must not reach the server's own network (SSRF):

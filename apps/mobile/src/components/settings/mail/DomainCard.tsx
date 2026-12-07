@@ -74,7 +74,7 @@ export function DomainCard({ listed, mailboxes, providers, sendRoutes, defaultOp
     const timer = setTimeout(
       () => {
         setChecking(null)
-        if (!checking.quiet) notify('The DNS has not answered yet. Orbit checks again on its next run.')
+        if (!checking.quiet) notify('The DNS has not answered yet. Nook checks again on its next run.')
       },
       Math.max(0, checking.until - Date.now()),
     )
@@ -117,7 +117,7 @@ export function DomainCard({ listed, mailboxes, providers, sendRoutes, defaultOp
     }
     setConfirm({
       title: `Remove ${domain.name}?`,
-      description: 'No address uses it. Orbit stops receiving mail for it, and you can delete its DNS records afterwards.',
+      description: 'No address uses it. Nook stops receiving mail for it, and you can delete its DNS records afterwards.',
       confirmLabel: 'Remove',
       danger: true,
       onConfirm: () => remove.mutate(domain.id, { onError: (error) => notify(mailProblem(error, 'The domain could not be removed.'), true) }),
@@ -127,7 +127,7 @@ export function DomainCard({ listed, mailboxes, providers, sendRoutes, defaultOp
   function rotateKey() {
     setConfirm({
       title: `Make a new DKIM key for ${domain.name}?`,
-      description: 'Orbit keeps signing with the current key until the new record is published and found by the DNS check. Then it switches, and you can delete the old record a few days later.',
+      description: 'Nook keeps signing with the current key until the new record is published and found by the DNS check. Then it switches, and you can delete the old record a few days later.',
       confirmLabel: 'Make new key',
       onConfirm: () =>
         rotate.mutate(domain.id, {
@@ -181,11 +181,11 @@ export function DomainCard({ listed, mailboxes, providers, sendRoutes, defaultOp
   const blocked: Partial<Record<StepKey, ReactNode>> = {
     receive: (
       <StepNote>
-        This Orbit server has no mail host name, so Orbit cannot say which MX record to publish. An instance administrator sets it in Admin → Mail
+        This Nook server has no mail host name, so Nook cannot say which MX record to publish. An instance administrator sets it in Admin → Mail
         {providers.length > 0 ? ', or you can receive through a provider above.' : '.'}
       </StepNote>
     ),
-    send: <StepNote>This domain has no DKIM key yet. Tap Check DNS; Orbit makes the key with the next check.</StepNote>,
+    send: <StepNote>This domain has no DKIM key yet. Tap Check DNS; Nook makes the key with the next check.</StepNote>,
   }
 
   return (
@@ -249,7 +249,7 @@ export function DomainCard({ listed, mailboxes, providers, sendRoutes, defaultOp
                 </View>
                 <Text className="text-[12px] leading-[17px] text-destructive/90">
                   {verify?.status.status === 'wrong' ? `The TXT record at ${verify.name} has another value. ` : `The TXT record at ${verify?.name ?? `_orbit-verify.${domain.name}`} was not found. `}
-                  {domain.grace_ends_at ? `Orbit receives mail for ${domain.name} until ${dateTime(domain.grace_ends_at)}, then refuses it. ` : null}
+                  {domain.grace_ends_at ? `Nook receives mail for ${domain.name} until ${dateTime(domain.grace_ends_at)}, then refuses it. ` : null}
                   Publish the record again under Verify the domain, then tap Check DNS.
                 </Text>
               </View>
@@ -276,7 +276,7 @@ export function DomainCard({ listed, mailboxes, providers, sendRoutes, defaultOp
               <LabelTip
                 label={statusText(domain)}
                 className="text-[12px] leading-[17px] text-muted-foreground"
-                text="Orbit checks the DNS every 10 minutes for 72 hours after you add a domain, then less often. While this page is open, it also checks when you come back to the app. DNS changes can take a few minutes to show."
+                text="Nook checks the DNS every 10 minutes for 72 hours after you add a domain, then less often. While this page is open, it also checks when you come back to the app. DNS changes can take a few minutes to show."
               />
             </View>
           </View>

@@ -59,7 +59,7 @@ func newIntakeFixture(t *testing.T, database *db.Database, maxMessageBytes uint6
 	t.Helper()
 	owner := testdb.User(t, database, "owner@example.com")
 	f := &intakeFixture{t: t, ctx: context.Background(), database: database, fail: &atomic.Bool{},
-		first: testdb.Workspace(t, database, owner, "Orbit")}
+		first: testdb.Workspace(t, database, owner, "Nook")}
 	f.second = testdb.Workspace(t, database, owner, "Second")
 	mutations := files.NewAttachmentMutationCoordinator()
 	store := switchableStore{LocalBlobStore: files.NewLocalBlobStore(t.TempDir()), fail: f.fail}

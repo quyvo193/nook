@@ -39,7 +39,7 @@ const SOURCE: FlowSource<'asana'> = {
   detail: (item) => item.asana_user_name,
   scanning: () => ({ headline: 'Finding your Asana projects…', text: 'Listing every workspace and project the token can see.' }),
   cancel: {
-    before: 'Orbit deletes the Asana token. You can start a new import at any time.',
+    before: 'Nook deletes the Asana token. You can start a new import at any time.',
     started: 'Projects and tasks already imported stay. The import stops before the next task.',
   },
   importing: {
@@ -75,7 +75,7 @@ function ConnectStep() {
         <ConnectSection title="Connect Asana"
           intro={
             <Paragraph>
-              In Asana, open <ExternalLink url={TOKEN_URL} />, choose <Strong>Create new token</Strong>, name it (for example “Orbit import”) and copy it. The token can read everything you can see in Asana. Orbit keeps it encrypted only until the import finishes; you can delete it in Asana afterwards.
+              In Asana, open <ExternalLink url={TOKEN_URL} />, choose <Strong>Create new token</Strong>, name it (for example “Nook import”) and copy it. The token can read everything you can see in Asana. Nook keeps it encrypted only until the import finishes; you can delete it in Asana afterwards.
             </Paragraph>
           }
         >
@@ -182,7 +182,7 @@ function Chooser({ item, tree }: { item: AsanaImport; tree: AsanaImportTree }) {
         disabled={count === 0 || start.isPending}
         onImport={() => start.mutate({ importId: item.id, body: { project_gids: [...selected] } })}
       >
-        <Text className="min-w-0 flex-1 text-[12px] leading-[16px] text-muted-foreground">Each project becomes a new Orbit project with its sections, tasks, subtasks, comments, files and dependencies. Nobody is notified.</Text>
+        <Text className="min-w-0 flex-1 text-[12px] leading-[16px] text-muted-foreground">Each project becomes a new Nook project with its sections, tasks, subtasks, comments, files and dependencies. Nobody is notified.</Text>
       </ChooserFooter>
     </View>
   )

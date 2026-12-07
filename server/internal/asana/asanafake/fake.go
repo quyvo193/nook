@@ -200,7 +200,7 @@ func (f *Fake) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			panic("opt_fields " + query.Get("opt_fields"))
 		}
 		list(
-			// Grace has no Orbit account: the importer's, with her name above the note.
+			// Grace has no Nook account: the importer's, with her name above the note.
 			object{"gid": "600", "duration_minutes": 90, "entered_on": "2024-05-01",
 				"created_at": "2024-05-01T18:00:00.000Z", "created_by": object{"gid": "9", "name": "Grace"},
 				"description": "Wireframes", "billable_status": "billable"},
@@ -210,7 +210,7 @@ func (f *Fake) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				"assignee":   object{"gid": "7", "name": "Member", "email": "MEMBER@example.com"},
 				"created_by": object{"gid": "1", "name": "Ada Asana"}, "description": nil,
 				"billable_status": "nonBillable"},
-			// Orbit cannot hold these.
+			// Nook cannot hold these.
 			object{"gid": "602", "duration_minutes": 0, "entered_on": "2024-05-02"},
 			object{"gid": "603", "duration_minutes": 1441, "entered_on": "2024-05-02"},
 			object{"gid": "604", "duration_minutes": 10, "entered_on": "2024-13-40"})

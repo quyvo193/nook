@@ -3,7 +3,7 @@ package mailinbound
 // Mail that a provider received and delivered over HTTPS (provider
 // intake design §3 P4–P9), the shared path after a provider's request was authenticated. Each envelope recipient
 // must be on a domain routed to this provider (P6); the others are recorded as rejected (P9), never stored.
-// Orbit checks DKIM and DMARC itself with the provider's SPF result, puts its trace headers on top and stores the
+// Nook checks DKIM and DMARC itself with the provider's SPF result, puts its trace headers on top and stores the
 // message through mailintake, so everything after that is the SMTP path.
 
 import (
@@ -60,7 +60,7 @@ const (
 	DeliveryNothingDeliverable
 	// DeliveryConfirmed: an SNS subscription was confirmed (SES).
 	DeliveryConfirmed
-	// DeliveryAlreadyHandled: handled before: SNS sent a notification again after Orbit stored the message and
+	// DeliveryAlreadyHandled: handled before: SNS sent a notification again after Nook stored the message and
 	// deleted S3's copy.
 	DeliveryAlreadyHandled
 	// DeliveryTemporary: storage, the database or a DNS lookup failed: the provider should send it again (Error).
@@ -120,7 +120,7 @@ type cachedCert struct {
 func NewProviderIntake(repo *mailstore.Store, maxMessageBytes uint64, auth *mail.Authenticator,
 	hostname *maildns.MailHostname) *ProviderIntake {
 	return &ProviderIntake{
-		// the limit is for the provider's message; Orbit's trace headers come on top
+		// the limit is for the provider's message; Nook's trace headers come on top
 		intake:          mailintake.New(repo, maxMessageBytes+TraceHeadroom),
 		mail:            repo,
 		auth:            auth,
@@ -313,7 +313,7 @@ func (p *ProviderIntake) receiveSns(ctx context.Context, provider *mailstore.Mai
 		return p.failed(ctx, provider, now, "S3: "+err.Error()), nil
 	}
 	if !found {
-		// SNS sends a notification again when Orbit's answer is late; the first one already stored the message
+		// SNS sends a notification again when Nook's answer is late; the first one already stored the message
 		// and deleted the object
 		return DeliveryResult{Kind: DeliveryAlreadyHandled}, nil
 	}
@@ -323,7 +323,7 @@ func (p *ProviderIntake) receiveSns(ctx context.Context, provider *mailstore.Mai
 		Recipients: receipt.Recipients,
 		Spf:        inbound.SpfSource{Kind: inbound.SpfGiven, Given: receipt.Spf},
 	}, now)
-	// Orbit is the inbox of record: no plaintext copy stays in the bucket (design P8)
+	// Nook is the inbox of record: no plaintext copy stays in the bucket (design P8)
 	if result.Kind == DeliveryStored || result.Kind == DeliveryNothingDeliverable {
 		if err := s3.Delete(ctx, receipt.Key); err != nil {
 			slog.Warn("SES message copy not deleted from S3", "error", err.Error(), "key", receipt.Key)
@@ -512,7 +512,7 @@ recipients:
 	message := []byte(providerTraceHeaders(hostname, provider, auth))
 	traceLen := len(message)
 	message = append(message, raw...)
-	// the provider's server connected to Orbit, not the sender's
+	// the provider's server connected to Nook, not the sender's
 	peerIP := delivery.PeerIP
 	if !peerIP.IsValid() {
 		peerIP = netip.IPv4Unspecified()
@@ -626,12 +626,12 @@ func RejectText(reason mailstore.RejectReason, recipient string) string {
 	return fmt.Sprintf("<%s>: %s", recipient, why)
 }
 
-// traceHeaders is the Received (RFC 5321 §4.4) and Authentication-Results (RFC 8601) fields Orbit puts on top of
+// traceHeaders is the Received (RFC 5321 §4.4) and Authentication-Results (RFC 8601) fields Nook puts on top of
 // a provider's message, CRLF-terminated and folded.
 func providerTraceHeaders(hostname string, provider *mailstore.MailProvider, auth mail.AuthOutcome) string {
 	date := rfc2822(time.Now())
 	results := strings.ReplaceAll(mail.AuthenticationResults(hostname, auth), "; ", ";\r\n\t")
-	return fmt.Sprintf("Received: from %s by %s (Orbit) with HTTPS;\r\n\t%s\r\nAuthentication-Results: %s\r\n",
+	return fmt.Sprintf("Received: from %s by %s (Nook) with HTTPS;\r\n\t%s\r\nAuthentication-Results: %s\r\n",
 		string(provider.Kind), hostname, date, results)
 }
 

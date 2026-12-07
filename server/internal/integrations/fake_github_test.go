@@ -365,7 +365,7 @@ func newFixture(t *testing.T, database *db.Database) *fixture {
 	f := &fixture{t: t, db: database, github: startFakeGithub(t), tasks: tasks.NewStore(database),
 		tokens: apitokens.NewStore(database)}
 	f.user = testdb.User(t, database, "owner@example.com")
-	f.workspace = testdb.Workspace(t, database, f.user, "Orbit")
+	f.workspace = testdb.Workspace(t, database, f.user, "Nook")
 	project, err := f.tasks.CreateProject(context.Background(), f.workspace, f.user, "General", "GEN", "#7c3aed", false,
 		"setup", timestamp.Now())
 	if err != nil {
@@ -404,7 +404,7 @@ func (f *fixture) count(query string, args ...any) int64 {
 }
 
 // seedApp stores the workspace's GitHub App (id 77, webhook secret "hook-secret"), installation 1234 and the
-// project linked to acme/repo with label "Orbit". client false seeds an app from before PR review.
+// project linked to acme/repo with label "Nook". client false seeds an app from before PR review.
 func (f *fixture) seedApp(client bool) {
 	f.t.Helper()
 	var clientID, clientSecret, callback any
@@ -418,7 +418,7 @@ func (f *fixture) seedApp(client bool) {
 		f.workspace.String())
 	f.exec("INSERT INTO github_installation_repositories (installation_id, repository) VALUES (1234, 'acme/repo')")
 	f.exec("INSERT INTO github_project_connections (project_id, workspace_id, installation_id, repository, label) "+
-		"VALUES ($1, $2, 1234, 'acme/repo', 'Orbit')", f.project.String(), f.workspace.String())
+		"VALUES ($1, $2, 1234, 'acme/repo', 'Nook')", f.project.String(), f.workspace.String())
 }
 
 // addMember adds a workspace member (role member) and returns their id and session cookie.

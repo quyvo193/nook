@@ -86,7 +86,7 @@ export async function collabTicket(client: OrbitClient, pageId: string): Promise
   }
 }
 
-/** An Orbit file (`/api/…`) an admin deleted: the server answers 410. */
+/** An Nook file (`/api/…`) an admin deleted: the server answers 410. */
 export async function fileDeleted(server: string, token: string, url: string): Promise<boolean> {
   if (!url.startsWith('/api/')) return false
   try {
@@ -97,7 +97,7 @@ export async function fileDeleted(server: string, token: string, url: string): P
   }
 }
 
-/** An Orbit file (`/api/…`, which needs the session) as a data URL, for the page editor's web view; `null` when it fails. */
+/** An Nook file (`/api/…`, which needs the session) as a data URL, for the page editor's web view; `null` when it fails. */
 export async function fileDataUrl(server: string, token: string, url: string): Promise<string | null> {
   if (!url.startsWith('/api/')) return null
   try {

@@ -9,7 +9,7 @@ import (
 	"github.com/coollabsio/orbit/server/internal/platform/timestamp"
 )
 
-// The cron rules of stored schedules, the same as in Orbit 0.5.1, with no seconds field (seconds are always 0):
+// The cron rules of stored schedules, the same as in Nook 0.5.1, with no seconds field (seconds are always 0):
 // five fields (minute, hour, day of month, month, day of week), evaluated in UTC. Days of the week are 1–7 from
 // Sunday (0 is invalid), names are accepted for months and days, `?` means any in the two day fields, a step
 // is 1 to the field's maximum, and a time must match both day fields. Times run from 1970 to 2100.

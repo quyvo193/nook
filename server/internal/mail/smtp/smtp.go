@@ -131,7 +131,7 @@ var DataAccepted = DataDecision{}
 func RejectData(reply Reply) DataDecision { return DataDecision{Rejected: true, Reply: reply} }
 
 // SessionHandler is the server side of a session: recipient lookup and message intake. The context it gets is
-// never cancelled by a server shutdown: a running call completes, as in Orbit 0.5.1.
+// never cancelled by a server shutdown: a running call completes, as in Nook 0.5.1.
 type SessionHandler interface {
 	// Rcpt decides one RCPT TO. rcpt is the raw forward-path between `<` and `>` (source routes, quotes and `%`
 	// included), so the handler's address rules see exactly what the client sent.

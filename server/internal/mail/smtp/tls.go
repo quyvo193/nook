@@ -5,7 +5,7 @@ package smtp
 // The certificate chain and key come from PEM files (ORBIT_MAIL_TLS_CERT / ORBIT_MAIL_TLS_KEY), whose modification
 // times a watcher polls, or from PEM bytes that the server swaps in (a certificate from Admin → Mail). A pair that
 // cannot be read or does not match keeps the last good configuration. A handle can start empty: then the listener
-// offers no STARTTLS until a certificate is loaded. The configuration follows the rustls one of Orbit 0.5.1 (ring
+// offers no STARTTLS until a certificate is loaded. The configuration follows the rustls one of Nook 0.5.1 (ring
 // provider): TLS 1.2 and 1.3, ECDHE with AES-GCM or ChaCha20-Poly1305, X25519/P-256/P-384.
 
 import (
@@ -30,7 +30,7 @@ import (
 	"time"
 )
 
-// CertExpiryWarning is how long before not_after Orbit starts to warn (spec §4.5).
+// CertExpiryWarning is how long before not_after Nook starts to warn (spec §4.5).
 const CertExpiryWarning = 7 * 24 * time.Hour
 
 // TlsErrorKind is the variant of a TlsError.
@@ -76,7 +76,7 @@ func (e *TlsError) Error() string {
 
 func (e *TlsError) Unwrap() error { return e.Err }
 
-// rustIoError formats an OS error as Orbit 0.5.1 did: `No such file or directory (os error 2)`.
+// rustIoError formats an OS error as Nook 0.5.1 did: `No such file or directory (os error 2)`.
 func rustIoError(err error) string {
 	var errno syscall.Errno
 	if errors.As(err, &errno) {
@@ -275,7 +275,7 @@ func (h *TlsAcceptorHandle) Accept(conn net.Conn) (net.Conn, TlsInfo, error) {
 	return tc, TlsInfo{Version: rustlsVersionName(state.Version), Cipher: rustlsSuiteName(state.CipherSuite)}, nil
 }
 
-// rustlsVersionName is the version text that Orbit 0.5.1 recorded.
+// rustlsVersionName is the version text that Nook 0.5.1 recorded.
 func rustlsVersionName(v uint16) string {
 	switch v {
 	case tls.VersionTLS13:

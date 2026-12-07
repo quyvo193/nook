@@ -137,11 +137,11 @@ test('a server too old for the app passkey sign-in says so, and opens no browser
   const old = server([{ status: 403, body: { type: 'about:blank', title: 'Forbidden origin', status: 403, code: 'origin_forbidden', detail: 'The request origin is not allowed.', instance: '/api/v1/auth/passkey/app/start', request_id: 'r1' } }])
   const phone = device({ type: 'success', url: 'orbit://auth/callback?handoff=h1' })
   const error = await startPasskeySignIn(old.client, phone).catch((reason: unknown) => reason)
-  expect(providerErrorMessage(error)).toBe('This server runs an older Orbit version that cannot sign in to the app with a passkey. Sign in with your password, or ask the server admin to update Orbit.')
+  expect(providerErrorMessage(error)).toBe('This server runs an older Nook version that cannot sign in to the app with a passkey. Sign in with your password, or ask the server admin to update Nook.')
   expect(phone.opened).toEqual([])
 
   const missing = server([{ status: 404, body: { type: 'about:blank', title: 'Route not found', status: 404, code: 'route_not_found', detail: 'The requested route does not exist.', instance: '/api/v1/auth/passkey/app/start', request_id: 'r2' } }])
-  await expect(startPasskeySignIn(missing.client, phone)).rejects.toThrow('older Orbit version')
+  await expect(startPasskeySignIn(missing.client, phone)).rejects.toThrow('older Nook version')
 })
 
 test('a closed passkey page exchanges nothing, and a redirect without a handoff is an error', async () => {
@@ -221,7 +221,7 @@ test('sign-in methods list the password, then the connected providers', () => {
 
 test('error codes read as sentences; unknown codes keep the server detail', () => {
   expect(providerErrorMessage(problem(409, 'last_sign_in_method'))).toBe('This is your only way to sign in. Set a password or connect another account first.')
-  expect(providerErrorMessage(problem(403, 'registration_closed'))).toBe('No Orbit account uses this email address, and this server does not let new people sign up.')
+  expect(providerErrorMessage(problem(403, 'registration_closed'))).toBe('No Nook account uses this email address, and this server does not let new people sign up.')
   expect(providerErrorMessage(problem(401, 'invalid_credentials', 'Wrong email or password.'))).toBe('Wrong email or password.')
   expect(providerErrorMessage(new Error('Network request failed'))).toBe('Network request failed')
 })

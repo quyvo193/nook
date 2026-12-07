@@ -1,11 +1,11 @@
 package mail
 
 // SPF, DKIM and DMARC checks for inbound mail, and the Authentication-Results header (RFC 8601). The checks themselves port mail-auth 0.13.3 (auth_spf.go, auth_dkim.go, auth_dmarc.go) so the
-// verdicts match those of Orbit 0.5.1. Orbit keeps only verdicts: DMARC decides the folder (a failure goes to Spam) and
+// verdicts match those of Nook 0.5.1. Nook keeps only verdicts: DMARC decides the folder (a failure goes to Spam) and
 // a DNS temporary error makes the listener answer 451 4.4.3. ARC is not evaluated.
 //
 // In relay mode the relay has already run the checks; TrustedRelayResults reads its pinned header instead. In both
-// modes StripAuthResults removes incoming headers that claim Orbit's own authserv-id.
+// modes StripAuthResults removes incoming headers that claim Nook's own authserv-id.
 
 import (
 	"context"
@@ -59,7 +59,7 @@ func (a *Authenticator) Check(ctx context.Context, raw []byte, peerIP netip.Addr
 }
 
 // CheckRelayed checks a message that a mail provider received and delivered over HTTPS: the provider saw the
-// sending server, so its SPF result stands in for Orbit's (nil is none); Orbit verifies DKIM and evaluates DMARC
+// sending server, so its SPF result stands in for Nook's (nil is none); Nook verifies DKIM and evaluates DMARC
 // itself. helo is the SPF domain of last resort, as in Check.
 func (a *Authenticator) CheckRelayed(ctx context.Context, raw []byte, mailFrom, helo string, spf *ProviderSpf) AuthOutcome {
 	fallback := strings.TrimRight(helo, ".")
@@ -211,7 +211,7 @@ func lowerASCIIString(s string) string {
 
 // ---------------------------------------------------------------- Authentication-Results
 
-// AuthenticationResults is the value of Orbit's Authentication-Results header (RFC 8601), without the field name.
+// AuthenticationResults is the value of Nook's Authentication-Results header (RFC 8601), without the field name.
 //
 // Domains come from the sender (HELO, MAIL FROM, d=, From), so a domain that is not plain letters, digits, `-`,
 // `_` and `.` is left out rather than escaped.
@@ -371,7 +371,7 @@ func authservID(value []byte) (string, int) {
 }
 
 // StripAuthResults removes every Authentication-Results field whose authserv-id is authservID (case-insensitive),
-// so a sender cannot forge Orbit's own results (RFC 8601 §5). Other fields and the body are kept byte for byte.
+// so a sender cannot forge Nook's own results (RFC 8601 §5). Other fields and the body are kept byte for byte.
 func StripAuthResults(raw []byte, authservIDValue string) []byte {
 	wanted := lowerASCIIString(authservIDValue)
 	out := make([]byte, 0, len(raw))

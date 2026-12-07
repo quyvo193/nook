@@ -154,7 +154,7 @@ func isEnhanced(token string) bool {
 
 // Suppresses is the suppression rule (the only one): a BounceKindHard bounce whose enhanced status is 5.1.x (a bad
 // address or domain) or 5.2.1 (a disabled mailbox) or, with no enhanced status, whose reply is 550, 551 or 553.
-// Every other bounce (a policy, content or size refusal, Orbit's own refusal, a give-up) leaves the address off
+// Every other bounce (a policy, content or size refusal, Nook's own refusal, a give-up) leaves the address off
 // the list.
 func Suppresses(kind BounceKind, enhanced *string, reply *uint16) bool {
 	if kind != BounceKindHard {

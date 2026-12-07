@@ -1,6 +1,6 @@
 package files
 
-// An in-memory S3 server for tests: path-style URLs and only the requests Orbit sends. It checks that
+// An in-memory S3 server for tests: path-style URLs and only the requests Nook sends. It checks that
 // requests are signed, not the signature itself (SigV4Authorization has its own test against AWS's example).
 
 import (

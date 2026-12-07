@@ -71,7 +71,7 @@ func installSeedData(ctx context.Context, database *db.Database, cfg config.Conf
 			userID = developer.ID
 		} else {
 			userID = id.New()
-			if err := insertSeedUser(ctx, database, userID, seedEmail, "Orbit Developer", 1, now); err != nil {
+			if err := insertSeedUser(ctx, database, userID, seedEmail, "Nook Developer", 1, now); err != nil {
 				return "", err
 			}
 		}
@@ -80,7 +80,7 @@ func installSeedData(ctx context.Context, database *db.Database, cfg config.Conf
 			"role <> 'guest' ORDER BY created_at LIMIT 1", userID).Scan(&workspace)
 		switch {
 		case errors.Is(err, sql.ErrNoRows):
-			created, err := workspaces.NewStore(database, false).Create(ctx, userID, "Orbit Development", seedRequestID, now)
+			created, err := workspaces.NewStore(database, false).Create(ctx, userID, "Nook Development", seedRequestID, now)
 			if err != nil {
 				return "", err
 			}
@@ -106,7 +106,7 @@ func installSeedData(ctx context.Context, database *db.Database, cfg config.Conf
 		memberID = member.ID
 	} else {
 		memberID = id.New()
-		if err := insertSeedUser(ctx, database, memberID, seedMemberEmail, "Orbit Member", 0, now); err != nil {
+		if err := insertSeedUser(ctx, database, memberID, seedMemberEmail, "Nook Member", 0, now); err != nil {
 			return "", err
 		}
 	}
@@ -161,7 +161,7 @@ func installSeedData(ctx context.Context, database *db.Database, cfg config.Conf
 		if _, err := store.CreateTask(ctx, workspaceID, userID, tasks.CreateTask{
 			ProjectID:   projectID,
 			StatusID:    statusID,
-			Title:       "Review the Orbit foundation",
+			Title:       "Review the Nook foundation",
 			Description: "A safe, idempotent development seed record.",
 			Priority:    "medium",
 			AssigneeIDs: []id.ID{userID},
@@ -203,7 +203,7 @@ func insertSeedUser(ctx context.Context, database *db.Database, userID id.ID, em
 	return err
 }
 
-// completeSetup is the seed's complete_setup: the developer becomes the root user with the workspace "Orbit
+// completeSetup is the seed's complete_setup: the developer becomes the root user with the workspace "Nook
 // Development" and its project "Foundation" (WorkspaceDefaults, insert_first_workspace).
 func completeSetup(ctx context.Context, people *identity.Store, now timestamp.Millis) (id.ID, id.ID, id.ID, error) {
 	token, err := people.InitializeSetupToken(ctx, now)
@@ -228,7 +228,7 @@ func completeSetup(ctx context.Context, people *identity.Store, now timestamp.Mi
 		if _, err := tx.ExecContext(ctx, "INSERT INTO workspaces (id, name, version, owner_membership_id, created_at, "+
 			"updated_at, billing_exempt, trial_started_at) VALUES ($1, $2, $3, $4, $5, $6, CASE WHEN EXISTS (SELECT 1 "+
 			"FROM workspaces WHERE billing_exempt = 1) THEN 0 ELSE 1 END, $5)",
-			workspaceID, "Orbit Development", int64(0), ownerID, now, now); err != nil {
+			workspaceID, "Nook Development", int64(0), ownerID, now, now); err != nil {
 			return err
 		}
 		if _, err := tx.ExecContext(ctx, "INSERT INTO memberships (id, workspace_id, user_id, role, version, created_at, "+
@@ -254,7 +254,7 @@ func completeSetup(ctx context.Context, people *identity.Store, now timestamp.Mi
 		return teamspaces.InsertDefault(ctx, tx, workspaceID, userID, now)
 	}
 	err = people.CompleteSetup(ctx, identity.RootAccountRequest{Token: token, Email: seedEmail,
-		DisplayName: "Orbit Developer", PasswordHash: seedPasswordHash}, userID, firstWorkspace, now)
+		DisplayName: "Nook Developer", PasswordHash: seedPasswordHash}, userID, firstWorkspace, now)
 	return userID, workspaceID, projectID, err
 }
 

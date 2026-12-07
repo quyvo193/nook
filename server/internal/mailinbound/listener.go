@@ -37,7 +37,7 @@ const (
 	proxyTimeout = 5 * time.Second
 	// certPoll is how often the certificate files are checked for a change.
 	certPoll = 60 * time.Second
-	// TraceHeadroom is room for the Received and Authentication-Results headers Orbit adds to a message that is
+	// TraceHeadroom is room for the Received and Authentication-Results headers Nook adds to a message that is
 	// at the size limit.
 	TraceHeadroom uint64 = 16 * 1024
 	// healthTest marks a health test recipient in the session's opaque recipient ids.
@@ -361,7 +361,7 @@ func (l *MailListener) postmaster(ctx context.Context, now timestamp.Millis) (ma
 	return lookup, nil
 }
 
-// authenticate is SPF, DKIM and DMARC: the relay's pinned header in relay mode, Orbit's checks in direct mode.
+// authenticate is SPF, DKIM and DMARC: the relay's pinned header in relay mode, Nook's checks in direct mode.
 // nil is a DNS temporary error.
 func (l *MailListener) authenticate(ctx context.Context, sc *smtp.SessionContext, envelope *smtp.Envelope,
 	raw []byte) *mail.AuthOutcome {
@@ -498,7 +498,7 @@ func unchecked() mail.AuthOutcome {
 	return mail.AuthOutcome{Spf: mail.VerdictNone, Dkim: mail.VerdictNone, Dmarc: mail.DmarcVerdictNone}
 }
 
-// traceHeaders is the Received (RFC 5321 §4.4) and Authentication-Results (RFC 8601) fields Orbit puts on top of
+// traceHeaders is the Received (RFC 5321 §4.4) and Authentication-Results (RFC 8601) fields Nook puts on top of
 // the message, CRLF-terminated and folded.
 func traceHeaders(hostname string, sc *smtp.SessionContext, auth *mail.AuthOutcome, now time.Time) string {
 	helo := "unknown"
@@ -514,7 +514,7 @@ func traceHeaders(hostname string, sc *smtp.SessionContext, auth *mail.AuthOutco
 		protocol = fmt.Sprintf("ESMTPS (%s %s)", safeText(sc.Tls.Version), safeText(sc.Tls.Cipher))
 	}
 	results := strings.ReplaceAll(mail.AuthenticationResults(hostname, *auth), "; ", ";\r\n\t")
-	return fmt.Sprintf("Received: from %s ([%s])\r\n\tby %s (Orbit) with %s;\r\n\t%s\r\n"+
+	return fmt.Sprintf("Received: from %s ([%s])\r\n\tby %s (Nook) with %s;\r\n\t%s\r\n"+
 		"Authentication-Results: %s\r\n", helo, ip, hostname, protocol, rfc2822(now), results)
 }
 

@@ -1,4 +1,4 @@
-// Package billing is Orbit Cloud billing: one flat-price Stripe
+// Package billing is Nook Cloud billing: one flat-price Stripe
 // subscription per workspace. A new workspace is on a trial: writable, within the trial limits. After that, a
 // workspace whose subscription does not grant access is read-only: reads work, writes answer 402
 // workspace_read_only (Guard). On a self-hosted server none of this is mounted.

@@ -17,7 +17,7 @@ async function bootstrapOwner(page: Page) {
   const setupUrl = process.env.ORBIT_SETUP_URL
   if (!setupUrl) throw new Error('ORBIT_SETUP_URL must be provided by just e2e')
   await page.goto(setupUrl)
-  await page.getByLabel('Your name').fill('Orbit Owner')
+  await page.getByLabel('Your name').fill('Nook Owner')
   await page.getByLabel('Email').fill('owner@orbit.test')
   await page.getByLabel('Password', { exact: true }).fill('correct horse battery staple')
   await page.getByRole('button', { name: 'Create root account' }).click()
@@ -28,7 +28,7 @@ async function bootstrapOwner(page: Page) {
   await page.getByRole('button', { name: 'Create project' }).click()
   await expect(page).toHaveURL(/\/tasks(?:\?|$)/)
 
-  await page.getByRole('button', { name: 'Account menu for Orbit Owner' }).click()
+  await page.getByRole('button', { name: 'Account menu for Nook Owner' }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
   await expect(page).toHaveURL(/\/login$/)
   await page.getByLabel('Email').fill('owner@orbit.test')

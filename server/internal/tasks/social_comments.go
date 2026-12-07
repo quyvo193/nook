@@ -34,7 +34,7 @@ func MarkdownContent(body string, mentioned []id.ID) CommentContent {
 	return CommentContent{markdown: true, body: body, mentioned: mentioned}
 }
 
-// ImportedComment is what an imported comment keeps from the source tool; nil takes Orbit's value.
+// ImportedComment is what an imported comment keeps from the source tool; nil takes Nook's value.
 type ImportedComment struct {
 	// An active member who is not a guest.
 	AuthorID  *id.ID

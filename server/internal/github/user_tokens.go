@@ -49,7 +49,7 @@ func TokenAPI(err error) *httpx.Error {
 	switch {
 	case errors.Is(err, ErrNotConnected):
 		return conflict("github_not_connected", "Connect GitHub",
-			"Connect your GitHub account to use pull requests in Orbit.")
+			"Connect your GitHub account to use pull requests in Nook.")
 	case errors.Is(err, ErrBroken):
 		return conflict("github_reconnect", "Reconnect GitHub",
 			"GitHub no longer accepts your connection. Connect GitHub again.")
@@ -58,7 +58,7 @@ func TokenAPI(err error) *httpx.Error {
 			"This workspace has no GitHub App. Ask an admin to add one.")
 	case errors.Is(err, ErrNeedsRecreate):
 		return conflict("github_app_recreate", "Upgrade the GitHub App",
-			"This workspace's GitHub App is from an older Orbit version. Ask an admin to upgrade it.")
+			"This workspace's GitHub App is from an older Nook version. Ask an admin to upgrade it.")
 	}
 	return APIError(err)
 }

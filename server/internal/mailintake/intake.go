@@ -1,5 +1,5 @@
 // Package mailintake is the only way a received message enters
-// Orbit (spec §4.2, §4.3). The listener calls Accept and replies 250 only when it returns no error.
+// Nook (spec §4.2, §4.3). The listener calls Accept and replies 250 only when it returns no error.
 //
 // The raw message is sealed with each recipient workspace's data key (associated data mail-raw:<receipt_id>)
 // and installed as a blob before the write transaction; the blob row, the receipt with its recipients and the
@@ -33,7 +33,7 @@ import (
 type SourceKind int
 
 const (
-	// SourceSmtp is Orbit's SMTP listener.
+	// SourceSmtp is Nook's SMTP listener.
 	SourceSmtp SourceKind = iota
 	// SourceProvider is a provider's webhook (provider intake).
 	SourceProvider
@@ -86,9 +86,9 @@ type Recipient struct {
 // InboundMessage is the adapter contract (spec §4.2).
 type InboundMessage struct {
 	Source Source
-	// Raw is the message as received (dot-unstuffed, CRLF line ends), with Orbit's own trace headers.
+	// Raw is the message as received (dot-unstuffed, CRLF line ends), with Nook's own trace headers.
 	Raw []byte
-	// TraceLen is the length of the trace headers Orbit put in front of Raw. The dedupe hash skips them.
+	// TraceLen is the length of the trace headers Nook put in front of Raw. The dedupe hash skips them.
 	TraceLen int
 	// MailFrom is nil for the null sender <>.
 	MailFrom   *string

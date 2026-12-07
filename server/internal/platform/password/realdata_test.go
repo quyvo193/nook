@@ -1,6 +1,6 @@
 package password
 
-// A proof on a copy of a real database: the dev seed users, whose hashes Orbit 0.5.1 wrote, verify with the
+// A proof on a copy of a real database: the dev seed users, whose hashes Nook 0.5.1 wrote, verify with the
 // dev password. Set ORBIT_PROOF_DB to an SQLite copy of a dev database; the test skips without it.
 
 import (

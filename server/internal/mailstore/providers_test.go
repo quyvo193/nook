@@ -218,7 +218,7 @@ func TestProviderSettingsAreCleaned(t *testing.T) {
 		if !errors.Is(err, Invalid("secrets")) {
 			t.Fatalf("incomplete secrets: %v", err)
 		}
-		// regenerate is only for the secrets Orbit makes
+		// regenerate is only for the secrets Nook makes
 		_, err = f.store.UpdateProvider(f.ctx, ProviderScopeInstance, f.owner, provider.ID,
 			ProviderChange{Regenerate: true}, "request")
 		if !errors.Is(err, Invalid("regenerate_secrets")) {

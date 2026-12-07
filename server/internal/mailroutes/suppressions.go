@@ -76,7 +76,7 @@ type addMailSuppressionRequest struct {
 	Detail  *string `json:"detail"`
 }
 
-// addMailSuppression puts an address on the suppression list by hand (owners and admins); Orbit skips it when it
+// addMailSuppression puts an address on the suppression list by hand (owners and admins); Nook skips it when it
 // sends. A 409 suppression_exists when it is on the list already.
 func (h *handlers) addMailSuppression(c *httpx.Ctx) error {
 	var body addMailSuppressionRequest

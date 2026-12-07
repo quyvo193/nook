@@ -318,10 +318,10 @@ func deliverByRoute(ctx context.Context, state *SendJobState, outbound *mailstor
 	if route.WorkspaceID == nil && route.Kind != mailstore.SendRouteKindDirect {
 		deliveryCtx = state.InstanceDelivery
 	}
-	// Orbit Cloud never sends from its own servers: port 25 there is for incoming mail only.
+	// Nook Cloud never sends from its own servers: port 25 there is for incoming mail only.
 	var adapter Delivery
 	if route.Kind == mailstore.SendRouteKindDirect && state.Mail.Cloud() {
-		adapter = Refuse{"Orbit Cloud does not send mail directly. Use an SMTP relay or an email API route."}
+		adapter = Refuse{"Nook Cloud does not send mail directly. Use an SMTP relay or an email API route."}
 	} else {
 		adapter = AdapterFor(route, secrets, deliveryCtx)
 	}

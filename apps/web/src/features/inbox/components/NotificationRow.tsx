@@ -64,7 +64,7 @@ export function NotificationRow({ notification, rows, onOpen }: { notification: 
           <Import className="size-4 text-muted-foreground" />
         </span>
       ) : notification.kind.startsWith('github_') && notification.actor_user_id === notification.recipient_user_id ? (
-        // who acted on GitHub has no Orbit account: the GitHub mark, not the reader's own avatar
+        // who acted on GitHub has no Nook account: the GitHub mark, not the reader's own avatar
         <span aria-hidden="true" className="pointer-events-none absolute top-1/2 left-[30px] flex size-7 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-foreground [&_svg]:size-4">
           <ProviderMark provider="github" />
         </span>

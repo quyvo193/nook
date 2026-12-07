@@ -128,7 +128,7 @@ func newDeliverFixture(t *testing.T, database *db.Database) *deliverFixture {
 	now := timestamp.Now()
 	f := &deliverFixture{t: t, ctx: ctx, database: database, fake: &fakeAdapter{}, instanceFake: &fakeAdapter{}}
 	f.user = testdb.User(t, database, "owner@example.com")
-	f.workspace = testdb.Workspace(t, database, f.user, "Orbit")
+	f.workspace = testdb.Workspace(t, database, f.user, "Nook")
 	f.membership = f.membershipOf(f.workspace, f.user)
 	if f.exec("UPDATE instance_settings SET mail_enabled = 1 WHERE id = 1") == 0 {
 		t.Fatal("no instance_settings row")

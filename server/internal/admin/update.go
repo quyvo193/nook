@@ -27,7 +27,7 @@ const (
 	maxVersionAnswerBytes = 4 * 1024
 )
 
-// UpdateCheck asks the coolLabs CDN for the latest Orbit release, at most once a day (once an
+// UpdateCheck asks the coolLabs CDN for the latest Nook release, at most once a day (once an
 // hour after a failure). The request runs when an admin asks; there is no background loop.
 type UpdateCheck struct {
 	url     string
@@ -74,7 +74,7 @@ func (u *UpdateCheck) NewerVersion(ctx context.Context) string {
 func (u *UpdateCheck) fetch(ctx context.Context) *semver {
 	version, err := u.ask(ctx)
 	if err != nil {
-		slog.Warn("the update check could not read the latest Orbit version", "error", err.Error())
+		slog.Warn("the update check could not read the latest Nook version", "error", err.Error())
 		return nil
 	}
 	parsed, ok := parseSemver(strings.TrimLeft(strings.TrimSpace(version), "v"))

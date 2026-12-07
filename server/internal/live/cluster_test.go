@@ -193,7 +193,7 @@ func TestServersOfOneDatabaseShareEventsPresenceSignalsAndAccessChecks(t *testin
 	}
 }
 
-// The live messages keep the JSON of Orbit 0.5.1 servers, so old and new servers can share one database.
+// The live messages keep the JSON of Nook 0.5.1 servers, so old and new servers can share one database.
 func TestLiveMessagesUseTheRustJSON(t *testing.T) {
 	workspace := id.MustParse("01934f5e-0000-7000-8000-000000000001")
 	raw, _ := json.Marshal(liveMessage{Type: "events", WorkspaceID: &workspace})

@@ -1,7 +1,7 @@
 package databases
 
 // Date functions in the reader's time zone. A day without time has no zone: its parts are the
-// day itself; it meets a moment at midnight of the reader's zone. Timestamps keep the range of Orbit 0.5.1.
+// day itself; it meets a moment at midnight of the reader's zone. Timestamps keep the range of Nook 0.5.1.
 
 import (
 	"fmt"
@@ -101,7 +101,7 @@ func floorDiv(a, b int64) int64 {
 	return q
 }
 
-// spanLimits are the limits of each span unit, as in Orbit 0.5.1.
+// spanLimits are the limits of each span unit, as in Nook 0.5.1.
 var spanLimits = map[string]int64{"years": 19_998, "months": 239_976, "weeks": 1_043_497, "days": 7_304_484,
 	"hours": 175_307_616, "minutes": 10_518_456_960}
 

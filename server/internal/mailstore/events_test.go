@@ -159,7 +159,7 @@ func TestProviderDeferralDeliveryAndRetry(t *testing.T) {
 			response != GaveUp+": "+deferredDefault {
 			t.Fatalf("gave up %s %s %q", status, kind, response)
 		}
-		// Delivery wins over Orbit's own deferral, whatever its time.
+		// Delivery wins over Nook's own deferral, whatever its time.
 		route2, _, late := f.routed("late@out.test", "l1@one.test")
 		f.exec("UPDATE mail_outbound_recipients SET status = 'deferred', next_attempt_at = 99, updated_at = 50 "+
 			"WHERE id = $1", late)

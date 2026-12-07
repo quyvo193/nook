@@ -1,5 +1,5 @@
-// Package db opens Orbit's database, SQLite or Postgres: the pragmas, pool sizes, ownership locks, write lock
-// scopes and migration catalog. Databases of older servers (Orbit 0.5.1 and earlier) open without a change.
+// Package db opens Nook's database, SQLite or Postgres: the pragmas, pool sizes, ownership locks, write lock
+// scopes and migration catalog. Databases of older servers (Nook 0.5.1 and earlier) open without a change.
 package db
 
 import (
@@ -40,8 +40,8 @@ const (
 	postgresLocaleCheck = "SELECT 'B' < 'a' AND lower('Ü') = 'ü' AND to_tsvector('simple', 'Ü') = to_tsvector('simple', 'ü')"
 )
 
-// ErrOwned is the error of an open while another Orbit process owns the database.
-var ErrOwned = errors.New("database is already owned by another Orbit process")
+// ErrOwned is the error of an open while another Nook process owns the database.
+var ErrOwned = errors.New("database is already owned by another Nook process")
 
 type Backend int
 
@@ -57,7 +57,7 @@ func (b Backend) String() string {
 	return "sqlite"
 }
 
-// Access is how an open holds the database against other Orbit processes. A SQLite database is always held
+// Access is how an open holds the database against other Nook processes. A SQLite database is always held
 // alone; on Postgres several servers share it, and restore and reset need it alone.
 type Access int
 
@@ -200,7 +200,7 @@ func openPostgres(ctx context.Context, c Config) (*Database, error) {
 		return fail(openError(err))
 	}
 	if !localeOK {
-		return fail(fmt.Errorf("Postgres database %s does not order and fold text like Orbit needs; create it with "+
+		return fail(fmt.Errorf("Postgres database %s does not order and fold text like Nook needs; create it with "+
 			"CREATE DATABASE <name> TEMPLATE template0 ENCODING 'UTF8' LOCALE_PROVIDER builtin "+
 			"BUILTIN_LOCALE 'C.UTF-8' LOCALE 'C.UTF-8'", redacted))
 	}
@@ -218,7 +218,7 @@ func openPostgres(ctx context.Context, c Config) (*Database, error) {
 
 // LockDatabaseOwnership takes the lock that makes this process the only owner of the database at path, creating
 // an empty database file if none exists. The lock is a separate <database>.lock file next to the resolved
-// database path, held with flock, which older servers (Orbit 0.5.1) also take, so they are excluded too. Symlink
+// database path, held with flock, which older servers (Nook 0.5.1) also take, so they are excluded too. Symlink
 // aliases resolve to the same lock file; hard links are refused, because SQLite does not support them.
 func LockDatabaseOwnership(path string) (*os.File, error) {
 	openError := func(err error) error {

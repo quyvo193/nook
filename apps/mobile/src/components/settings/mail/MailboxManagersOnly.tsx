@@ -16,7 +16,7 @@ export function MailManagerPage({ title, onRefresh, children }: { title: string;
     <SettingsShell title="Settings" nav={WORKSPACE_NAV} onRefresh={mailOn && canManage ? onRefresh : undefined}>
       {!mailOn ? (
         <SettingsCard title={title}>
-          <Note>Mail is off on this Orbit server. An instance administrator can turn it on in Admin → Mail.</Note>
+          <Note>Mail is off on this Nook server. An instance administrator can turn it on in Admin → Mail.</Note>
         </SettingsCard>
       ) : !canManage ? (
         <SettingsCard title={title}>

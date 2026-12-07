@@ -107,12 +107,12 @@ export async function adminUsers(client: OrbitClient, search: string, cursor?: s
   return { items: data.items, next: data.next_cursor ?? null }
 }
 
-/** The number of accounts and, on Orbit Cloud, of ongoing and expired trials (the web's Overview card). */
+/** The number of accounts and, on Nook Cloud, of ongoing and expired trials (the web's Overview card). */
 export async function adminUserSummary(client: OrbitClient): Promise<AdminUserSummary> {
   return (await getAdminUserSummary({ client, throwOnError: true })).data
 }
 
-/** A newer Orbit release (`latest_version`, `release_url`), when the server found one. */
+/** A newer Nook release (`latest_version`, `release_url`), when the server found one. */
 export async function updateStatus(client: OrbitClient): Promise<UpdateStatus> {
   return (await getUpdateStatus({ client, throwOnError: true })).data
 }
@@ -320,12 +320,12 @@ export function adminActions(user: AdminUser, viewer: { id: string; root: boolea
   return ['change-email', ...admin, 'recovery-link', ...(user.two_factor ? (['reset-two-factor'] as const) : []), 'suspend']
 }
 
-/** Orbit Cloud emails the person about these, so they need a mail server there. */
+/** Nook Cloud emails the person about these, so they need a mail server there. */
 const EMAILS_THE_PERSON_ON_CLOUD: ReadonlySet<AdminAction> = new Set(['change-email', 'recovery-link', 'reset-two-factor'])
 
 /** Why the Manage menu offers `action` but turns it off, or null when it can run. */
 export function adminActionBlocked(action: AdminAction, options: Pick<AuthOptions, 'billing_enabled' | 'email_enabled'> | undefined): string | null {
-  return options?.billing_enabled === true && !options.email_enabled && EMAILS_THE_PERSON_ON_CLOUD.has(action) ? 'Needs a mail server on Orbit Cloud' : null
+  return options?.billing_enabled === true && !options.email_enabled && EMAILS_THE_PERSON_ON_CLOUD.has(action) ? 'Needs a mail server on Nook Cloud' : null
 }
 
 /** `Root`, `Admin`, `2FA`, `Suspended`: the badges beside a user's name. A deleted account has only `Deleted`. */
@@ -354,7 +354,7 @@ const JOB_LABELS: Record<string, string> = {
 export const jobLabel = (kind: string) => JOB_LABELS[kind] ?? kind
 export const limitText = (limit: number | null | undefined) => (limit == null ? 'no limit' : String(limit))
 
-/** How often the settings refresh: every 1 s while Orbit counts the files to move, every 2 s while images
+/** How often the settings refresh: every 1 s while Nook counts the files to move, every 2 s while images
     compress, every 5 s while files move, else not at all. */
 export function settingsPollInterval(storage: StorageView | undefined): number | false {
   if (storage?.checking) return 1000

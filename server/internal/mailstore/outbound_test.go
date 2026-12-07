@@ -50,7 +50,7 @@ func newSendFixture(t *testing.T, database *db.Database) *sendFixture {
 	now := timestamp.Now()
 	owner := testdb.User(t, database, "owner@example.com")
 	f := &sendFixture{t: t, database: database, store: NewStore(database, nil, [32]byte{32}),
-		workspace: testdb.Workspace(t, database, owner, "Orbit"), domain: id.New(), team: id.New(), sales: id.New(),
+		workspace: testdb.Workspace(t, database, owner, "Nook"), domain: id.New(), team: id.New(), sales: id.New(),
 		teamAddress: id.New()}
 	annUser, bobUser := testdb.User(t, database, "ann@example.com"), testdb.User(t, database, "bob@example.com")
 	testdb.Member(t, database, f.workspace, annUser, "member")

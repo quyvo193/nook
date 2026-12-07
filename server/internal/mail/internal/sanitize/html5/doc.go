@@ -3,7 +3,7 @@
 // license that can be found in the LICENSE file.
 
 // Package html is a fork of golang.org/x/net/html v0.62.0 (tokenizer and tree builder only) for the mail
-// sanitizer, which must build the same tree as html5ever, the parser behind the sanitizer of Orbit 0.5.1.
+// sanitizer, which must build the same tree as html5ever, the parser behind the sanitizer of Nook 0.5.1.
 //
 // Changes from upstream, each marked "orbit:" in the code:
 //   - no limit on the depth of the stack of open elements (upstream refuses more than 512; html5ever has no

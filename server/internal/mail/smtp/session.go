@@ -20,7 +20,7 @@ import (
 // already be past).
 const closeGrace = 10 * time.Second
 
-// readBufferSize matches the buffered reader of Orbit 0.5.1, so pipelined bytes land in the buffer the same way.
+// readBufferSize matches the buffered reader of Nook 0.5.1, so pipelined bytes land in the buffer the same way.
 const readBufferSize = 8 * 1024
 
 // RunSession serves one SMTP connection until QUIT, a refusal that closes it, a timeout or the cancellation of ctx
@@ -374,7 +374,7 @@ func protoReply(err error) Reply {
 
 func serve(c *conn, sc *SessionContext, handler SessionHandler, hostname string, starttls bool) (flow, error) {
 	limits := c.limits
-	// Handlers finish their work on shutdown, as the handlers of Orbit 0.5.1 do.
+	// Handlers finish their work on shutdown, as the handlers of Nook 0.5.1 do.
 	hctx := context.WithoutCancel(c.ctx)
 	var txn *Envelope
 	failedRcpt := 0

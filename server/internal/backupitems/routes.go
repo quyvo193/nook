@@ -192,7 +192,7 @@ func (h *routes) open(c *httpx.Ctx, backupID string) (id.ID, backup.BackupSnapsh
 
 func unreadableProblem() *httpx.Error {
 	return httpx.NewError(http.StatusUnprocessableEntity, "backup_unreadable", "Backup unreadable",
-		"Orbit could not read this backup, or it lacks data this restore needs.")
+		"Nook could not read this backup, or it lacks data this restore needs.")
 }
 
 // internal: a database or upload error (BackupItemError::Database or Upload, the storage quota included).

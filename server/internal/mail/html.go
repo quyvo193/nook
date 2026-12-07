@@ -1,7 +1,7 @@
 package mail
 
 // The HTML view document: mail HTML sanitized on each view (no HTML is stored), wrapped in a full document with
-// Orbit's base style sheet and nonce frame script (height, theme, quote folding), and the CSP header that goes
+// Nook's base style sheet and nonce frame script (height, theme, quote folding), and the CSP header that goes
 // with it (spec §6.5).
 //
 // The sanitizer (internal/sanitize, which follows ammonia) removes every element and attribute that is not on the allow
@@ -252,7 +252,7 @@ var colourProperties = []string{"color", "background", "background-color", "back
 var noColourValues = []string{"", "transparent", "none", "inherit", "initial", "unset", "currentcolor"}
 
 // CspHeader returns the `Content-Security-Policy` of the view document. imgSources is a space-separated source list
-// (the image proxy and attachment origins, may be empty); frameAncestors is the Orbit app origin that may frame it.
+// (the image proxy and attachment origins, may be empty); frameAncestors is the Nook app origin that may frame it.
 func CspHeader(nonce, imgSources, frameAncestors string) string {
 	imgSrc := "data:"
 	if sources := cspSources(imgSources); sources != "" {
@@ -263,7 +263,7 @@ func CspHeader(nonce, imgSources, frameAncestors string) string {
 		"font-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors " + cspSources(frameAncestors)
 }
 
-// baseCSS is Orbit's base style sheet. It comes before the mail's own CSS and uses low-specificity selectors, so
+// baseCSS is Nook's base style sheet. It comes before the mail's own CSS and uses low-specificity selectors, so
 // the mail's CSS wins. It has no `"`, nor has frameScript.
 const baseCSS = "body{margin:0;padding:12px 16px;" +
 	"font:14px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1f2328;overflow-wrap:anywhere}" +

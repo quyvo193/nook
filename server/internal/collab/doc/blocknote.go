@@ -1,6 +1,6 @@
 package doc
 
-// BlockNote JSON <-> Yjs (`Y.XmlFragment` in y-prosemirror's layout) for Orbit's page editor.
+// BlockNote JSON <-> Yjs (`Y.XmlFragment` in y-prosemirror's layout) for Nook's page editor.
 //
 // Layout: `blockGroup > blockContainer{id} > <type>{props} [> blockGroup > ...]`; inline text is
 // one XmlText per run of text nodes with marks as formatting attributes (boolean styles `{}`,

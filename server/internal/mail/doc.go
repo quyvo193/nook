@@ -3,7 +3,7 @@
 // vacation rules. The inbound SMTP session, provider intake and provider events are the sub-packages smtp,
 // inbound and events.
 //
-// The outputs are byte-identical to the outputs of Orbit 0.5.1 where they are stored or sent (part ids, body text,
+// The outputs are byte-identical to the outputs of Nook 0.5.1 where they are stored or sent (part ids, body text,
 // AuthOutcome JSON, Authentication-Results, DKIM-Signature, sanitized HTML, built messages). Each area has a
 // golden test (*_golden_test.go) over testdata/<area>; the regenerate command is at the top of each test file.
 //

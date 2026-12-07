@@ -95,7 +95,7 @@ func (s *Service) restoreTo(ctx context.Context, id, databasePath, attachmentPat
 	targetLock, err := db.LockDatabaseOwnership(databasePath)
 	if err != nil {
 		if errors.Is(err, db.ErrOwned) {
-			return newError(KindRestoreTargetOwned, err, "database is currently owned by a serving Orbit process: %s", databasePath)
+			return newError(KindRestoreTargetOwned, err, "database is currently owned by a serving Nook process: %s", databasePath)
 		}
 		return newError(KindIO, err, "%v", err)
 	}

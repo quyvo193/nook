@@ -14,7 +14,7 @@ export interface SettingsNavItem {
   end?: boolean
   /** Shown only to roles that hold this permission. */
   permission?: Permission
-  /** Shown only in Orbit Cloud (billing on). */
+  /** Shown only in Nook Cloud (billing on). */
   cloud?: boolean
   /** Shown only while Mail is on for the server. */
   mail?: boolean
@@ -127,7 +127,7 @@ const AREAS: Record<SettingsAreaName, SettingsArea> = {
       },
     ],
   },
-  /** What belongs to the whole Orbit instance. Only the root user (the account created at setup) sees it. */
+  /** What belongs to the whole Nook instance. Only the root user (the account created at setup) sees it. */
   admin: {
     title: 'Admin',
     icon: SecurityUser,
@@ -143,7 +143,7 @@ const AREAS: Record<SettingsAreaName, SettingsArea> = {
         ],
       },
       {
-        // the Mail app's server settings, and the SMTP server of Orbit's own messages
+        // the Mail app's server settings, and the SMTP server of Nook's own messages
         label: 'Mail',
         items: [
           { to: '/admin/mail/server', label: 'Server', icon: DirectInbox },

@@ -72,7 +72,7 @@ test('zone file: TXT strings quoted and split, MX with priority, absolute names'
     record('dmarc', 'ok', { name: '_dmarc.example.com', value: 'v=DMARC1; p="none"', txt_strings: ['v=DMARC1; p="none"'] }),
   ]))
   expect(text.split('\n')).toEqual([
-    '; Orbit mail records for example.com',
+    '; Nook mail records for example.com',
     '_orbit-verify.example.com.\t3600\tIN\tTXT\t"orbit-verify=abc"',
     'example.com.\t3600\tIN\tMX\t10 mx.orbit.example.',
     'o1._domainkey.example.com.\t3600\tIN\tTXT\t"v=DKIM1; p=A" "B"',

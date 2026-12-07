@@ -284,7 +284,7 @@ func TestMailRefusalsKeepTheWebAppCodes(t *testing.T) {
 		}
 		off := owner.call("GET", m+"/mailboxes", "")
 		expect(t, off, http.StatusForbidden, "mail_disabled")
-		if off.body["detail"] != "Mail is off on this Orbit server. An instance admin can turn it on." {
+		if off.body["detail"] != "Mail is off on this Nook server. An instance admin can turn it on." {
 			t.Fatalf("mail off: %s", off.raw)
 		}
 

@@ -6,7 +6,7 @@ import (
 	"github.com/coollabsio/orbit/server/internal/platform/id"
 )
 
-// WorkspaceAccess is what a workspace may write on Orbit Cloud.
+// WorkspaceAccess is what a workspace may write on Nook Cloud.
 type WorkspaceAccess string
 
 const (

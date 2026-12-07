@@ -37,7 +37,7 @@ func init() {
 		mockPort, mocked := taskimport.DevMockPort(m.Config)
 		mock := "http://127.0.0.1:" + strconv.Itoa(int(mockPort))
 
-		// The cleanup steps run in this order (maintenanceOrder): Notion (D9a), Asana, Linear, Trello, Obsidian, Orbit.
+		// The cleanup steps run in this order (maintenanceOrder): Notion (D9a), Asana, Linear, Trello, Obsidian, Nook.
 		asanaClient := asana.DefaultClientConfig()
 		if mocked {
 			asanaClient.Endpoint = mock + "/asana/api/1.0"

@@ -123,7 +123,7 @@ func restoreBackup(ctx context.Context, cfg config.Config, service func(*files.O
 	var safety string
 	switch {
 	case cfg.Data.DatabaseURL != "":
-		// Opening takes the exclusive ownership lock, so a serving Orbit blocks the restore.
+		// Opening takes the exclusive ownership lock, so a serving Nook blocks the restore.
 		database, err := openDatabase(ctx, cfg.Data, db.Exclusive)
 		if err != nil {
 			return "", err

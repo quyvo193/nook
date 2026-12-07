@@ -1,4 +1,4 @@
-// Package id is Orbit's persistent identifier: a UUIDv7, stored and sent as its
+// Package id is Nook's persistent identifier: a UUIDv7, stored and sent as its
 // canonical lowercase text.
 package id
 

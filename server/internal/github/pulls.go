@@ -1,6 +1,6 @@
 package github
 
-// Reading pull requests from GitHub with the member's token, in the shapes the Orbit API returns.
+// Reading pull requests from GitHub with the member's token, in the shapes the Nook API returns.
 // Nothing here is stored: every answer comes from GitHub and is that member's view.
 
 import (
@@ -18,7 +18,7 @@ const (
 	// maxFilePages is GitHub's own limit for the files of one pull request.
 	maxFilePages = 30
 	listPageSize = 25
-	// maxContentBytes: larger files are not shown in Orbit (open them on GitHub).
+	// maxContentBytes: larger files are not shown in Nook (open them on GitHub).
 	maxContentBytes = 1024 * 1024
 )
 
@@ -29,7 +29,7 @@ type PullRef struct {
 	Number int64
 }
 
-// Repository is `owner/repo`, lower-case: the key Orbit's project connections use.
+// Repository is `owner/repo`, lower-case: the key Nook's project connections use.
 func (p PullRef) Repository() string { return strings.ToLower(p.Owner + "/" + p.Repo) }
 
 func (p PullRef) rest(rest string) string {
@@ -165,7 +165,7 @@ type PullDetail struct {
 	Checks       ChecksSummary `json:"checks"`
 	Merge        MergeInfo     `json:"merge"`
 	Viewer       PullViewer    `json:"viewer"`
-	// Orbit tasks linked to this pull request that the member can see.
+	// Nook tasks linked to this pull request that the member can see.
 	Tasks []PullTaskRef `json:"tasks"`
 }
 

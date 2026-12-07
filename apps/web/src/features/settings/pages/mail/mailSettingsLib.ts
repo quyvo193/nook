@@ -6,7 +6,7 @@ import { writeClipboard } from '@/lib/clipboard'
 
 /** The server's words for a refused mail request (its `detail` names the reason), else `fallback`. */
 export function mailProblem(error: unknown, fallback: string): string {
-  return error instanceof ApiProblem ? error.detail : `${fallback} Orbit did not answer. Check your connection and try again.`
+  return error instanceof ApiProblem ? error.detail : `${fallback} Nook did not answer. Check your connection and try again.`
 }
 
 /** Mail is off for this server (Admin → Mail). */
@@ -83,7 +83,7 @@ export const KIND_LABELS: Record<MailDnsRecordKind, string> = {
 /** Mail reaches the workspace only with these; SPF and DMARC are for reputation. */
 export const REQUIRED: ReadonlySet<MailDnsRecordKind> = new Set(['verify', 'mx'])
 
-/** Orbit signs every sent message with the domain's DKIM key: no mail leaves without its record. */
+/** Nook signs every sent message with the domain's DKIM key: no mail leaves without its record. */
 export const SEND_REQUIRED: ReadonlySet<MailDnsRecordKind> = new Set(['dkim'])
 
 export interface DomainHealth {
@@ -171,7 +171,7 @@ const SPF_FIELD = setting('spf', 'SPF entry', {
   placeholder: 'include:spf.example.com',
   help: 'What the domain’s SPF record must allow for this route: an include, IP addresses (ip4:…), or a whole v=spf1 record.',
 })
-const LATER_SECRET = 'Add the webhook with the Events URL above, then paste its signing secret here. You can also leave it empty and paste it later with Edit: until then, Orbit does not track bounces and complaints.'
+const LATER_SECRET = 'Add the webhook with the Events URL above, then paste its signing secret here. You can also leave it empty and paste it later with Edit: until then, Nook does not track bounces and complaints.'
 const SMTP_PORT = setting('port', 'Port', { input: 'number', placeholder: '587', help: 'Empty: 465 with TLS, 587 with STARTTLS, 25 without TLS.' })
 
 /** The inputs each kind needs (the server's `RouteSecrets` and `RouteSettings`); `direct` needs none. */
@@ -204,7 +204,7 @@ export function routeFields(kind: SendRouteKind): FieldSpec[] {
         { ...SMTP_PORT, defaultValue: '587', help: 'PostShiba takes STARTTLS on port 587 only.' },
         secret('smtp_username', 'SMTP user name'),
         secret('smtp_password', 'SMTP password'),
-        secret('webhook_secret', 'Events webhook secret', `${LATER_SECRET} The signing secret of the events webhook you add for Orbit (not the inbox one).`, false),
+        secret('webhook_secret', 'Events webhook secret', `${LATER_SECRET} The signing secret of the events webhook you add for Nook (not the inbox one).`, false),
         SPF_FIELD,
       ]
     case 'postmark':
@@ -239,7 +239,7 @@ export function routeFields(kind: SendRouteKind): FieldSpec[] {
         secret('secret_access_key', 'Secret access key'),
         setting('topic_arn', 'SNS topic ARN', {
           placeholder: 'arn:aws:sns:…',
-          help: 'The topic your configuration set publishes bounces, complaints and deliveries to. Without it, Orbit refuses SES events.',
+          help: 'The topic your configuration set publishes bounces, complaints and deliveries to. Without it, Nook refuses SES events.',
         }),
       ]
     case 'cloudflare':
@@ -349,7 +349,7 @@ export function routeFormReady(fields: FieldSpec[], form: { settings: FormValues
   return maxBytesValid(form.maxBytes)
 }
 
-/** A route whose events Orbit refuses until the user pastes the provider's webhook signing secret. */
+/** A route whose events Nook refuses until the user pastes the provider's webhook signing secret. */
 /** Whether the new route form shows the events URL: the kinds whose webhook secret the provider makes. */
 export const eventsUrlInForm = (fields: FieldSpec[]) => fields.some((field) => field.name === 'webhook_secret')
 
@@ -409,7 +409,7 @@ const KNOWN_SPF: Partial<Record<SendRouteKind, string>> = {
 }
 
 /**
- * What the route adds to the domain's SPF record (as the server's `expected_spf`): Orbit's host for `direct`, the
+ * What the route adds to the domain's SPF record (as the server's `expected_spf`): Nook's host for `direct`, the
  * provider's include, else the entry the admin set on the route; `null` while a relay has none.
  */
 export function spfHint(kind: SendRouteKind, settings: Pick<RouteSettings, 'spf'> | null | undefined, hostname?: string | null): string | null {
@@ -445,7 +445,7 @@ export function routeSetupSteps(kind: SendRouteKind, eventSecretFromProvider = f
     case 'smtp':
       return [
         'Enter the relay’s SPF entry on the route, so each domain’s SPF record allows it.',
-        'Bounces come back by mail, so the domains must receive their mail through Orbit.',
+        'Bounces come back by mail, so the domains must receive their mail through Nook.',
       ]
     case 'postshiba':
       return [
@@ -474,7 +474,7 @@ export function routeSetupSteps(kind: SendRouteKind, eventSecretFromProvider = f
       return [
         'Verify each domain as an identity in the route’s region (Easy DKIM).',
         'Make a configuration set with open and click tracking off that publishes Bounce, Complaint and Delivery to an SNS topic, and make it the identities’ default.',
-        'Subscribe the URL above (HTTPS) to the topic; Orbit confirms the subscription.',
+        'Subscribe the URL above (HTTPS) to the topic; Nook confirms the subscription.',
         'Put the topic’s ARN on the route.',
       ]
     case 'cloudflare':
@@ -494,7 +494,7 @@ export function routeSetupSteps(kind: SendRouteKind, eventSecretFromProvider = f
   }
 }
 
-/** The records the route's provider needs on `domain`, next to Orbit's DKIM and DMARC; `null`: none. */
+/** The records the route's provider needs on `domain`, next to Nook's DKIM and DMARC; `null`: none. */
 export function routeRecordsNote(kind: SendRouteKind, domain: string): string | null {
   switch (kind) {
     case 'direct':
@@ -517,7 +517,7 @@ export function routeRecordsNote(kind: SendRouteKind, domain: string): string | 
 }
 
 /**
- * The Cloudflare Worker that reads the event queue and posts each batch to Orbit, signed with the event secret (else
+ * The Cloudflare Worker that reads the event queue and posts each batch to Nook, signed with the event secret (else
  * the Email Worker's signing secret). The same `queue` handler as the Email Worker of a Cloudflare provider
  * (`crates/mail/src/inbound/cloudflare.rs`); the route view carries no script, so a route without that Worker gets
  * this one.
@@ -536,7 +536,7 @@ export const CLOUDFLARE_EVENTS_WORKER = `export default {
       body,
     })
     // an error makes the queue deliver the batch again
-    if (!response.ok) throw new Error(\`Orbit answered \${response.status}\`)
+    if (!response.ok) throw new Error(\`Nook answered \${response.status}\`)
   },
 }
 `

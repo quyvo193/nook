@@ -6,11 +6,11 @@ import (
 	"github.com/coollabsio/orbit/server/internal/platform/jsonx"
 )
 
-// Helpers that the Obsidian and Orbit importers share with the Notion importer (clamp,
+// Helpers that the Obsidian and Nook importers share with the Notion importer (clamp,
 // TRUNCATION_NOTE, cut_to_size).
 
 // TruncationNote ends a page whose content was cut to the page size limit.
-const TruncationNote = "The rest of this page was not imported because it is larger than Orbit's page size limit."
+const TruncationNote = "The rest of this page was not imported because it is larger than Nook's page size limit."
 
 // Clamp cuts value to maxChars characters and maxBytes bytes, on a character boundary.
 func Clamp(value string, maxChars, maxBytes int) string {

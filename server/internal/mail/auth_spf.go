@@ -2,8 +2,8 @@ package mail
 
 // SPF (RFC 7208) as mail-auth 0.13.3 implements it. The record
 // parser and the evaluation keep mail-auth's quirks on purpose (see the comments), so a record gets the verdict that
-// Orbit 0.5.1 gave it. The `exp=` text and the report tags (`ra=`, `rp=`, `rr=`) are parsed but not evaluated:
-// Orbit keeps only the result, which they do not change.
+// Nook 0.5.1 gave it. The `exp=` text and the report tags (`ra=`, `rp=`, `rr=`) are parsed but not evaluated:
+// Nook keeps only the result, which they do not change.
 
 import (
 	"context"

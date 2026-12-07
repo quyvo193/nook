@@ -6,7 +6,7 @@ import (
 	"github.com/coollabsio/orbit/server/internal/mail"
 )
 
-// Mailgun route forward() to an Orbit URL that ends in `mime`: the form has the raw message in
+// Mailgun route forward() to an Nook URL that ends in `mime`: the form has the raw message in
 // `body-mime`, the envelope in `recipient` and `sender`, and `timestamp`, `token` and `signature`
 // (hex HMAC-SHA256 of timestamp and token, with the webhook signing key). Mailgun retries a failed
 // POST for 8 hours with the same signature, so the timestamp may be up to RetryWindowSecs old; the

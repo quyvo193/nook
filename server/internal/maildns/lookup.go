@@ -1,5 +1,5 @@
 // Package maildns has the DNS lookups of mail (DnsLookup, the
-// system resolver, FakeDns for tests), the records Orbit asks an admin to publish and their checks (the
+// system resolver, FakeDns for tests), the records Nook asks an admin to publish and their checks (the
 // mail.dns_check job), the PTR check of the health card, and the mail server's host name (MailHostname).
 package maildns
 
@@ -12,7 +12,7 @@ import (
 // TxtStringMax is the largest string in a TXT record (RFC 1035 §3.3.14).
 const TxtStringMax = 255
 
-// MxPreference is the MX preference Orbit suggests.
+// MxPreference is the MX preference Nook suggests.
 const MxPreference uint16 = 10
 
 // DnsError values. ErrNotFound: NXDOMAIN, or the name has no records of this type.

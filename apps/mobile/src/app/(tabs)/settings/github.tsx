@@ -62,7 +62,7 @@ function Github({ settings, refetch }: { settings: GithubWorkspaceSettings; refe
   }
 
   return (
-    <SettingsCard title="GitHub" description={`Manage the GitHub App for this workspace. Connect repositories to projects in each project's settings. ${settings.app_slug ? "After installation, open a project's settings to select a repository and issue label." : 'Register a GitHub App from Orbit. GitHub will return you to this workspace.'}`}>
+    <SettingsCard title="GitHub" description={`Manage the GitHub App for this workspace. Connect repositories to projects in each project's settings. ${settings.app_slug ? "After installation, open a project's settings to select a repository and issue label." : 'Register a GitHub App from Nook. GitHub will return you to this workspace.'}`}>
       {!settings.app_slug ? (
         <View className="items-start gap-2">
           {settings.can_manage ? (
@@ -74,7 +74,7 @@ function Github({ settings, refetch }: { settings: GithubWorkspaceSettings; refe
                   <Input accessibilityLabel="GitHub organization (optional)" value={organization} onChangeText={setOrganization} placeholder="Leave blank for a personal App" autoCapitalize="none" autoCorrect={false} />
                 </View>
               ) : null}
-              {!settings.key_configured ? <Text className="text-[12px] leading-[16px] text-destructive">Orbit is not ready to register a GitHub App yet. Ask the Orbit administrator to set the app key.</Text> : null}
+              {!settings.key_configured ? <Text className="text-[12px] leading-[16px] text-destructive">Nook is not ready to register a GitHub App yet. Ask the Nook administrator to set the app key.</Text> : null}
               <Button label="Register GitHub App" disabled={!settings.key_configured || register.isPending} onPress={() => register.mutate()} />
               {register.isError ? <Text className="text-[12px] leading-[16px] text-destructive">{errorMessage(register.error) || 'App registration could not start.'}</Text> : null}
             </>
@@ -86,7 +86,7 @@ function Github({ settings, refetch }: { settings: GithubWorkspaceSettings; refe
         <View className="items-start gap-3">
           {settings.needs_recreate ? (
             <View className="self-stretch items-start gap-2 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2.5">
-              <Body>This GitHub App is from an older Orbit version. Upgrade it to review pull requests in Orbit.</Body>
+              <Body>This GitHub App is from an older Nook version. Upgrade it to review pull requests in Nook.</Body>
               {settings.can_manage ? (
                 <>
                   <UpgradeGithubApp keyConfigured={settings.key_configured} refetch={refetch} />

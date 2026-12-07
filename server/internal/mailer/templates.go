@@ -7,10 +7,10 @@ import (
 	"unicode/utf8"
 )
 
-// The text of each email Orbit sends (mail::templates).
+// The text of each email Nook sends (mail::templates).
 
 // Invitation: the subject is fixed and the body names only the workspace and, for a guest, its channels,
-// cleaned up: the names come from users, and a name must not make the email say something Orbit does not.
+// cleaned up: the names come from users, and a name must not make the email say something Nook does not.
 func Invitation(to, workspace string, channels []string, url string) OutgoingEmail {
 	var invited string
 	if len(channels) == 0 {
@@ -24,8 +24,8 @@ func Invitation(to, workspace string, channels []string, url string) OutgoingEma
 	}
 	return OutgoingEmail{
 		To:      to,
-		Subject: "You have been invited to Orbit",
-		Body: fmt.Sprintf("You have been invited %s on Orbit.\n\nAccept the invitation:\n%s\n\n"+
+		Subject: "You have been invited to Nook",
+		Body: fmt.Sprintf("You have been invited %s on Nook.\n\nAccept the invitation:\n%s\n\n"+
 			"The link expires in 7 days. If you did not expect this invitation, ignore this email.\n", invited, url),
 	}
 }
@@ -75,7 +75,7 @@ func ImportFinished(to, source string, completed bool, workspace, summary, url s
 func ChatReport(to, workspace, reason, message, url string) OutgoingEmail {
 	return OutgoingEmail{
 		To:      to,
-		Subject: "A chat message was reported on Orbit",
+		Subject: "A chat message was reported on Nook",
 		Body: fmt.Sprintf("A member of the workspace %s reported a chat message.\n\nReason: %s\nMessage: %s\n\n"+
 			"Workspace owners and admins can see the report and delete the message:\n%s\n",
 			quotedName(workspace), reason, quoted(message, 300), url),
@@ -87,8 +87,8 @@ func AdminAlert(to, subject, message, url string) OutgoingEmail {
 	return OutgoingEmail{
 		To:      to,
 		Subject: subject,
-		Body: fmt.Sprintf("%s.\n\n%s\n\nOpen Orbit to fix it:\n%s\n\n"+
-			"You get this email because you are an admin of this Orbit server. Orbit sends it again only "+
+		Body: fmt.Sprintf("%s.\n\n%s\n\nOpen Nook to fix it:\n%s\n\n"+
+			"You get this email because you are an admin of this Nook server. Nook sends it again only "+
 			"after the problem ended and came back.\n", subject, quoted(message, 600), url),
 	}
 }
@@ -96,8 +96,8 @@ func AdminAlert(to, subject, message, url string) OutgoingEmail {
 func Registration(to, url string) OutgoingEmail {
 	return OutgoingEmail{
 		To:      to,
-		Subject: "Finish creating your Orbit account",
-		Body: fmt.Sprintf("Open this link to finish creating your Orbit account:\n%s\n\n"+
+		Subject: "Finish creating your Nook account",
+		Body: fmt.Sprintf("Open this link to finish creating your Nook account:\n%s\n\n"+
 			"The link works once and expires in 60 minutes. If you did not ask for an account, ignore this email.\n", url),
 	}
 }
@@ -105,41 +105,41 @@ func Registration(to, url string) OutgoingEmail {
 func Recovery(to, url string) OutgoingEmail {
 	return OutgoingEmail{
 		To:      to,
-		Subject: "Reset your Orbit password",
-		Body: fmt.Sprintf("Open this link to set a new Orbit password:\n%s\n\n"+
+		Subject: "Reset your Nook password",
+		Body: fmt.Sprintf("Open this link to set a new Nook password:\n%s\n\n"+
 			"The link works once and expires in 30 minutes. If you did not ask for this, ignore this email; "+
 			"your password stays the same.\n", url),
 	}
 }
 
-// AdminRecovery: a recovery link an Orbit Cloud administrator sent from Admin → Users.
+// AdminRecovery: a recovery link an Nook Cloud administrator sent from Admin → Users.
 func AdminRecovery(to, url string) OutgoingEmail {
 	return OutgoingEmail{
 		To:      to,
-		Subject: "Reset your Orbit password",
-		Body: fmt.Sprintf("An Orbit administrator started a password reset for your account. Open this link to set a new "+
+		Subject: "Reset your Nook password",
+		Body: fmt.Sprintf("An Nook administrator started a password reset for your account. Open this link to set a new "+
 			"password:\n%s\n\n"+
 			"The link works once and expires in 30 minutes. If you did not ask for this, contact support; "+
 			"your password stays the same until the link is used.\n", url),
 	}
 }
 
-// EmailSetByAdmin is sent to the new address when an Orbit Cloud administrator changes an account's email.
+// EmailSetByAdmin is sent to the new address when an Nook Cloud administrator changes an account's email.
 func EmailSetByAdmin(to string) OutgoingEmail {
 	return OutgoingEmail{
 		To:      to,
-		Subject: "Your Orbit email was changed",
-		Body: "An Orbit administrator set this address as the email of your account.\n\n" +
+		Subject: "Your Nook email was changed",
+		Body: "An Nook administrator set this address as the email of your account.\n\n" +
 			"If you did not ask for this, contact support.\n",
 	}
 }
 
-// TwoFactorReset is sent when an Orbit Cloud administrator turns off an account's two-step sign-in.
+// TwoFactorReset is sent when an Nook Cloud administrator turns off an account's two-step sign-in.
 func TwoFactorReset(to string) OutgoingEmail {
 	return OutgoingEmail{
 		To:      to,
 		Subject: "Two-step sign-in was turned off",
-		Body: "An Orbit administrator turned off two-step sign-in for your account. If you did not ask for " +
+		Body: "An Nook administrator turned off two-step sign-in for your account. If you did not ask for " +
 			"this, contact support.\n",
 	}
 }
@@ -148,8 +148,8 @@ func TwoFactorReset(to string) OutgoingEmail {
 func EmailChange(to, url string) OutgoingEmail {
 	return OutgoingEmail{
 		To:      to,
-		Subject: "Confirm your new Orbit email",
-		Body: fmt.Sprintf("Open this link to make this address the email of your Orbit account:\n%s\n\n"+
+		Subject: "Confirm your new Nook email",
+		Body: fmt.Sprintf("Open this link to make this address the email of your Nook account:\n%s\n\n"+
 			"The link works once and expires in 60 minutes. If you did not ask for this, ignore this email.\n", url),
 	}
 }
@@ -158,8 +158,8 @@ func EmailChange(to, url string) OutgoingEmail {
 func EmailChanged(to, newEmail string) OutgoingEmail {
 	return OutgoingEmail{
 		To:      to,
-		Subject: "Your Orbit email was changed",
-		Body: fmt.Sprintf("The email of your Orbit account was changed to %s.\n\n"+
+		Subject: "Your Nook email was changed",
+		Body: fmt.Sprintf("The email of your Nook account was changed to %s.\n\n"+
 			"If this was not you, contact support right away.\n", newEmail),
 	}
 }
@@ -167,8 +167,8 @@ func EmailChanged(to, newEmail string) OutgoingEmail {
 func Test(to string) OutgoingEmail {
 	return OutgoingEmail{
 		To:      to,
-		Subject: "Orbit test email",
-		Body: "Your Orbit mail settings work. Orbit can now send invitations, registration links and " +
+		Subject: "Nook test email",
+		Body: "Your Nook mail settings work. Nook can now send invitations, registration links and " +
 			"password reset links.\n",
 	}
 }

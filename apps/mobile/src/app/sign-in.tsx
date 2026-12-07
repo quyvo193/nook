@@ -21,7 +21,7 @@ const ENV_SERVER = process.env.EXPO_PUBLIC_ORBIT_SERVER
 const CUSTOM_DEFAULT = ENV_SERVER && normalizeServer(ENV_SERVER) !== CLOUD_SERVER ? ENV_SERVER : ''
 type ServerKind = 'cloud' | 'custom'
 const SERVER_OPTIONS = [
-  { value: 'cloud', label: 'Orbit Cloud' },
+  { value: 'cloud', label: 'Nook Cloud' },
   { value: 'custom', label: 'Custom' },
 ] as const satisfies readonly { value: ServerKind; label: string }[]
 // The development seed user (`just seed`), as on the web sign-in page.
@@ -128,11 +128,11 @@ export default function SignInScreen() {
 
   const credentials = step.name === 'credentials'
   const linking = step.name === 'password' ? providerLabel(step.challenge.provider, options.data?.oidc_name) : null
-  const title = credentials ? 'Orbit' : linking ? `Connect ${linking}` : 'Two-factor code'
+  const title = credentials ? 'Nook' : linking ? `Connect ${linking}` : 'Two-factor code'
   const subtitle = credentials
     ? 'Sign in to your tasks, docs, mail and chat.'
     : step.name === 'password'
-      ? `An Orbit account for ${step.challenge.email} already exists. Enter its password to connect your ${linking} account. You only do this once.`
+      ? `An Nook account for ${step.challenge.email} already exists. Enter its password to connect your ${linking} account. You only do this once.`
       : 'Enter the 6-digit code from your authenticator app, or a recovery code.'
 
   return (

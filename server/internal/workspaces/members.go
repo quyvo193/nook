@@ -397,7 +397,7 @@ func (s *Store) removeMember(ctx context.Context, workspaceID, membershipID, act
 // TransferOwnership hands the workspace to another member.
 func (s *Store) TransferOwnership(ctx context.Context, workspaceID, membershipID, actorID id.ID, expectedVersion,
 	membershipVersion uint64, requestID string, now timestamp.Millis) error {
-	// Billing belongs to the owner, so Orbit Cloud cannot hand a workspace over yet.
+	// Billing belongs to the owner, so Nook Cloud cannot hand a workspace over yet.
 	if s.billing {
 		return ErrTransferUnavailable
 	}

@@ -29,9 +29,9 @@ const X_LOGO = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.
 const openUrl = (url: string) => void WebBrowser.openBrowserAsync(url).catch(() => undefined)
 
 /**
- * The web's `LinkCards`: under a message, a card for each of its first three URLs. A GitHub pull request, an Orbit task
+ * The web's `LinkCards`: under a message, a card for each of its first three URLs. A GitHub pull request, an Nook task
  * or page (also a typed task identifier such as `ENG-12`), or a preview of another site. A card shows nothing while it
- * loads and when its URL has nothing to show. A guest gets no GitHub or Orbit cards, as on the web.
+ * loads and when its URL has nothing to show. A guest gets no GitHub or Nook cards, as on the web.
  */
 export function LinkCards({ body }: { body: string }) {
   const { session } = useOrbit()
@@ -46,7 +46,7 @@ export function LinkCards({ body }: { body: string }) {
         const pullRef = guest ? null : parseGithubPullUrl(url)
         if (pullRef) return <GithubPullCard key={url} pullRef={pullRef} />
         const target = orbitLinkTarget(url, origin)
-        // a saved view has no screen in the app, and the web shows other Orbit URLs as plain links
+        // a saved view has no screen in the app, and the web shows other Nook URLs as plain links
         if (target) return guest || target.kind === 'view' ? null : target.kind === 'task' ? <TaskCard key={url} taskRef={target.id} /> : <PageCard key={url} pageId={target.id} />
         return <LinkEmbed key={url} url={url} />
       })}
@@ -124,7 +124,7 @@ function LinkEmbed({ url }: { url: string }) {
 }
 
 /**
- * An image of another site, loaded through Orbit, so the site does not learn who reads the message or where they
+ * An image of another site, loaded through Nook, so the site does not learn who reads the message or where they
  * are. Without a source, and when it does not load, it takes no space. `fit` keeps the image's own shape (a bare
  * image, a post's photo); otherwise the class sets the box.
  */

@@ -2,7 +2,7 @@ package mailroutes
 
 // POST /api/v1/mail/events/{kind}/{route_id}: bounce, complaint and delivery events of a
 // send route's provider (spec §5.5, §5.7). No session: the route's secret authenticates the request (mail/events).
-// Answers: 200 once handled, for events Orbit does not know too (unknown messages, other types, events older than
+// Answers: 200 once handled, for events Nook does not know too (unknown messages, other types, events older than
 // a retry), so the provider stops sending them; 401 for a bad signature or credentials or an old timestamp; 404
 // for no such route of the kind; 413 for a body over the kind's limit; 503 to have the provider send it again (the
 // database, the SNS certificate, or a bounce of a recipient still being sent). Neither secrets nor payloads are

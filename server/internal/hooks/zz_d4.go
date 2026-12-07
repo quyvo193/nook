@@ -17,7 +17,7 @@ var VerifySocketTicket = func(ticket string, kind string, docID id.ID, now times
 	return id.ID{}, false
 }
 
-// CollabReadOnly reports whether the billing guard marked this co-editing socket request read-only (an Orbit
+// CollabReadOnly reports whether the billing guard marked this co-editing socket request read-only (an Nook
 // Cloud workspace without a subscription). Set by the billing
 // guard (D1).
 var CollabReadOnly = func(r *http.Request) bool { return false }

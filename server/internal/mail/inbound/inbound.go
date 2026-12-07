@@ -1,4 +1,4 @@
-// Package inbound reads mail that a provider received and delivers to Orbit over HTTPS (provider
+// Package inbound reads mail that a provider received and delivers to Nook over HTTPS (provider
 // intake design §2): one file per provider. Each function first
 // authenticates the request with the provider's secret, then reads the raw message, the envelope and
 // where the SPF result is. No I/O: the server passes the request's bytes and header values.

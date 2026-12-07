@@ -106,7 +106,7 @@ func TestValuesParseLikeRust(t *testing.T) {
 func TestUnknownAndIgnoredVariables(t *testing.T) {
 	_, err := FromEnvironment(production(map[string]string{"ORBIT_DATABSE_PATH": "x", "ORBIT_DEV_HOST": "0.0.0.0",
 		"ORBIT_TEST_POSTGRES_URL": "x", "ORBIT_RATE_LIMIT_GENERAL_PER_MINUTE": "100"}))
-	if err == nil || err.Error() != "unknown Orbit environment setting ORBIT_DATABSE_PATH" {
+	if err == nil || err.Error() != "unknown Nook environment setting ORBIT_DATABSE_PATH" {
 		t.Fatal(err)
 	}
 }

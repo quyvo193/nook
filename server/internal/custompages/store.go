@@ -32,7 +32,7 @@ const MaxPages = 50
 type Page struct {
 	ID          id.ID `json:"id"`
 	WorkspaceID id.ID `json:"workspace_id"`
-	// The page's address in Orbit: /pages/{slug}. Unique in the workspace.
+	// The page's address in Nook: /pages/{slug}. Unique in the workspace.
 	Slug string  `json:"slug"`
 	Name string  `json:"name"`
 	Icon *string `json:"icon"`
@@ -127,7 +127,7 @@ type Store struct {
 	db *db.Database
 	// environment is ORBIT_FRAME_ORIGINS; nil uses the policy saved in Admin.
 	environment *config.FramePolicy
-	// publicOrigin is Orbit's own origin, which no page may use.
+	// publicOrigin is Nook's own origin, which no page may use.
 	publicOrigin string
 }
 

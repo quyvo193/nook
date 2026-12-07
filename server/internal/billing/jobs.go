@@ -116,7 +116,7 @@ func (b *Billing) sync(ctx context.Context, payload json.RawMessage) error {
 	}
 	workspaceID, err := id.Parse(workspace)
 	if !ok || err != nil {
-		return jobs.Permanent(fmt.Sprintf("subscription %s names no Orbit workspace", subscriptionID))
+		return jobs.Permanent(fmt.Sprintf("subscription %s names no Nook workspace", subscriptionID))
 	}
 	var plan *string
 	for _, item := range subscription.Items.Data {

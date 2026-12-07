@@ -72,7 +72,7 @@ func jobHandler(kind string, run func(ctx context.Context, importID id.ID, run t
 func (s *Service) afterAttempt(ctx context.Context, importID id.ID, run taskimport.JobRun, result error) error {
 	if result != nil && run.LastAttempt && ctx.Err() == nil {
 		if err := s.finish(context.WithoutCancel(ctx), importID, "failed", ptr(repeatedErrorsText)); err != nil {
-			slog.Warn("Orbit import could not be finalized", "import_id", importID.String(), "error", result,
+			slog.Warn("Nook import could not be finalized", "import_id", importID.String(), "error", result,
 				"cleanup", err)
 		}
 	}
@@ -127,7 +127,7 @@ func (s *Service) jobFailure(ctx context.Context, importID id.ID, failure *taski
 	case failure.Kind == taskimport.Interrupted:
 		return jobs.Retryable("interrupted by shutdown")
 	case failure.Kind == taskimport.Transient && !run.LastAttempt && !cancelled:
-		slog.Warn("Orbit import will retry", "import_id", importID.String(), "error", failure.Message)
+		slog.Warn("Nook import will retry", "import_id", importID.String(), "error", failure.Message)
 		return jobs.Retryable(failure.Message)
 	case failure.Kind == taskimport.Transient && cancelled:
 		return jobs.Retryable(failure.Message)
@@ -217,10 +217,10 @@ func (s *Service) fetch(jobCtx context.Context, importID id.ID) error {
 				break
 			}
 			if export.Status == workspaceexport.StatusFailed {
-				return taskimport.FatalFailure("The export failed on the other Orbit instance.")
+				return taskimport.FatalFailure("The export failed on the other Nook instance.")
 			}
 			if timestamp.Now().Int64() > deadline {
-				return taskimport.FatalFailure("The other Orbit instance did not finish the export within 24 hours.")
+				return taskimport.FatalFailure("The other Nook instance did not finish the export within 24 hours.")
 			}
 			attempt++
 			if taskimport.Sleep(jobCtx, taskimport.Backoff(3*time.Second, 60*time.Second, attempt)) != nil {
@@ -700,7 +700,7 @@ func (s *Service) isScanning(ctx context.Context, importID id.ID) (bool, error) 
 	return status == "scanning", err
 }
 
-// linked is the Orbit id an earlier import in this import's scope gave the source record (kind, sourceID), if
+// linked is the Nook id an earlier import in this import's scope gave the source record (kind, sourceID), if
 // that row still exists.
 func (s *Service) linked(ctx context.Context, r *run, kind, sourceID string) (*id.ID, error) {
 	return s.linkedInScope(ctx, r, r.linkScope, kind, sourceID)
@@ -772,7 +772,7 @@ var rowTables = map[string]string{
 	"message_file": "chat_message_files",
 }
 
-// rowExists is whether the Orbit row of kind with this id exists.
+// rowExists is whether the Nook row of kind with this id exists.
 func (s *Service) rowExists(ctx context.Context, kind string, rowID id.ID) (bool, error) {
 	table, ok := rowTables[kind]
 	if !ok {
@@ -798,7 +798,7 @@ func recordLinkIn(ctx context.Context, q db.Querier, workspaceID id.ID, sourceWo
 	return err
 }
 
-// itemID is the Orbit id for an item: the one recorded on the item, else the one an earlier import made (counted
+// itemID is the Nook id for an item: the one recorded on the item, else the one an earlier import made (counted
 // as skipped), else a new one, recorded on the item and in the links before the row is created. existing: the row
 // already exists.
 func (s *Service) itemID(ctx context.Context, r *run, it *item) (id.ID, bool, error) {
@@ -827,7 +827,7 @@ func (s *Service) itemID(ctx context.Context, r *run, it *item) (id.ID, bool, er
 	return orbitID, existing, nil
 }
 
-// setOrbitID records an Orbit id found for an item (a teamspace or a conversation) on the item and in the links.
+// setOrbitID records an Nook id found for an item (a teamspace or a conversation) on the item and in the links.
 func (s *Service) setOrbitID(ctx context.Context, r *run, it *item, orbitID id.ID) error {
 	if _, err := s.exec(ctx, "UPDATE orbit_import_items SET orbit_id = $1 WHERE import_id = $2 AND kind = '"+
 		it.kind+"' AND source_id = $3", orbitID.String(), r.importID, it.sourceID); err != nil {

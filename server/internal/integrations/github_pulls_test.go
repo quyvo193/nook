@@ -49,7 +49,7 @@ func pullDetail(mergeState string) any {
 	}
 }
 
-// The detail is read with the member's token, through GitHub's merge-info preview, and mapped to Orbit's shape.
+// The detail is read with the member's token, through GitHub's merge-info preview, and mapped to Nook's shape.
 func TestPullDetailUsesUserToken(t *testing.T) {
 	connected(t, func(t *testing.T, f *fixture) {
 		f.github.graphqlData("query PullDetail", pullDetail("CLEAN"))
@@ -107,7 +107,7 @@ func TestPullAccessIs404(t *testing.T) {
 	})
 }
 
-// GitHub's answers map to Orbit's problems: 404 pull_not_found, 401 github_reconnect (and the connection breaks),
+// GitHub's answers map to Nook's problems: 404 pull_not_found, 401 github_reconnect (and the connection breaks),
 // no connection github_not_connected.
 func TestGithubErrorsMapToProblems(t *testing.T) {
 	connected(t, func(t *testing.T, f *fixture) {
@@ -220,7 +220,7 @@ func TestListFiltersBuildSearchQuery(t *testing.T) {
 			t.Fatalf("list: %d %s", r.status, r.raw)
 		}
 		q := f.lastSearch()
-		for _, part := range []string{"is:pr", "repo:acme/repo", `label:"Orbit"`, "review-requested:@me", "is:open"} {
+		for _, part := range []string{"is:pr", "repo:acme/repo", `label:"Nook"`, "review-requested:@me", "is:open"} {
 			if !strings.Contains(q, part) {
 				t.Fatalf("%s lacks %s", q, part)
 			}

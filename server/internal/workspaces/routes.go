@@ -721,7 +721,7 @@ func (h *Routes) sendInvitation(c *httpx.Ctx, workspaceID, inviterID id.ID, invi
 			"This workspace or you sent the most invitation emails allowed in 24 hours. Try again later, or copy an "+
 				"invitation link instead.")
 	}
-	workspaceName, channels := "Orbit", []string{}
+	workspaceName, channels := "Nook", []string{}
 	if preview, err := h.Store.PreviewInvitation(ctx, token, now); err == nil {
 		workspaceName, channels = preview.WorkspaceName, preview.Channels
 	}
@@ -1048,7 +1048,7 @@ func (h *Routes) problem(c *httpx.Ctx, err error) error {
 			"Transfer workspace ownership before altering or removing the owner.")
 	case errors.Is(err, ErrTransferUnavailable):
 		return httpx.NewError(http.StatusConflict, "transfer_unavailable", "Transfer unavailable",
-			"Ownership transfer is not available on Orbit Cloud yet.")
+			"Ownership transfer is not available on Nook Cloud yet.")
 	case errors.Is(err, ErrInvalidInvitation):
 		return httpx.NewError(http.StatusNotFound, "invitation_not_found", "Invitation not found",
 			"The invitation is invalid, expired, or no longer pending.")
@@ -1083,7 +1083,7 @@ func (h *Routes) problem(c *httpx.Ctx, err error) error {
 		}
 		return httpx.NewError(http.StatusConflict, "workspace_limit_reached", "Workspace limit reached",
 			fmt.Sprintf("An account can own at most %d %s, and this account already owns that many. Delete a "+
-				"workspace you own, or ask the administrator of this Orbit for a higher limit.", limit.Limit, noun))
+				"workspace you own, or ask the administrator of this Nook for a higher limit.", limit.Limit, noun))
 	case errors.As(err, &trial):
 		return httpx.NewError(http.StatusPaymentRequired, "trial_limit_reached", "Trial limit reached", trial.Detail())
 	}

@@ -13,7 +13,7 @@ export function useBillingEnabled(): boolean {
   return useAuthOptions().data?.billing_enabled ?? false
 }
 
-/** The open workspace's subscription; only fetched in Orbit Cloud. */
+/** The open workspace's subscription; only fetched in Nook Cloud. */
 export function useWorkspaceBilling() {
   const { client, workspaceId } = useOrbit()
   const enabled = useBillingEnabled()

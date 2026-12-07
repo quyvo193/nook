@@ -103,7 +103,7 @@ func nameServerAddresses(ctx context.Context, dns DnsLookup, hosts []string) []n
 	return slices.Compact(addresses)
 }
 
-// Inspect looks up every record of domain and compares it with what Orbit expects. hostname "" is none.
+// Inspect looks up every record of domain and compares it with what Nook expects. hostname "" is none.
 func Inspect(ctx context.Context, dns DnsLookup, domain *mailstore.Domain, hostname string,
 	mode config.MailMode) mailstore.DnsReport {
 	lookup := NewZoneLookup(ctx, dns, domain.Name)

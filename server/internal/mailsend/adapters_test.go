@@ -100,7 +100,7 @@ func TestMessageOverRouteLimitBounces(t *testing.T) {
 	if !bouncedWith(got["bob@x.test"], "5.3.4") {
 		t.Fatal(got)
 	}
-	// Orbit's own refusal of the message, not of the address.
+	// Nook's own refusal of the message, not of the address.
 	if !got["bob@x.test"].Rejected {
 		t.Fatal(got)
 	}

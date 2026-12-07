@@ -56,7 +56,7 @@ func deliverySetup(t *testing.T, database *db.Database) *deliveryFixture {
 	}
 	f.intake = NewProviderIntake(f.store, deliveryMax, auth, maildns.FixedHostname("mx.orbit.test"))
 	f.owner = testdb.User(t, database, "owner@example.com")
-	f.workspace = testdb.Workspace(t, database, f.owner, "Orbit")
+	f.workspace = testdb.Workspace(t, database, f.owner, "Nook")
 	var membership string
 	if err := database.Pool().QueryRowContext(f.ctx, "SELECT id FROM memberships WHERE user_id = $1",
 		f.owner).Scan(&membership); err != nil {

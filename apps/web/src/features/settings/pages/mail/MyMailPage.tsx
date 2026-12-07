@@ -109,7 +109,7 @@ function UndoSendCard() {
       <SettingsRow className="flex-nowrap">
         <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[0.8125rem] font-medium text-foreground">
           Time to undo
-          <InfoTip text="How long Orbit waits before a message leaves, so you can take it back with Undo." />
+          <InfoTip text="How long Nook waits before a message leaves, so you can take it back with Undo." />
         </span>
         <Select
           items={UNDO_OPTIONS}

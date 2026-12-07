@@ -27,7 +27,7 @@ const (
 	ChatManage Permission = "chat.manage"
 	// MailManage manages domains, mailboxes and their addresses and members, labels and failed receipts.
 	MailManage      Permission = "mail.manage"
-	BillingManage   Permission = "billing.manage"   // the workspace's Orbit Cloud plan
+	BillingManage   Permission = "billing.manage"   // the workspace's Nook Cloud plan
 	StorageManage   Permission = "storage.manage"   // the workspace's own S3 bucket
 	WorkspaceExport Permission = "workspace.export" // the whole workspace as a ZIP archive
 	// WorkspaceExportPersonal exports one's own private pages, private channels and DMs, and creates an API

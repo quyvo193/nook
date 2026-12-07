@@ -132,7 +132,7 @@ export function UndoSendCard() {
   return (
     <SettingsCard title="Undo send" flush>
       <SettingsRow first>
-        <OptionText title="Time to undo" help="How long Orbit waits before a message leaves, so you can take it back with Undo.">
+        <OptionText title="Time to undo" help="How long Nook waits before a message leaves, so you can take it back with Undo.">
           {notice ? <Note error={notice.error}>{notice.text}</Note> : null}
           {settings.isError ? <Note error>{mailProblem(settings.error, 'The setting could not be loaded.')}</Note> : null}
         </OptionText>

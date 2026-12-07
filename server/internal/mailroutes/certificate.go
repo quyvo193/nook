@@ -104,7 +104,7 @@ type mailCertificate struct {
 	// LastError is why the last request or renewal failed; cleared by the next success.
 	LastError     *string           `json:"last_error"`
 	LastAttemptAt *timestamp.Millis `json:"last_attempt_at"`
-	// RenewAfter is when Orbit renews it; null unless Orbit got it.
+	// RenewAfter is when Nook renews it; null unless Nook got it.
 	RenewAfter  *timestamp.Millis           `json:"renew_after"`
 	DnsProvider *mailCertificateDnsProvider `json:"dns_provider"`
 }
@@ -276,7 +276,7 @@ func (h *handlers) verifyMailCertificate(c *httpx.Ctx) error {
 }
 
 // setMailDnsProvider connects a Cloudflare API token, so the DNS method and the renewal create the TXT record by
-// themselves. Orbit checks the token on the zone first.
+// themselves. Nook checks the token on the zone first.
 func (h *handlers) setMailDnsProvider(c *httpx.Ctx) error {
 	var body setMailDnsProviderBody
 	if err := c.DecodeJSON(&body); err != nil {

@@ -286,7 +286,7 @@ func (s *Service) createPage(ctx context.Context, r *run, it *item, parent *id.I
 		case parent != nil:
 			return taskimport.ItemFailure("The parent page was deleted during the import.")
 		}
-		return taskimport.ItemFailure("Orbit refused the page: " + pages.ErrorText(err) + ".")
+		return taskimport.ItemFailure("Nook refused the page: " + pages.ErrorText(err) + ".")
 	}
 	r.report.Created.Pages++
 	return s.setItemState(ctx, r, it, "created")
@@ -420,7 +420,7 @@ func pageFailure(err error) error {
 	case pages.IsUnavailable(err):
 		return taskimport.FailureOf(err)
 	}
-	return taskimport.ItemFailure("Orbit refused the page: " + pages.ErrorText(err) + ".")
+	return taskimport.ItemFailure("Nook refused the page: " + pages.ErrorText(err) + ".")
 }
 
 // referencedPages are the source page ids the content links to (/docs/<id> hrefs and page blocks).

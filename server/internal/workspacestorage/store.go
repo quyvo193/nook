@@ -276,7 +276,7 @@ func (s *Store) Bucket(ctx context.Context, workspaceID, userID id.ID) (*Bucket,
 	return &saved, nil
 }
 
-// SaveBucket saves the bucket and makes it the workspace's storage. The caller has checked that Orbit can write
+// SaveBucket saves the bucket and makes it the workspace's storage. The caller has checked that Nook can write
 // to it. s3.SecretAccessKey is encrypted under the app key.
 func (s *Store) SaveBucket(ctx context.Context, workspaceID, userID id.ID, s3 *objectstorage.S3Settings,
 	requestID string, now timestamp.Millis) error {

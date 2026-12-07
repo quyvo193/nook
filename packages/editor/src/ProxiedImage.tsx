@@ -3,7 +3,7 @@ import { ImageBlock, type ReactCustomBlockRenderProps } from '@blocknote/react'
 import { proxiedImageUrl } from './outsideUrl'
 
 /**
- * BlockNote's image block, with an outside image loading through Orbit. The URL is changed before BlockNote sees it:
+ * BlockNote's image block, with an outside image loading through Nook. The URL is changed before BlockNote sees it:
  * a `resolveFileUrl` would show the outside URL while it resolves. The stored URL stays as it is.
  */
 export function ProxiedImageBlock(props: ReactCustomBlockRenderProps<typeof createImageBlockConfig>) {

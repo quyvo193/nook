@@ -27,7 +27,7 @@ func init() {
 			version = m.Backups.AppVersion()
 		}
 		var updateCheck *admin.UpdateCheck
-		// Orbit Cloud runs the newest build: only a self-hosted server asks for updates.
+		// Nook Cloud runs the newest build: only a self-hosted server asks for updates.
 		if !m.Config.NoUpdateCheck && m.Config.Billing == nil {
 			updateCheck = admin.NewUpdateCheck(admin.VersionURL, version)
 		}

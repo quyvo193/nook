@@ -45,7 +45,7 @@ func eachBackend(t *testing.T, test func(t *testing.T, f *fixture)) {
 			mcp.NewTools(mcp.NewCalls(tokenapi.New(database, origin))), origin, "test")
 		mcp.Register(router, server)
 		ownerID := testdb.User(t, database, "owner@example.com")
-		workspaceID := testdb.Workspace(t, database, ownerID, "Orbit")
+		workspaceID := testdb.Workspace(t, database, ownerID, "Nook")
 		tx, err := database.Pool().BeginTx(context.Background(), nil)
 		if err != nil {
 			t.Fatal(err)

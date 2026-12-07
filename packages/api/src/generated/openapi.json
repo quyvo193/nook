@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Orbit API",
+    "title": "Nook API",
     "description": "",
     "license": {
       "name": "Apache-2.0",
@@ -33763,7 +33763,7 @@
         "tags": [
           "crate::mail_routes::certificate"
         ],
-        "summary": "Connects a Cloudflare API token, so the DNS method and the renewal create the TXT record by themselves. Orbit\nchecks the token on the zone first.",
+        "summary": "Connects a Cloudflare API token, so the DNS method and the renewal create the TXT record by themselves. Nook\nchecks the token on the zone first.",
         "operationId": "set_mail_dns_provider",
         "parameters": [
           {
@@ -34575,7 +34575,7 @@
         "tags": [
           "crate::mail_routes::providers"
         ],
-        "summary": "Adds an instance provider (root user). Cloudflare's and Postmark's secrets are made by Orbit\nand shown in this response only.",
+        "summary": "Adds an instance provider (root user). Cloudflare's and Postmark's secrets are made by Nook\nand shown in this response only.",
         "operationId": "create_instance_mail_provider",
         "parameters": [
           {
@@ -38043,7 +38043,7 @@
         "tags": [
           "crate::workspace_routes"
         ],
-        "summary": "Removes the mail server. Registration closes with it. Orbit Cloud refuses (409 `smtp_required`).",
+        "summary": "Removes the mail server. Registration closes with it. Nook Cloud refuses (409 `smtp_required`).",
         "operationId": "remove_smtp",
         "parameters": [
           {
@@ -38260,7 +38260,7 @@
         "tags": [
           "crate::workspace_routes"
         ],
-        "summary": "Where attachments and backups are stored, and how often Orbit backs up by itself. Using S3 needs a saved\nbucket (409 `storage_not_configured`). Attachments stay in S3 while other servers use the database: each\nserver has its own disk (409 `storage_shared`).",
+        "summary": "Where attachments and backups are stored, and how often Nook backs up by itself. Using S3 needs a saved\nbucket (409 `storage_not_configured`). Attachments stay in S3 while other servers use the database: each\nserver has its own disk (409 `storage_shared`).",
         "operationId": "save_storage_options",
         "parameters": [
           {
@@ -38377,7 +38377,7 @@
         "tags": [
           "crate::workspace_routes"
         ],
-        "summary": "Whether a newer Orbit release is out. The server asks the coolLabs CDN at most once a day (once an hour after a failure).",
+        "summary": "Whether a newer Nook release is out. The server asks the coolLabs CDN at most once a day (once an hour after a failure).",
         "operationId": "get_update_status",
         "parameters": [
           {
@@ -38852,7 +38852,7 @@
         "tags": [
           "crate::workspace_routes"
         ],
-        "summary": "Changes an account's email at once, verified, with no confirmation email: for instances without a mail server.\nThe account is signed out everywhere (an admin who changes their own email keeps this session). With a mail\nserver, the old address gets a notice. Orbit Cloud needs one (409 `smtp_required`) and also tells the new address.",
+        "summary": "Changes an account's email at once, verified, with no confirmation email: for instances without a mail server.\nThe account is signed out everywhere (an admin who changes their own email keeps this session). With a mail\nserver, the old address gets a notice. Nook Cloud needs one (409 `smtp_required`) and also tells the new address.",
         "operationId": "change_user_email",
         "parameters": [
           {
@@ -38990,7 +38990,7 @@
         "tags": [
           "crate::workspace_routes"
         ],
-        "summary": "A one-time password recovery link for another account. It lasts 30 minutes, the same as `orbit recovery-link`.\nOn Orbit Cloud the admin never sees it: it is emailed to the account (409 `smtp_required` without a mail server).",
+        "summary": "A one-time password recovery link for another account. It lasts 30 minutes, the same as `orbit recovery-link`.\nOn Nook Cloud the admin never sees it: it is emailed to the account (409 `smtp_required` without a mail server).",
         "operationId": "create_recovery_link",
         "parameters": [
           {
@@ -39252,7 +39252,7 @@
         "tags": [
           "crate::workspace_routes"
         ],
-        "summary": "Turns another account's two-factor sign-in off, for a user who lost the authenticator app and the recovery codes.\nOrbit Cloud emails the person a notice (409 `smtp_required` without a mail server).",
+        "summary": "Turns another account's two-factor sign-in off, for a user who lost the authenticator app and the recovery codes.\nNook Cloud emails the person a notice (409 `smtp_required` without a mail server).",
         "operationId": "reset_two_factor",
         "parameters": [
           {
@@ -41002,7 +41002,7 @@
         "tags": [
           "crate::auth_routes::passkeys"
         ],
-        "summary": "Starts a passkey sign-in for the Orbit app. A passkey belongs to the server's web origin, so the app opens the\nreturned page in the system browser; the page ends at the app's redirect with a one-time handoff code, which the\napp trades with its verifier at `/api/v1/auth/providers/exchange`.",
+        "summary": "Starts a passkey sign-in for the Nook app. A passkey belongs to the server's web origin, so the app opens the\nreturned page in the system browser; the page ends at the app's redirect with a one-time handoff code, which the\napp trades with its verifier at `/api/v1/auth/providers/exchange`.",
         "operationId": "start_app_passkey_sign_in",
         "parameters": [
           {
@@ -45326,7 +45326,7 @@
         "tags": [
           "crate::chat_routes::links"
         ],
-        "summary": "An image on another server, for a signed-in user: the images of messages, comments, pages and link\ncards load through Orbit, so the other server sees Orbit's address, not the reader's, and gets no\ncookie and no `Referer`. Nothing is stored. The fetch rules (no private targets on any hop, 5 MB,\n10 s, PNG/JPEG/GIF/WebP/AVIF only) are the mail image proxy's, with at most 6 fetches at once\nfor one user.",
+        "summary": "An image on another server, for a signed-in user: the images of messages, comments, pages and link\ncards load through Nook, so the other server sees Nook's address, not the reader's, and gets no\ncookie and no `Referer`. Nothing is stored. The fetch rules (no private targets on any hop, 5 MB,\n10 s, PNG/JPEG/GIF/WebP/AVIF only) are the mail image proxy's, with at most 6 fetches at once\nfor one user.",
         "operationId": "get_content_image",
         "parameters": [
           {
@@ -45558,7 +45558,7 @@
         "tags": [
           "crate::github_user_routes"
         ],
-        "summary": "GitHub's callback. It connects nothing: it keeps the code and sends the browser to Orbit with a one-time token.\nThe signed-in member then finishes (`POST /github/me/finish`), so a link someone else started cannot connect the\naccount of whoever opens it.",
+        "summary": "GitHub's callback. It connects nothing: it keeps the code and sends the browser to Nook with a one-time token.\nThe signed-in member then finishes (`POST /github/me/finish`), so a link someone else started cannot connect the\naccount of whoever opens it.",
         "operationId": "github_connection_callback",
         "parameters": [
           {
@@ -45589,7 +45589,7 @@
         ],
         "responses": {
           "303": {
-            "description": "Back to Orbit with github=finish and a token, or github=failed"
+            "description": "Back to Nook with github=finish and a token, or github=failed"
           },
           "400": {
             "description": "invalid_proxy_headers",
@@ -45788,7 +45788,7 @@
         "tags": [
           "crate::mail_routes::content"
         ],
-        "summary": "The sanitized view document of a message (spec §6.5): served with a `sandbox` CSP, a nonce\nfor Orbit's height script only, `no-referrer` and `no-store`.",
+        "summary": "The sanitized view document of a message (spec §6.5): served with a `sandbox` CSP, a nonce\nfor Nook's height script only, `no-referrer` and `no-store`.",
         "operationId": "get_mail_content",
         "parameters": [
           {
@@ -46017,7 +46017,7 @@
         "tags": [
           "crate::mail_routes::content"
         ],
-        "summary": "A remote image of a message through Orbit (after **Load images**): signed by the view\ndocument, bound to the session; private targets are refused on every hop; image types only.",
+        "summary": "A remote image of a message through Nook (after **Load images**): signed by the view\ndocument, bound to the session; private targets are refused on every hop; image types only.",
         "operationId": "get_mail_image",
         "parameters": [
           {
@@ -70540,7 +70540,7 @@
         "tags": [
           "crate::orbit_import_routes"
         ],
-        "summary": "The caller's 20 most recent Orbit imports in this workspace (without trees).",
+        "summary": "The caller's 20 most recent Nook imports in this workspace (without trees).",
         "operationId": "list_orbit_imports",
         "parameters": [
           {
@@ -70953,7 +70953,7 @@
         "tags": [
           "crate::orbit_import_routes"
         ],
-        "summary": "One of the caller's Orbit imports: status, phase, progress and report. The tree (once\nready) only with `?include=tree`.",
+        "summary": "One of the caller's Nook imports: status, phase, progress and report. The tree (once\nready) only with `?include=tree`.",
         "operationId": "get_orbit_import",
         "parameters": [
           {
@@ -73271,7 +73271,7 @@
         "tags": [
           "crate::mail_routes::domains"
         ],
-        "summary": "Adds a domain: Orbit makes a verification token and a DKIM key, and checks the DNS every\n10 minutes for 72 hours, then once a day. Refused when the domain, a parent or a subdomain\nbelongs to another workspace, or when the instance does not allow mail domains.",
+        "summary": "Adds a domain: Nook makes a verification token and a DKIM key, and checks the DNS every\n10 minutes for 72 hours, then once a day. Refused when the domain, a parent or a subdomain\nbelongs to another workspace, or when the instance does not allow mail domains.",
         "operationId": "create_mail_domain",
         "parameters": [
           {
@@ -83137,7 +83137,7 @@
         "tags": [
           "crate::mail_routes::suppressions"
         ],
-        "summary": "Puts an address on the suppression list by hand (owners and admins); Orbit skips it when it\nsends. A 409 `suppression_exists` when it is on the list already.",
+        "summary": "Puts an address on the suppression list by hand (owners and admins); Nook skips it when it\nsends. A 409 `suppression_exists` when it is on the list already.",
         "operationId": "add_mail_suppression",
         "parameters": [
           {
@@ -107168,17 +107168,17 @@
           "daily": {
             "type": "integer",
             "format": "int64",
-            "description": "Used Orbit in the last 24 hours."
+            "description": "Used Nook in the last 24 hours."
           },
           "monthly": {
             "type": "integer",
             "format": "int64",
-            "description": "Used Orbit in the last 30 days."
+            "description": "Used Nook in the last 30 days."
           },
           "weekly": {
             "type": "integer",
             "format": "int64",
-            "description": "Used Orbit in the last 7 days."
+            "description": "Used Nook in the last 7 days."
           }
         }
       },
@@ -107190,7 +107190,7 @@
         "properties": {
           "address": {
             "type": "string",
-            "description": "The address that Orbit must not send to."
+            "description": "The address that Nook must not send to."
           },
           "detail": {
             "type": [
@@ -107541,7 +107541,7 @@
             "items": {
               "type": "string"
             },
-            "description": "The Orbit projects the import created that still exist, in selection order."
+            "description": "The Nook projects the import created that still exist, in selection order."
           },
           "report": {
             "oneOf": [
@@ -107741,7 +107741,7 @@
           "skipped_time_entries": {
             "type": "integer",
             "format": "int32",
-            "description": "Time tracking entries Orbit cannot hold (0 or more than 1,440 minutes, no valid day).",
+            "description": "Time tracking entries Nook cannot hold (0 or more than 1,440 minutes, no valid day).",
             "minimum": 0
           },
           "time_entries_imported": {
@@ -107753,7 +107753,7 @@
           "unmatched_assignees": {
             "type": "integer",
             "format": "int32",
-            "description": "Tasks whose Asana assignee has no Orbit member with the same email (left unassigned).",
+            "description": "Tasks whose Asana assignee has no Nook member with the same email (left unassigned).",
             "minimum": 0
           }
         }
@@ -107817,7 +107817,7 @@
       },
       "AttachmentBlock": {
         "type": "object",
-        "description": "A legacy attachment, cleaned: texts are Orbit Markdown, links http(s) and images https.",
+        "description": "A legacy attachment, cleaned: texts are Nook Markdown, links http(s) and images https.",
         "properties": {
           "author_icon": {
             "type": [
@@ -108162,7 +108162,7 @@
         "properties": {
           "billing_enabled": {
             "type": "boolean",
-            "description": "Orbit Cloud: workspaces need a subscription (Settings → Billing) to be writable."
+            "description": "Nook Cloud: workspaces need a subscription (Settings → Billing) to be writable."
           },
           "chat_message_max_chars": {
             "type": "integer",
@@ -108210,7 +108210,7 @@
           },
           "version": {
             "type": "string",
-            "description": "The Orbit release this server runs, from `[workspace.package] version` in `Cargo.toml` (for example `0.1.0`)."
+            "description": "The Nook release this server runs, from `[workspace.package] version` in `Cargo.toml` (for example `0.1.0`)."
           }
         }
       },
@@ -108921,7 +108921,7 @@
       },
       "ButtonElement": {
         "type": "object",
-        "description": "A Block Kit button. With `url` it opens the link. Without one it sends `action_id` and `value`\nto the integration, which needs interactivity (not there yet), so Orbit shows it disabled.",
+        "description": "A Block Kit button. With `url` it opens the link. Without one it sends `action_id` and `value`\nto the integration, which needs interactivity (not there yet), so Nook shows it disabled.",
         "required": [
           "text"
         ],
@@ -111020,7 +111020,7 @@
           },
           "url": {
             "type": "string",
-            "description": "An https URL that `policy` allows, not on Orbit's own origin."
+            "description": "An https URL that `policy` allows, not on Nook's own origin."
           }
         },
         "additionalProperties": false
@@ -111443,7 +111443,7 @@
           },
           "secrets": {
             "type": "object",
-            "description": "The kind's secrets by name: `smtp` username and password (both or neither),\n`mailgun` api_key and webhook_signing_key, `ses` access_key_id and secret_access_key,\n`cloudflare` api_token and event_secret, `postmark` server_token, webhook_user and\nwebhook_password, `resend` api_key and webhook_secret, `postshiba` smtp_username,\nsmtp_password and webhook_secret. `direct` has none. The `webhook_secret` of `resend` and\n`postshiba` is optional: without it, Orbit refuses the route's events.",
+            "description": "The kind's secrets by name: `smtp` username and password (both or neither),\n`mailgun` api_key and webhook_signing_key, `ses` access_key_id and secret_access_key,\n`cloudflare` api_token and event_secret, `postmark` server_token, webhook_user and\nwebhook_password, `resend` api_key and webhook_secret, `postshiba` smtp_username,\nsmtp_password and webhook_secret. `direct` has none. The `webhook_secret` of `resend` and\n`postshiba` is optional: without it, Nook refuses the route's events.",
             "additionalProperties": {
               "type": "string"
             },
@@ -111553,7 +111553,7 @@
           },
           "url": {
             "type": "string",
-            "description": "The other Orbit instance, `https://orbit.example.com`."
+            "description": "The other Nook instance, `https://orbit.example.com`."
           }
         },
         "additionalProperties": false
@@ -111910,7 +111910,7 @@
           },
           "slug": {
             "type": "string",
-            "description": "The page's address in Orbit: `/pages/{slug}`. Unique in the workspace."
+            "description": "The page's address in Nook: `/pages/{slug}`. Unique in the workspace."
           },
           "updated_at": {
             "type": "string",
@@ -112005,7 +112005,7 @@
             "items": {
               "type": "string"
             },
-            "description": "https origins without a path, such as `https://grafana.example.com`, for the `listed` mode. Kept in the other\nmodes. Not Orbit's own origin."
+            "description": "https origins without a path, such as `https://grafana.example.com`, for the `listed` mode. Kept in the other\nmodes. Not Nook's own origin."
           }
         },
         "additionalProperties": false
@@ -113430,7 +113430,7 @@
       },
       "DeliveryRecord": {
         "type": "object",
-        "description": "One click that Orbit sent to a webhook's request URL.",
+        "description": "One click that Nook sent to a webhook's request URL.",
         "required": [
           "id",
           "action_id",
@@ -114492,7 +114492,7 @@
             "items": {
               "$ref": "#/components/schemas/GithubPullTaskRef"
             },
-            "description": "Orbit tasks linked to this pull request that the member can see."
+            "description": "Nook tasks linked to this pull request that the member can see."
           },
           "title": {
             "type": "string"
@@ -115107,7 +115107,7 @@
       },
       "IncomingWebhookPayload": {
         "type": "object",
-        "description": "What a tool posts: the payload of a Slack incoming webhook. Fields that Orbit does not use\n(`channel`, `unfurl_links`) are ignored, so a Slack payload posts as it is.",
+        "description": "What a tool posts: the payload of a Slack incoming webhook. Fields that Nook does not use\n(`channel`, `unfurl_links`) are ignored, so a Slack payload posts as it is.",
         "properties": {
           "attachments": {
             "type": [
@@ -115233,7 +115233,7 @@
           },
           "registration_ready": {
             "type": "boolean",
-            "description": "Registration can open: a mail server or (not on Orbit Cloud) a sign-in provider confirms new emails."
+            "description": "Registration can open: a mail server or (not on Nook Cloud) a sign-in provider confirms new emails."
           },
           "sign_in_providers": {
             "type": "array",
@@ -115663,7 +115663,7 @@
           "image_proxy_fetches": {
             "type": "integer",
             "format": "int32",
-            "description": "Outside images (mail, messages, pages, link cards) that one server loads at once through Orbit; more wait.\nOne user has at most 6 of them.",
+            "description": "Outside images (mail, messages, pages, link cards) that one server loads at once through Nook; more wait.\nOne user has at most 6 of them.",
             "minimum": 0
           },
           "max_owned_workspaces": {
@@ -115733,7 +115733,7 @@
             "items": {
               "type": "string"
             },
-            "description": "The Orbit projects the import created that still exist, in selection order."
+            "description": "The Nook projects the import created that still exist, in selection order."
           },
           "report": {
             "oneOf": [
@@ -115937,13 +115937,13 @@
           "relations_skipped": {
             "type": "integer",
             "format": "int32",
-            "description": "Relations Orbit cannot hold: a second relation between the same two tasks, a second\nduplicate of one task, or a duplicate of a duplicate.",
+            "description": "Relations Nook cannot hold: a second relation between the same two tasks, a second\nduplicate of one task, or a duplicate of a duplicate.",
             "minimum": 0
           },
           "unmatched_assignees": {
             "type": "integer",
             "format": "int32",
-            "description": "Issues whose Linear assignee has no Orbit member with the same email (left unassigned).",
+            "description": "Issues whose Linear assignee has no Nook member with the same email (left unassigned).",
             "minimum": 0
           }
         }
@@ -115974,7 +115974,7 @@
       },
       "LinearImportTeam": {
         "type": "object",
-        "description": "A Linear team in the scan tree; importing it makes one Orbit project.",
+        "description": "A Linear team in the scan tree; importing it makes one Nook project.",
         "required": [
           "id",
           "key",
@@ -118223,7 +118223,7 @@
                     },
                     "url": {
                       "type": "string",
-                      "description": "The task's page in the Orbit web app."
+                      "description": "The task's page in the Nook web app."
                     }
                   }
                 }
@@ -119216,7 +119216,7 @@
               "null"
             ],
             "format": "date-time",
-            "description": "When Orbit renews it (daily check: DNS-01 with a DNS provider, else HTTP-01). `null` unless Orbit got it."
+            "description": "When Nook renews it (daily check: DNS-01 with a DNS provider, else HTTP-01). `null` unless Nook got it."
           },
           "source": {
             "$ref": "#/components/schemas/MailCertificateSourceView"
@@ -119947,7 +119947,7 @@
             "items": {
               "$ref": "#/components/schemas/MailRejectedDelivery"
             },
-            "description": "Mail a provider accepted that Orbit could not deliver (no body was kept), newest 100."
+            "description": "Mail a provider accepted that Nook could not deliver (no body was kept), newest 100."
           }
         }
       },
@@ -120626,7 +120626,7 @@
       },
       "MailProviderSecretsBody": {
         "type": "object",
-        "description": "The secrets a provider gives (PostShiba, Mailgun, Resend, SES); Orbit makes Cloudflare's and Postmark's.",
+        "description": "The secrets a provider gives (PostShiba, Mailgun, Resend, SES); Nook makes Cloudflare's and Postmark's.",
         "properties": {
           "access_key_id": {
             "type": [
@@ -120759,7 +120759,7 @@
               "object",
               "null"
             ],
-            "description": "The secrets Orbit made (Cloudflare, Postmark), only in the response that made them.",
+            "description": "The secrets Nook made (Cloudflare, Postmark), only in the response that made them.",
             "additionalProperties": {
               "type": "string"
             },
@@ -120827,7 +120827,7 @@
         "oneOf": [
           {
             "type": "object",
-            "description": "The record is published as Orbit expects.",
+            "description": "The record is published as Nook expects.",
             "required": [
               "status"
             ],
@@ -121050,7 +121050,7 @@
           },
           "direct_available": {
             "type": "boolean",
-            "description": "`ORBIT_MAIL_HOSTNAME` is set and this is not Orbit Cloud, so the `direct` kind can be\ncreated."
+            "description": "`ORBIT_MAIL_HOSTNAME` is set and this is not Nook Cloud, so the `direct` kind can be\ncreated."
           },
           "events_base_url": {
             "type": "string",
@@ -121129,7 +121129,7 @@
               "object",
               "null"
             ],
-            "description": "Secrets Orbit made for this route, shown once (in the answer that created it).",
+            "description": "Secrets Nook made for this route, shown once (in the answer that created it).",
             "additionalProperties": {
               "type": "string"
             },
@@ -122131,7 +122131,7 @@
                   "string",
                   "null"
                 ],
-                "description": "Names the block in a click payload. Orbit makes one (`b0`, `b1`, …) when it is missing."
+                "description": "Names the block in a click payload. Nook makes one (`b0`, `b1`, …) when it is missing."
               },
               "fields": {
                 "type": "array",
@@ -122256,7 +122256,7 @@
           },
           {
             "type": "object",
-            "description": "Orbit Markdown (Slack's standard Markdown block).",
+            "description": "Nook Markdown (Slack's standard Markdown block).",
             "required": [
               "text",
               "type"
@@ -122789,7 +122789,7 @@
               "string",
               "null"
             ],
-            "description": "Who acted on GitHub (their GitHub login; they may have no Orbit account)."
+            "description": "Who acted on GitHub (their GitHub login; they may have no Nook account)."
           },
           "github_pull_number": {
             "type": [
@@ -123193,7 +123193,7 @@
           "databases_imported": {
             "type": "integer",
             "format": "int32",
-            "description": "Notion data sources imported as Orbit databases.",
+            "description": "Notion data sources imported as Nook databases.",
             "minimum": 0
           },
           "failures": {
@@ -123806,7 +123806,7 @@
       },
       "OrbitImport": {
         "type": "object",
-        "description": "An Orbit import. Never contains the token.",
+        "description": "An Nook import. Never contains the token.",
         "required": [
           "id",
           "mode",
@@ -124043,7 +124043,7 @@
             "items": {
               "$ref": "#/components/schemas/OrbitImportUnmatchedUser"
             },
-            "description": "Source members without an Orbit member of the same email here; their tasks are\nunassigned and their comments and messages are written by the importer with a header."
+            "description": "Source members without an Nook member of the same email here; their tasks are\nunassigned and their comments and messages are written by the importer with a header."
           }
         }
       },
@@ -125717,7 +125717,7 @@
                     "string",
                     "null"
                   ],
-                  "description": "Who acted on GitHub (their GitHub login; they may have no Orbit account)."
+                  "description": "Who acted on GitHub (their GitHub login; they may have no Nook account)."
                 },
                 "github_pull_number": {
                   "type": [
@@ -126642,7 +126642,7 @@
         "properties": {
           "email": {
             "type": "string",
-            "description": "The Orbit account the provider account connects to."
+            "description": "The Nook account the provider account connects to."
           },
           "password_token": {
             "type": "string",
@@ -126842,7 +126842,7 @@
       },
       "Problem": {
         "type": "object",
-        "description": "An RFC 9457 response body with Orbit's stable machine-readable extensions.",
+        "description": "An RFC 9457 response body with Nook's stable machine-readable extensions.",
         "required": [
           "type",
           "title",
@@ -129065,7 +129065,7 @@
           },
           "url": {
             "type": "string",
-            "description": "The file's address inside Orbit: put it in the doc's Markdown (`![name](url)` for an\nimage, `[name](url)` for a file) or use it as the doc's cover. Signed-in members open it."
+            "description": "The file's address inside Nook: put it in the doc's Markdown (`![name](url)` for an\nimage, `[name](url)` for a file) or use it as the doc's cover. Signed-in members open it."
           }
         }
       },
@@ -130862,7 +130862,7 @@
               },
               "url": {
                 "type": "string",
-                "description": "The task's page in the Orbit web app."
+                "description": "The task's page in the Nook web app."
               }
             }
           }
@@ -132507,7 +132507,7 @@
       },
       "RecoveryLink": {
         "type": "object",
-        "description": "Self-hosted returns the link (201); Orbit Cloud emails it to the account instead and returns where (202).",
+        "description": "Self-hosted returns the link (201); Nook Cloud emails it to the account instead and returns where (202).",
         "required": [
           "expires_at"
         ],
@@ -132996,7 +132996,7 @@
           },
           {
             "type": "object",
-            "description": "An Orbit user id.",
+            "description": "An Nook user id.",
             "required": [
               "user_id",
               "type"
@@ -133015,7 +133015,7 @@
           },
           {
             "type": "object",
-            "description": "An Orbit channel id.",
+            "description": "An Nook channel id.",
             "required": [
               "channel_id",
               "type"
@@ -133308,7 +133308,7 @@
               "string",
               "null"
             ],
-            "description": "SES: the SNS topic (`arn:aws:sns:…`, or the `aws-cn`/`aws-us-gov` partition) the configuration set publishes bounces, complaints\nand deliveries to. Orbit takes events of this topic only (SNS signs every topic's\nmessages); without it, SES events are refused.",
+            "description": "SES: the SNS topic (`arn:aws:sns:…`, or the `aws-cn`/`aws-us-gov` partition) the configuration set publishes bounces, complaints\nand deliveries to. Nook takes events of this topic only (SNS signs every topic's\nmessages); without it, SES events are refused.",
             "default": null
           }
         }
@@ -134068,7 +134068,7 @@
         "properties": {
           "authorize_url": {
             "type": "string",
-            "description": "Orbit's own sign-in page for this flow. Open it in the system browser's auth session."
+            "description": "Nook's own sign-in page for this flow. Open it in the system browser's auth session."
           }
         }
       },
@@ -134083,7 +134083,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Projects of the scan tree to import (each becomes a new Orbit project)."
+            "description": "Projects of the scan tree to import (each becomes a new Nook project)."
           }
         },
         "additionalProperties": false
@@ -134099,7 +134099,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Teams of the scan tree to import (each becomes a new Orbit project)."
+            "description": "Teams of the scan tree to import (each becomes a new Nook project)."
           }
         },
         "additionalProperties": false
@@ -134202,7 +134202,7 @@
               "string",
               "null"
             ],
-            "description": "A path in Orbit to open afterwards, given back with the handoff."
+            "description": "A path in Nook to open afterwards, given back with the handoff."
           }
         },
         "additionalProperties": false
@@ -134230,7 +134230,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Boards of the scan tree to import (each becomes a new Orbit project)."
+            "description": "Boards of the scan tree to import (each becomes a new Nook project)."
           }
         },
         "additionalProperties": false
@@ -134454,7 +134454,7 @@
               "null"
             ],
             "format": "int32",
-            "description": "Days (1–365) a deleted or replaced attachment file stays in S3 before Orbit deletes it. Omitted: unchanged.",
+            "description": "Days (1–365) a deleted or replaced attachment file stays in S3 before Nook deletes it. Omitted: unchanged.",
             "minimum": 0
           }
         },
@@ -134484,7 +134484,7 @@
           },
           "checking": {
             "type": "boolean",
-            "description": "Orbit has not counted the files to move since the switch changed yet; `files_to_move` is 0 until it has."
+            "description": "Nook has not counted the files to move since the switch changed yet; `files_to_move` is 0 until it has."
           },
           "files_to_move": {
             "type": "integer",
@@ -134508,7 +134508,7 @@
               "string",
               "null"
             ],
-            "description": "Why moving files stopped last time. Orbit retries every ten minutes."
+            "description": "Why moving files stopped last time. Nook retries every ten minutes."
           },
           "s3": {
             "oneOf": [
@@ -136677,7 +136677,7 @@
             "items": {
               "type": "string"
             },
-            "description": "The Orbit projects the import created that still exist, in selection order."
+            "description": "The Nook projects the import created that still exist, in selection order."
           },
           "report": {
             "oneOf": [
@@ -136722,7 +136722,7 @@
       },
       "TrelloImportBoard": {
         "type": "object",
-        "description": "A Trello board in the scan tree; importing it makes one Orbit project.",
+        "description": "A Trello board in the scan tree; importing it makes one Nook project.",
         "required": [
           "id",
           "name",
@@ -136892,7 +136892,7 @@
           "unmatched_members": {
             "type": "integer",
             "format": "int32",
-            "description": "Card members with no single Orbit member of the same full name (named in the\ndescription instead).",
+            "description": "Card members with no single Nook member of the same full name (named in the\ndescription instead).",
             "minimum": 0
           }
         }
@@ -137492,7 +137492,7 @@
       },
       "UpdateStatus": {
         "type": "object",
-        "description": "Whether a newer Orbit release is out, for installation admins.",
+        "description": "Whether a newer Nook release is out, for installation admins.",
         "required": [
           "current_version"
         ],
@@ -137506,7 +137506,7 @@
               "string",
               "null"
             ],
-            "description": "The newer release; `null` when the server runs the latest one, the check is off\n(`ORBIT_UPDATE_CHECK=false`, Orbit Cloud) or the CDN did not answer."
+            "description": "The newer release; `null` when the server runs the latest one, the check is off\n(`ORBIT_UPDATE_CHECK=false`, Nook Cloud) or the CDN did not answer."
           },
           "release_url": {
             "type": [
@@ -138138,7 +138138,7 @@
         "properties": {
           "checking": {
             "type": "boolean",
-            "description": "Orbit has not counted the files to move since the bucket was saved or removed yet; `files_to_move` is 0\nuntil it has."
+            "description": "Nook has not counted the files to move since the bucket was saved or removed yet; `files_to_move` is 0\nuntil it has."
           },
           "files_to_move": {
             "type": "integer",
@@ -138151,7 +138151,7 @@
               "string",
               "null"
             ],
-            "description": "Why moving files stopped last time. Orbit retries every ten minutes."
+            "description": "Why moving files stopped last time. Nook retries every ten minutes."
           },
           "removing": {
             "type": "boolean",

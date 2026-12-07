@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-// Golden files pin this package to the output of the Orbit 0.5.1 server (tag v0.5.1). Each file in testdata/golden is
+// Golden files pin this package to the output of the Nook 0.5.1 server (tag v0.5.1). Each file in testdata/golden is
 // {"request": …, "rust": …}: an oracle request and the result of that server. With COLLAB_ORACLE set to an
 // oracle binary built from it, golden() asks the oracle again and rewrites the file; without it, it reads the file.
 

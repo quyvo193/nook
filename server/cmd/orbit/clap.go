@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-// The command line in the format of the clap 4 library that Orbit 0.5.1 used: the help texts, the usage errors and
+// The command line in the format of the clap 4 library that Nook 0.5.1 used: the help texts, the usage errors and
 // their exit codes stay the same for scripts. checkArgs runs before parseArgs, so parseArgs only ever sees a command
 // line that clap accepts.
 
@@ -49,7 +49,7 @@ var (
 	yes    = option{long: "yes"}
 )
 
-var rootCommand = &command{name: "orbit", about: "Orbit server and operations CLI", subcommands: []*command{
+var rootCommand = &command{name: "orbit", about: "Nook server and operations CLI", subcommands: []*command{
 	leaf("serve", "", option{long: "listen", value: "LISTEN"}, origin),
 	leaf("healthcheck", ""),
 	group("config", "", leaf("check", ""), leaf("show", "")),
@@ -63,17 +63,17 @@ var rootCommand = &command{name: "orbit", about: "Orbit server and operations CL
 				help: "Skip the backup of the current data, for a database too damaged to back up"}}}),
 	group("attachments", "Stored attachment files",
 		leaf("compress", "Makes large images in the local attachment directory smaller: at most 2560 px, re-encoded "+
-			"as WebP. Runs while Orbit is stopped; while it runs, use Admin → Storage → Compress images (also for S3 "+
+			"as WebP. Runs while Nook is stopped; while it runs, use Admin → Storage → Compress images (also for S3 "+
 			"files). The originals are replaced: make a backup first if you want to keep them",
 			option{long: "dry-run", help: "Only reports what would change"}),
-		leaf("forget-bucket", "Forgets the bucket that may still hold attachment files, so Orbit starts with "+
+		leaf("forget-bucket", "Forgets the bucket that may still hold attachment files, so Nook starts with "+
 			"another bucket. Use it only when the files in that bucket are no longer needed, for example when the "+
-			"bucket was deleted: Orbit does not read them again", yes)),
+			"bucket was deleted: Nook does not read them again", yes)),
 	leaf("db-reset", "", yes),
 	leaf("seed", ""),
 	leaf("db", "Opens an interactive SQL shell on the database: `psql` for Postgres, `sqlite3` for SQLite"),
 	leaf("recovery-link", "", email, origin),
-	group("root", "The root user: the account that manages Orbit and chooses the instance admins",
+	group("root", "The root user: the account that manages Nook and chooses the instance admins",
 		leaf("show", "Prints the root user's email"),
 		leaf("set", "Makes this account the root user and reinstates it if suspended. The previous root stays an "+
 			"instance admin", email)),

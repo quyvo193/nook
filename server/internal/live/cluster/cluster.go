@@ -6,7 +6,7 @@
 //	{"server":"<uuid>","kind":"collab","body":{…}}
 //	{"server":"<uuid>","kind":"storage_changed"}
 //
-// Orbit 0.5.1 servers use the same JSON, so old and new servers can share one database during an upgrade.
+// Nook 0.5.1 servers use the same JSON, so old and new servers can share one database during an upgrade.
 //
 // A message is at most maxPayload bytes (Postgres refuses 8000 or more); a longer one is not sent. Messages can
 // be lost (a dropped listener connection): the receivers then read the database again (Subscriber.Lost), and

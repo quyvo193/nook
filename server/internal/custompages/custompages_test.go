@@ -20,7 +20,7 @@ import (
 
 const origin = "https://orbit.test"
 
-// urlCases are the answers of the rust-url 2.5.8 parser of Orbit 0.5.1 (through its create route, 2026-12-04): the
+// urlCases are the answers of the rust-url 2.5.8 parser of Nook 0.5.1 (through its create route, 2026-12-04): the
 // stored URL, or "" when the route answers 422 validation_failed for url.
 var urlCases = []struct{ input, want string }{
 	{"https://GRAFANA.example.com:443/a b", "https://grafana.example.com/a%20b"},
@@ -299,7 +299,7 @@ func TestThePolicyDecidesWhichURLsArePagesAndWhichAreFramed(t *testing.T) {
 		if blocked, _ := json.Marshal(list["blocked"]); string(blocked) != `["`+kpis["id"].(string)+`"]` {
 			t.Fatalf("blocked: %v", list)
 		}
-		// Any https site, but never Orbit itself.
+		// Any https site, but never Nook itself.
 		f.setPolicy("any", "https://status.example.com")
 		f.create(f.owner, `{"slug":"docs","name":"Docs","url":"https://docs.other.test/"}`)
 		_, list = f.owner.call("GET", f.base, "")
@@ -309,7 +309,7 @@ func TestThePolicyDecidesWhichURLsArePagesAndWhichAreFramed(t *testing.T) {
 		for _, own := range []string{origin + "/settings", "https://ORBIT.test:443/"} {
 			status, problem := f.owner.call("POST", f.base, `{"slug":"self","name":"Self","url":"`+own+`"}`)
 			codeOf(t, status, problem, http.StatusUnprocessableEntity, "custom_page_origin_not_allowed")
-			if problem["detail"] != "A custom page cannot show Orbit itself." {
+			if problem["detail"] != "A custom page cannot show Nook itself." {
 				t.Fatalf("%s: %v", own, problem)
 			}
 		}

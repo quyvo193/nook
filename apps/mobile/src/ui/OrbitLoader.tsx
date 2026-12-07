@@ -9,9 +9,9 @@ const CYCLE = 1600
 /** The logo's colors, the same in both themes (as on the web). */
 const DIM = '#742f4d'
 const LIT = '#f2458f'
-const SHADOW = [[1, 3, 2, 6], [3, 1, 6, 2], [9, 3, 2, 6], [3, 9, 6, 2]]
-/** The lit sides, clockwise from the top. */
-const SIDES = [[2, 0, 6, 2], [8, 2, 2, 6], [2, 8, 6, 2], [0, 2, 2, 6]]
+const SHADOW = [[1, 3, 2, 8], [3, 1, 6, 2], [9, 3, 2, 8], [5, 6, 2, 2]]
+/** The lit parts in turn: the top, the right leg, the dot, the left leg. */
+const SIDES = [[2, 0, 6, 2], [8, 2, 2, 8], [4, 5, 2, 2], [0, 2, 2, 8]]
 const ease = Easing.bezier(0.42, 0, 0.58, 1)
 const STEPS = 64
 const INPUT = Array.from({ length: STEPS + 1 }, (_, step) => step / STEPS)
@@ -24,9 +24,9 @@ function chase(at: number): number {
 }
 
 /**
- * The pixel "O" of the logo as a loader (the web's `OrbitLoader`): its four sides light up one after the other,
- * clockwise, over the shadow of the mark. The chase runs on the wall clock, so the next loader (the next loading
- * stage) goes on where the last one was.
+ * The pixel arch of the logo as a loader (the web's `OrbitLoader`): its four parts light up one after the other
+ * (top, right leg, dot, left leg), over the shadow of the mark. The chase runs on the wall clock, so the next loader
+ * (the next loading stage) goes on where the last one was.
  */
 export function OrbitLoader() {
   const reduceMotion = useReduceMotion()

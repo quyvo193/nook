@@ -312,7 +312,7 @@ func arrayOf(check shape) shape {
 	}
 }
 
-// The params types of the typed requests that Orbit answers differently from a custom request.
+// The params types of the typed requests that Nook answers differently from a custom request.
 var (
 	clientCapabilities = structOf(
 		optional("experimental", mapOf(isObject)),

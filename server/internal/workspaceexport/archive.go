@@ -30,14 +30,14 @@ import (
 	"github.com/coollabsio/orbit/server/internal/tasks"
 )
 
-// README is the archive's README.txt: the layout of a workspace export, the format the Orbit import reads.
-const README = `Orbit workspace export
+// README is the archive's README.txt: the layout of a workspace export, the format the Nook import reads.
+const README = `Nook workspace export
 ======================
 
 All JSON field names are snake_case and stable. Times are RFC 3339 in UTC. Every record has
-the "id" it has in Orbit, so another Orbit instance can import the archive more than once
+the "id" it has in Nook, so another Nook instance can import the archive more than once
 without duplicates. People appear as {"id", "name"}; their email and role are in
-workspace.json. Chat and comment text keeps Orbit's mention tokens (<@user-id>,
+workspace.json. Chat and comment text keeps Nook's mention tokens (<@user-id>,
 <#channel-id>, <!channel>, <!here>).
 
 manifest.json
@@ -80,7 +80,7 @@ pages/<Teamspace>/<Page>.md, pages/Private/<Page>.md
 pages/.../<Page>.blocknote.json
     The same page without loss, next to its .md file: id, parent_id, teamspace_id (null for
     a private page), title, icon, cover_url, position, created_by, created_at, updated_at,
-    content (Orbit's BlockNote document) and files. A file link in the content is
+    content (Nook's BlockNote document) and files. A file link in the content is
     /api/v1/workspaces/<workspace-id>/pages/<page-id>/files/<file-id>; "files" lists those
     files with their id, blob_id, name, media_type, size_bytes and path (the file in
     <Page>/assets/, or null when it could not be read from storage).

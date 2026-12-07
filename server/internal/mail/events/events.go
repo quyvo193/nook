@@ -8,12 +8,12 @@
 //	| PostShiba  | X-Capsule-Signature = HMAC-SHA256 of {timestamp}.{body}               | unique_args.orbit        |
 //	| Mailgun    | signature object: HMAC-SHA256 of timestamp + token                    | user-variables.orbit     |
 //	| Resend     | Svix: svix-signature over {svix-id}.{svix-timestamp}.{body}           | tags.orbit, message_id   |
-//	| Postmark   | HTTP basic auth with the credentials Orbit made (Postmark does not sign) | Metadata.orbit        |
+//	| Postmark   | HTTP basic auth with the credentials Nook made (Postmark does not sign) | Metadata.orbit        |
 //	| SES        | SNS signature, the route's topic only                                 | mail.messageId           |
-//	| Cloudflare | Orbit's Worker: x-orbit-signature = HMAC of {x-orbit-timestamp}.{body} | messageId               |
+//	| Cloudflare | Nook's Worker: x-orbit-signature = HMAC of {x-orbit-timestamp}.{body} | messageId               |
 //
 // A signed timestamp must be within inbound.ReplayWindowSecs (5 minutes); SNS messages keep their
-// signing time across retries and get inbound.SnsWindowSecs. An event type Orbit does not use
+// signing time across retries and get inbound.SnsWindowSecs. An event type Nook does not use
 // (opens, `processed`, unsubscribes, …) gives no event, so the server answers 200.
 package events
 
@@ -64,7 +64,7 @@ func deferred(diagnostic *string) ProviderEvent {
 type ParsedEvent struct {
 	// ProviderMessageID is the provider's ID of the sent message, without <>.
 	ProviderMessageID *string
-	// Correlation is the value Orbit put on the message (`orbit` in the provider's metadata).
+	// Correlation is the value Nook put on the message (`orbit` in the provider's metadata).
 	Correlation *string
 	// MessageID is the Message-ID header of the sent message, without <>, when the provider reports it.
 	MessageID *string
@@ -298,7 +298,7 @@ func SnsCertURL(body []byte, topicArn string) (string, error) {
 }
 
 // VerifySnsEvents checks an SNS request: the route's topic only (SNS signs every topic's messages,
-// and Orbit confirms subscriptions by itself), the signature with certPem, the signing time; then
+// and Nook confirms subscriptions by itself), the signature with certPem, the signing time; then
 // reads the SES notification (notificationType, or eventType of a configuration set's event
 // destination).
 func VerifySnsEvents(body []byte, topicArn string, certPem []byte, nowS int64) (SnsEvents, error) {
@@ -717,7 +717,7 @@ func mailgunEvents(body []byte, key string, nowS int64) ([]ParsedEvent, error) {
 	if err != nil {
 		return nil, ErrUnauthorized
 	}
-	// the wrapping absolute value of Orbit 0.5.1: MinInt64 stays negative
+	// the wrapping absolute value of Nook 0.5.1: MinInt64 stays negative
 	if difference := nowS - sent; difference > inbound.ReplayWindowSecs || (difference < 0 && -difference > inbound.ReplayWindowSecs) {
 		return nil, ErrReplay
 	}
@@ -1019,7 +1019,7 @@ func sesEvents(message string) ([]ParsedEvent, error) {
 
 // ---------------------------------------------------------------------------------- Cloudflare
 
-// cloudflareEvents reads a JSON array of queue message bodies (Orbit's Worker posts each batch), or
+// cloudflareEvents reads a JSON array of queue message bodies (Nook's Worker posts each batch), or
 // one body.
 func cloudflareEvents(body []byte) ([]ParsedEvent, error) {
 	value, err := parseJSON(body)

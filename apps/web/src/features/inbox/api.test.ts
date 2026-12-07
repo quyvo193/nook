@@ -48,7 +48,7 @@ test('GitHub notices open the pull request and say who did what', () => {
   expect(isMention(github)).toBe(false)
 })
 
-test('the second line names the Orbit actor, except for imports and GitHub notices (their title names the GitHub account)', () => {
+test('the second line names the Nook actor, except for imports and GitHub notices (their title names the GitHub account)', () => {
   const task = { ...base, kind: 'task_assigned' } as NotificationRecord
   expect(notificationLine(task, 'Body', 'Ada')).toBe('Ada · Body')
   expect(notificationLine({ ...task, kind: 'github_review' }, 'acme/repo#12', 'Bob')).toBe('acme/repo#12')

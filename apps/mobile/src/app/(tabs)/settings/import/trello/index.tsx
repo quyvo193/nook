@@ -24,13 +24,13 @@ const SOURCE: FlowSource<'trello'> = {
   detail: (item) => item.trello_user_name,
   scanning: () => ({ headline: 'Finding your Trello boards…', text: 'Listing every board the token can see.' }),
   cancel: {
-    before: 'Orbit deletes the Trello key and token. You can start a new import at any time.',
+    before: 'Nook deletes the Trello key and token. You can start a new import at any time.',
     started: 'Projects and cards already imported stay. The import stops before the next card.',
   },
   importing: {
     headline: (item) => (item.status === 'queued' ? 'Waiting for the import to start…' : item.progress.total === 0 ? 'Reading boards…' : 'Importing cards…'),
     unit: 'cards',
-    note: 'You can leave this page; the import continues on the server. Trello limits how fast Orbit can read, so large boards take a while.',
+    note: 'You can leave this page; the import continues on the server. Trello limits how fast Nook can read, so large boards take a while.',
   },
   treeMissing: 'The board list is not available.',
 }
@@ -74,7 +74,7 @@ function ConnectStep() {
   return (
     <ImportScreen title={SOURCE.title}>
       <ImportBody>
-        <ConnectSection title="Connect Trello" help="Orbit needs an API key and a token. It keeps both encrypted only until the import finishes.">
+        <ConnectSection title="Connect Trello" help="Nook needs an API key and a token. It keeps both encrypted only until the import finishes.">
           <View className="gap-4">
             <View className="gap-1.5">
               <Text className="font-noto-medium text-[14px] leading-[19.25px]">API key</Text>
@@ -83,7 +83,7 @@ function ConnectStep() {
                   Open the <ExternalLink url={POWER_UP_ADMIN_URL}>Trello Power-Up admin page</ExternalLink> and click <Strong>New</Strong>.
                 </Step>
                 <Step number={2}>
-                  Choose <Strong>My app doesn’t use Power-up capabilities</Strong>, type a name (for example “Orbit import”), pick your Trello workspace, fill in your email, and click <Strong>Create</Strong>.
+                  Choose <Strong>My app doesn’t use Power-up capabilities</Strong>, type a name (for example “Nook import”), pick your Trello workspace, fill in your email, and click <Strong>Create</Strong>.
                 </Step>
                 <Step number={3}>
                   Under <Strong>Authorization</Strong>, open <Strong>Trello Auth</Strong>, generate an API key if there is none, and copy the key.
@@ -200,7 +200,7 @@ function Chooser({ item, tree }: { item: TrelloImport; tree: TrelloImportTree })
         onImport={() => start.mutate({ importId: item.id, body: { board_ids: [...selected] } })}
       >
         <Text className="min-w-0 flex-1 text-[12px] leading-[16px] text-muted-foreground">
-          Each board becomes a new Orbit project. Its open lists become statuses, and its open cards become tasks with their labels, checklists, comments and files. Nobody is notified.
+          Each board becomes a new Nook project. Its open lists become statuses, and its open cards become tasks with their labels, checklists, comments and files. Nobody is notified.
         </Text>
       </ChooserFooter>
     </View>

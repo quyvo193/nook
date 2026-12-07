@@ -168,7 +168,7 @@ func signingHeaders(raw []byte, h []string) (headers []rawHeader, signed []strin
 	return headers, signed, body
 }
 
-// dkimSignatureFields are the tags Orbit's signatures carry: rsa-sha256, relaxed/relaxed, no i=, x=, l= or atps=.
+// dkimSignatureFields are the tags Nook's signatures carry: rsa-sha256, relaxed/relaxed, no i=, x=, l= or atps=.
 type dkimSignatureFields struct {
 	domain, selector string
 	h                []string

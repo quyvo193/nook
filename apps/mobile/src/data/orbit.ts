@@ -1,5 +1,5 @@
 /**
- * Every call the app makes to the Orbit API, as plain functions over the generated SDK. No React and no React Native, so
+ * Every call the app makes to the Nook API, as plain functions over the generated SDK. No React and no React Native, so
  * screens, the live hook and a Bun script share them.
  */
 import { createOrbitClient } from '@orbit/api/client'
@@ -112,7 +112,7 @@ export type SignIn = { kind: 'signed_in'; token: string; user: User } | { kind: 
 /** A sign-in answer (password, second factor or provider exchange) as the app's `SignIn`. */
 export function signedIn(body: LoginResponse | { two_factor_token: string }): SignIn {
   if ('two_factor_token' in body) return { kind: 'two_factor', twoFactorToken: body.two_factor_token }
-  if (!body.session_token) throw new Error('The server did not return a session token. Update the Orbit server.')
+  if (!body.session_token) throw new Error('The server did not return a session token. Update the Nook server.')
   return { kind: 'signed_in', token: body.session_token, user: body.user }
 }
 
@@ -142,7 +142,7 @@ export async function workspaces(client: OrbitClient): Promise<WorkspaceRecord[]
   return (await listWorkspaces({ client, throwOnError: true })).data
 }
 
-/** The server gives every new workspace a "General" project; on Orbit Cloud the first one starts the account's trial. */
+/** The server gives every new workspace a "General" project; on Nook Cloud the first one starts the account's trial. */
 export async function createWorkspace(client: OrbitClient, name: string): Promise<WorkspaceRecord> {
   return (await createWorkspaceRequest({ client, body: { name }, throwOnError: true })).data
 }

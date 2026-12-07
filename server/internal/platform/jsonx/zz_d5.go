@@ -15,7 +15,7 @@ type Float float64
 
 func (f Float) MarshalJSON() ([]byte, error) { return []byte(FormatFloat(float64(f))), nil }
 
-// FormatFloat is the stored JSON text of a float64 (as serde_json 1.0.151 wrote it in Orbit 0.5.1): shortest
+// FormatFloat is the stored JSON text of a float64 (as serde_json 1.0.151 wrote it in Nook 0.5.1): shortest
 // round-trip digits, plain notation while the decimal point sits within 16 digits of the first one or within 4
 // zeros after it, else `d.ddde±x`. NaN and ±Inf are `null`.
 func FormatFloat(value float64) string {

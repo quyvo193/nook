@@ -131,7 +131,7 @@ func (h *routes) requestEmailChange(c *httpx.Ctx) error {
 	m := h.mailerOn(ctx)
 	if m == nil {
 		return httpx.NewError(http.StatusConflict, "mail_unavailable", "Email is not set up",
-			"This Orbit cannot send email, so the email cannot be changed. Ask an administrator.").
+			"This Nook cannot send email, so the email cannot be changed. Ask an administrator.").
 			WithInstance(changeEmailInstance)
 	}
 	if err := h.confirmIdentity(c, s, body.Password); err != nil {

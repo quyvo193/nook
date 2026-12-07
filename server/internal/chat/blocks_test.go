@@ -89,7 +89,7 @@ func runBlocksCase(t testing.TB, c blocksCase) blocksResult {
 		if err != nil {
 			t.Fatal(err)
 		}
-		// jsonx escapes U+2028 and U+2029 (an accepted difference of response bodies); the Orbit 0.5.1 server does not.
+		// jsonx escapes U+2028 and U+2029 (an accepted difference of response bodies); the Nook 0.5.1 server does not.
 		raw := strings.NewReplacer(`\u202`+"8", string(rune(0x2028)), `\u202`+"9", string(rune(0x2029)))
 		return okResult(raw.Replace(string(data)))
 	case "mrkdwn":
@@ -144,7 +144,7 @@ func repeatText(value any) any {
 	return value
 }
 
-// TestBlocksMatchRust runs blocksGolden: each line is a call and the output of the Orbit 0.5.1 server for it
+// TestBlocksMatchRust runs blocksGolden: each line is a call and the output of the Nook 0.5.1 server for it
 // (tag v0.5.1).
 func TestBlocksMatchRust(t *testing.T) {
 	for _, line := range blocksGolden {
@@ -203,7 +203,7 @@ func TestBlocksStoredFormRoundTrips(t *testing.T) {
 	}
 }
 
-// TestBlocksMatchRustOracle compares Go with the Orbit 0.5.1 code on many generated calls. It runs when
+// TestBlocksMatchRustOracle compares Go with the Nook 0.5.1 code on many generated calls. It runs when
 // ORBIT_BLOCKS_ORACLE names the oracle: a program built from the blocks code of tag v0.5.1 that reads one blocksCase
 // per line on stdin and writes one blocksResult per line. ORBIT_BLOCKS_CASES sets the number of calls.
 func TestBlocksMatchRustOracle(t *testing.T) {
@@ -591,7 +591,7 @@ func (g blocksGenerator) call(t testing.TB) blocksCase {
 	}
 }
 
-// blocksGolden is hand-picked calls with the output of the Orbit 0.5.1 code for them, written by the oracle. In a case,
+// blocksGolden is hand-picked calls with the output of the Nook 0.5.1 code for them, written by the oracle. In a case,
 // `×N×c` stands for the character c N times (repeatText).
 var blocksGolden = []string{
 	`{"case":{"name":"header: stored form, extra keys dropped","op":"parse","input":[{"type":"header","text":{"type":"plain_text","text":"Deploy <done> & ok","emoji":true},"block_id":"h"}]},"want":{"ok":"[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\"Deploy <done> & ok\"}}]"}}`,

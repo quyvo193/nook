@@ -1,6 +1,6 @@
 package mail
 
-// Golden corpus of BuildMessage against golden files made by mail-builder 1.0.0 (Orbit 0.5.1).
+// Golden corpus of BuildMessage against golden files made by mail-builder 1.0.0 (Nook 0.5.1).
 //
 // The inputs come from testdata/compose_build/gen_cases.go; do not regenerate the goldens from Go output.
 //

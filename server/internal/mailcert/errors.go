@@ -96,7 +96,7 @@ func (e *CertificateError) Refusal() (status int, code, detail string) {
 	switch e.Kind {
 	case KindFromEnvironment:
 		return http.StatusConflict, "certificate_from_environment",
-			"The certificate comes from ORBIT_MAIL_TLS_CERT and ORBIT_MAIL_TLS_KEY. Remove them to let Orbit get one."
+			"The certificate comes from ORBIT_MAIL_TLS_CERT and ORBIT_MAIL_TLS_KEY. Remove them to let Nook get one."
 	case KindHostnameRequired:
 		return http.StatusUnprocessableEntity, "hostname_required",
 			"A certificate needs the mail server's host name. Set it in Admin → Mail."

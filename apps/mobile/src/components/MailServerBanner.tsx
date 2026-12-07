@@ -6,7 +6,7 @@ import { useAuthOptions } from '../hooks/account'
 import { useOrbit } from '../orbit-context'
 import { Text } from '../ui'
 
-/** The web's `MailServerBanner`: above the dock on every tab while Orbit Cloud has no mail server, for installation admins. */
+/** The web's `MailServerBanner`: above the dock on every tab while Nook Cloud has no mail server, for installation admins. */
 export function MailServerBanner() {
   const { user } = useOrbit()
   const options = useAuthOptions().data

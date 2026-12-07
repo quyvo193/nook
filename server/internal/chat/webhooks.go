@@ -54,7 +54,7 @@ type WebhookRecord struct {
 	Events bool `json:"events"`
 }
 
-// DeliveryRecord is one click (or event) that Orbit sent to a webhook's request URL.
+// DeliveryRecord is one click (or event) that Nook sent to a webhook's request URL.
 type DeliveryRecord struct {
 	ID       id.ID  `json:"id"`
 	ActionID string `json:"action_id"`
@@ -164,7 +164,7 @@ func scanWebhook(row interface{ Scan(...any) error }) (WebhookRecord, error) {
 	return w, nil
 }
 
-// cleanRequestURL is a request URL Orbit may send clicks to: https on a public host. development also takes
+// cleanRequestURL is a request URL Nook may send clicks to: https on a public host. development also takes
 // http and local hosts, so a receiver on the developer's machine can be tested. The address of a name is checked
 // again for each click (the public dialer).
 func cleanRequestURL(url string, development bool) (string, error) {

@@ -141,7 +141,7 @@ func inboxNotice(r inboxRow) (Kind, Notice, bool) {
 		url = fmt.Sprintf("/tasks/pulls/%s/%d", *r.githubRepository, *r.githubPullNumber)
 	}
 	notice := Notice{Title: title, Body: body, URL: url, Tag: "inbox:" + r.id, Sound: kind.sound()}
-	// A GitHub notice whose actor has no Orbit account stores the recipient as the actor: no picture then.
+	// A GitHub notice whose actor has no Nook account stores the recipient as the actor: no picture then.
 	if r.actorID != r.recipient {
 		if actorID, err := id.Parse(r.actorID); err == nil {
 			notice.Icon = avatarURL(actorID, r.avatarUpdatedAt)

@@ -31,7 +31,7 @@ export function MailTestCard({ admin, hasProviders }: { admin: MailAdmin; hasPro
   const chosen = options.some((option) => option.value === domainId) ? domainId : (options[0]?.value ?? '')
   // mail from a provider reaches the test address too, so the listener is needed only without one
   const unavailable = !admin.enabled && !hasProviders
-    ? 'Add an incoming provider in Admin → Mail → Providers, or turn on this server’s SMTP listener (ORBIT_MAIL_ENABLED=true, then restart Orbit).'
+    ? 'Add an incoming provider in Admin → Mail → Providers, or turn on this server’s SMTP listener (ORBIT_MAIL_ENABLED=true, then restart Nook).'
     : options.length === 0
       ? 'No workspace has a verified domain yet. Add one in Settings → Mail → Domains of a workspace.'
       : null
@@ -39,7 +39,7 @@ export function MailTestCard({ admin, hasProviders }: { admin: MailAdmin; hasPro
   return (
     <SettingsCard
       title="Test message"
-      description="Send a mail from an outside account (for example Gmail) to a one-time address. It does not go to a mailbox; the card shows what Orbit saw."
+      description="Send a mail from an outside account (for example Gmail) to a one-time address. It does not go to a mailbox; the card shows what Nook saw."
       flush
     >
       <div className="flex flex-col divide-y">
@@ -79,7 +79,7 @@ function TestResult({ test, result, failed }: { test: MailTestAddress; result: M
       {status === 'waiting' ? (
         <p role="status" className="m-0 flex items-center gap-2 text-muted-foreground">
           {failed ? null : <Spinner role="presentation" aria-hidden aria-label={undefined} className="size-3.5" />}
-          {failed ? 'The result could not be read. Orbit tries again.' : 'Waiting for the message…'}
+          {failed ? 'The result could not be read. Nook tries again.' : 'Waiting for the message…'}
         </p>
       ) : null}
       {status === 'expired' ? <p role="status" className="m-0 text-muted-foreground">The address expired before a message arrived. Make a new one.</p> : null}

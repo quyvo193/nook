@@ -18,14 +18,14 @@ import (
 	"github.com/coollabsio/orbit/server/internal/platform/jsonx"
 )
 
-// A Notion data source as an Orbit database (pure): the schema with its views, and the
+// A Notion data source as an Nook database (pure): the schema with its views, and the
 // values of each row. The import fetches the data source, its views and rows first and writes the result
 // through the databases package, which checks every config and value again.
 //
-// Orbit ids are derived from the database page id and the Notion ids (property id, option id), so a resumed
+// Nook ids are derived from the database page id and the Notion ids (property id, option id), so a resumed
 // import finds the properties and options it created before without storing a map.
 
-// Members are the Orbit members by lowercase email.
+// Members are the Nook members by lowercase email.
 type Members = map[string]ResolvedMember
 
 // maxDepth is the nesting followed in Notion filters and rollup values (untrusted input).
@@ -40,7 +40,7 @@ type Source struct {
 	Rows []NotionPage
 }
 
-// DatabasePlan is the schema of a new Orbit database, and what it could not carry over.
+// DatabasePlan is the schema of a new Nook database, and what it could not carry over.
 type DatabasePlan struct {
 	Properties []databases.SchemaProperty
 	Views      []databases.SchemaView
@@ -74,7 +74,7 @@ type RowFileProperty struct {
 	Files    []RowFile
 }
 
-// PropertyID is the Orbit property id for a Notion property of the database page `database`.
+// PropertyID is the Nook property id for a Notion property of the database page `database`.
 func PropertyID(database id.ID, notionPropertyID string) id.ID {
 	digest := sha256.Sum256([]byte(database.String() + "/" + decodePropertyID(notionPropertyID)))
 	digits := hex.EncodeToString(digest[:])
@@ -84,7 +84,7 @@ func PropertyID(database id.ID, notionPropertyID string) id.ID {
 		digits[5:8], digits[8:20]))
 }
 
-// OptionID is the Orbit option id for a Notion select, multi-select or status option.
+// OptionID is the Nook option id for a Notion select, multi-select or status option.
 func OptionID(property id.ID, notionOptionID string) string {
 	digest := sha256.Sum256([]byte(property.String() + "/" + notionOptionID))
 	return "n" + hex.EncodeToString(digest[:])[:24]
@@ -178,7 +178,7 @@ type statusGroup struct {
 	ids  []string
 }
 
-// plannedProperty is one Notion property and the Orbit property it becomes.
+// plannedProperty is one Notion property and the Nook property it becomes.
 type plannedProperty struct {
 	notionID     string
 	notionType   string
@@ -190,7 +190,7 @@ type plannedProperty struct {
 	groups       []statusGroup
 }
 
-// PlanDatabase plans the Orbit database for a data source: one property per Notion property type Orbit can
+// PlanDatabase plans the Nook database for a data source: one property per Notion property type Nook can
 // hold (static values for computed Notion types), and one table view per Notion view.
 func PlanDatabase(database id.ID, source *Source, members Members) DatabasePlan {
 	report := NewConvertReport()
@@ -428,7 +428,7 @@ func rawJSON(value any) []byte {
 	return text
 }
 
-// uniqueIDConfig is a Notion unique ID's prefix, when Orbit can hold it (1 to 10 letters, digits or `_`).
+// uniqueIDConfig is a Notion unique ID's prefix, when Nook can hold it (1 to 10 letters, digits or `_`).
 func uniqueIDConfig(config any) any {
 	var prefix any
 	if text, ok := StrAt(config, "prefix"); ok {
@@ -446,7 +446,7 @@ func uniqueIDConfig(config any) any {
 	return map[string]any{"prefix": prefix}
 }
 
-// RowFiles lists the Notion-hosted files of each `files` property of a row. External links are not files Orbit
+// RowFiles lists the Notion-hosted files of each `files` property of a row. External links are not files Nook
 // holds; they are counted as dropped.
 func RowFiles(row *NotionPage, report *ConvertReport) []RowFileProperty {
 	var properties []RowFileProperty
@@ -483,7 +483,7 @@ func countLossy(report *ConvertReport, kind string) {
 	report.Lossy[kind]++
 }
 
-// cleanName is a name trimmed to Orbit's 200 characters; fallback when empty.
+// cleanName is a name trimmed to Nook's 200 characters; fallback when empty.
 func cleanName(name, fallback string) string {
 	name = strings.TrimSpace(takeRunes(strings.TrimSpace(name), databases.MaxNameChars))
 	if name == "" {
@@ -517,7 +517,7 @@ var currencies = map[string]string{
 	"nigerian_naira": "NGN",
 }
 
-// numberConfig maps Notion number formats: currencies become `currency` with their ISO 4217 code; a format Orbit
+// numberConfig maps Notion number formats: currencies become `currency` with their ISO 4217 code; a format Nook
 // has no equivalent for (Bitcoin) shows plain numbers.
 func numberConfig(format string, present bool, report *ConvertReport) any {
 	if !present {
@@ -591,7 +591,7 @@ func orbitGroup(groups []statusGroup, option string) string {
 var optionColors = map[string]bool{"gray": true, "brown": true, "orange": true, "yellow": true, "green": true,
 	"blue": true, "purple": true, "pink": true, "red": true}
 
-// planOptions lists options with derived ids, names and colors (Notion's ten colors are Orbit's); at most 200.
+// planOptions lists options with derived ids, names and colors (Notion's ten colors are Nook's); at most 200.
 func planOptions(property id.ID, config any, groups []statusGroup, status bool,
 	report *ConvertReport) ([]plannedOption, []any) {
 	options, _ := jsonArray(config, "options")
@@ -621,7 +621,7 @@ func planOptions(property id.ID, config any, groups []statusGroup, status bool,
 		list = append(list, plannedOption{notionID: notionID, name: name})
 		out = append(out, entry)
 	}
-	// Orbit needs a `todo` option (the value of a row without one).
+	// Nook needs a `todo` option (the value of a row without one).
 	if status && len(out) > 0 {
 		hasTodo := false
 		for _, option := range out {
@@ -640,7 +640,7 @@ func planOptions(property id.ID, config any, groups []statusGroup, status bool,
 	return list, out
 }
 
-// memberID is the Orbit member of a Notion user object, matched by email (case-insensitive).
+// memberID is the Nook member of a Notion user object, matched by email (case-insensitive).
 func memberID(user any, members Members) (string, bool) {
 	email, ok := StrAt(user, "person", "email")
 	if !ok {
@@ -650,7 +650,7 @@ func memberID(user any, members Members) (string, bool) {
 	return member.UserID, ok
 }
 
-// notionUsers maps Notion user id → Orbit member id, for every person seen in the rows.
+// notionUsers maps Notion user id → Nook member id, for every person seen in the rows.
 func notionUsers(rows []NotionPage, members Members) map[string]string {
 	users := map[string]string{}
 	for i := range rows {
@@ -733,7 +733,7 @@ func isFalse(value any, key string) bool {
 	return ok && !flag
 }
 
-// planView maps one Notion view to an Orbit table, board, list or calendar view: name, columns, sorts and the
+// planView maps one Notion view to an Nook table, board, list or calendar view: name, columns, sorts and the
 // flat AND part of the filter; a board also keeps its group and lane properties (when they became a type that
 // can group) and "hide empty groups"; a board and a calendar keep their visible card properties, and a calendar
 // its date property (when it became a date) and range. A gallery keeps its card preview and size, a timeline its
@@ -1042,10 +1042,10 @@ func layoutConfig(view *NotionView, viewType databases.ViewType, planned []plann
 	return config
 }
 
-// errTooDeep: a Notion filter nests deeper than Orbit's 3 group levels.
+// errTooDeep: a Notion filter nests deeper than Nook's 3 group levels.
 var errTooDeep = errors.New("filter nests too deep")
 
-// filterMapping maps Notion filters to Orbit filter groups and notes whether a part was dropped.
+// filterMapping maps Notion filters to Nook filter groups and notes whether a part was dropped.
 type filterMapping struct {
 	planned []plannedProperty
 	users   map[string]string
@@ -1055,7 +1055,7 @@ type filterMapping struct {
 }
 
 // node maps a Notion compound filter to a group at level (the root is 1), or a condition to a rule. A condition
-// without an Orbit operator goes, a group left empty too, and a group of more than 10 keeps its first 10; a
+// without an Nook operator goes, a group left empty too, and a group of more than 10 keeps its first 10; a
 // group deeper than 3 levels drops the whole filter.
 func (m *filterMapping) node(filter any, level int) (*databases.FilterNode, error) {
 	var op databases.GroupOp
@@ -1133,7 +1133,7 @@ func firstEntry(value any) (string, any, bool) {
 var relativeDates = map[string]bool{"today": true, "tomorrow": true, "yesterday": true, "one_week_ago": true,
 	"one_week_from_now": true, "one_month_ago": true, "one_month_from_now": true}
 
-// filterRule maps a Notion property filter condition to an Orbit rule, when Orbit has the operator.
+// filterRule maps a Notion property filter condition to an Nook rule, when Nook has the operator.
 func filterRule(leaf any, planned []plannedProperty, users map[string]string) *databases.FilterRule {
 	propertyKey, ok := StrAt(leaf, "property")
 	if !ok {
@@ -1318,7 +1318,7 @@ func asInt(value any) (int64, bool) {
 	return parsed, err == nil
 }
 
-// optionIDs maps option names (one or a list) to Orbit option ids; a status group name stands for its options.
+// optionIDs maps option names (one or a list) to Nook option ids; a status group name stands for its options.
 // False when a name matches nothing.
 func optionIDs(property *plannedProperty, value any, groups bool) (any, bool) {
 	var names []string
@@ -1363,7 +1363,7 @@ func optionIDs(property *plannedProperty, value any, groups bool) (any, bool) {
 }
 
 // PlanRow lists the values of one row for the database's properties (as stored): every Notion value whose
-// property was imported, converted to the property's Orbit type. Values the property does not accept are left
+// property was imported, converted to the property's Nook type. Values the property does not accept are left
 // out and counted.
 func PlanRow(database id.ID, row *NotionPage, properties []databases.Property, members Members,
 	titles map[string]string) RowPlan {
@@ -1400,7 +1400,7 @@ func PlanRow(database id.ID, row *NotionPage, properties []databases.Property, m
 	return plan
 }
 
-// cellValue converts a Notion property value to an Orbit value of property's type; false when empty or of
+// cellValue converts a Notion property value to an Nook value of property's type; false when empty or of
 // another type (a formula whose result type changed between rows).
 func cellValue(value any, property *databases.Property, members Members, titles map[string]string,
 	report *ConvertReport) (any, bool) {
@@ -1563,7 +1563,7 @@ func limitIDs(ids []string, report *ConvertReport) []any {
 	return out
 }
 
-// dateValue converts a Notion date (`{start, end, time_zone}`) to an Orbit date value.
+// dateValue converts a Notion date (`{start, end, time_zone}`) to an Nook date value.
 func dateValue(data any) (any, bool) {
 	raw, ok := StrAt(data, "start")
 	if !ok {

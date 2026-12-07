@@ -1,5 +1,5 @@
 // Package taskimport has the pieces the task importers (Asana, Linear, Trello) share. The job kind
-// and its failure model, the request spacing of their API clients, dates, the Orbit projects, statuses, labels
+// and its failure model, the request spacing of their API clients, dates, the Nook projects, statuses, labels
 // and files they create, and the markdown they write. Each importer keeps its own tables, SQL and source mapping.
 package taskimport
 
@@ -99,7 +99,7 @@ func FailureOf(err error) *Failure {
 		return ItemFailure("The project or task was deleted during the import.")
 	}
 	if text, ok := taskErrorText(err); ok {
-		return ItemFailure("Orbit refused the task: " + text + ".")
+		return ItemFailure("Nook refused the task: " + text + ".")
 	}
 	return TransientFailure("database error: " + err.Error())
 }
@@ -162,7 +162,7 @@ func ParseStoredID(value string) (id.ID, error) {
 	return parsed, nil
 }
 
-// EnsureWritable is ensure_writable: on Orbit Cloud, a read-only workspace (past its trial, no subscription)
+// EnsureWritable is ensure_writable: on Nook Cloud, a read-only workspace (past its trial, no subscription)
 // takes no imports.
 func EnsureWritable(ctx context.Context, workspaceID id.ID) error {
 	access, err := hooks.WriteAccess(ctx, workspaceID)
@@ -330,7 +330,7 @@ type Tables struct {
 // finished: an earlier import that no longer runs; what it made can be reused.
 const finished = "('completed', 'failed', 'cancelled', 'expired')"
 
-// ReuseEarlierProjects is reuse_earlier_projects: gives each new project item the Orbit project of the newest
+// ReuseEarlierProjects is reuse_earlier_projects: gives each new project item the Nook project of the newest
 // earlier import of the same source project in this workspace, while that project still exists. A second import
 // of a team, board or project (for example after a trial stopped the first) then fills the same project.
 func ReuseEarlierProjects(ctx context.Context, tx *sql.Tx, t Tables, importID, workspaceID id.ID) error {
@@ -348,7 +348,7 @@ func ReuseEarlierProjects(ctx context.Context, tx *sql.Tx, t Tables, importID, w
 	return err
 }
 
-// ReuseEarlierTasks is reuse_earlier_tasks: gives each new pending task item the Orbit task of the newest earlier
+// ReuseEarlierTasks is reuse_earlier_tasks: gives each new pending task item the Nook task of the newest earlier
 // import of the same source task in this workspace, while that task and its project still exist, so it is not
 // created twice. A task the earlier import finished is marked filled and counted as done; one it stopped on
 // continues like a resumed import.
@@ -384,7 +384,7 @@ func ReuseEarlierTasks(ctx context.Context, tx *sql.Tx, t Tables, importID, work
 	return err
 }
 
-// NewProject is what the importer creates the Orbit project with.
+// NewProject is what the importer creates the Nook project with.
 type NewProject struct {
 	ID          id.ID
 	WorkspaceID id.ID
@@ -539,7 +539,7 @@ const (
 	// AttachedExisting: the task already had a file with these bytes (an earlier attempt attached it).
 	AttachedExisting AttachedKind = iota
 	AttachedCreated
-	// AttachedRefused: Orbit refused the file (type, size or storage quota).
+	// AttachedRefused: Nook refused the file (type, size or storage quota).
 	AttachedRefused
 )
 
@@ -563,7 +563,7 @@ func AttachOnce(ctx context.Context, store *attachments.Store, attached *[]attac
 	return AttachedCreated, created.ID
 }
 
-// AttachmentURL is attachment_url: the Orbit URL that replaces a source file URL in imported markdown.
+// AttachmentURL is attachment_url: the Nook URL that replaces a source file URL in imported markdown.
 func AttachmentURL(workspaceID, taskID, attachmentID id.ID) string {
 	return "/api/v1/workspaces/" + workspaceID.String() + "/tasks/" + taskID.String() + "/attachments/" +
 		attachmentID.String() + "/download"

@@ -35,7 +35,7 @@ type CreateTask struct {
 	Estimate *int64
 }
 
-// ImportedTask is what an imported task keeps from the source tool; nil takes Orbit's value.
+// ImportedTask is what an imported task keeps from the source tool; nil takes Nook's value.
 type ImportedTask struct {
 	// Kept when the status is closed.
 	CompletedAt *timestamp.Millis

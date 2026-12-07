@@ -25,7 +25,7 @@ const (
 	stateTTLMS   = 10 * 60 * 1000
 	// finishTTLMS is how long the member has to finish after GitHub sent the browser back.
 	finishTTLMS = 5 * 60 * 1000
-	// appRedirect is the Orbit app's redirect URI (sign_in_providers::APP_REDIRECT).
+	// appRedirect is the Nook app's redirect URI (sign_in_providers::APP_REDIRECT).
 	appRedirect = "orbit://auth/callback"
 )
 
@@ -203,7 +203,7 @@ func (r connectReturn) to(c *httpx.Ctx, query string) error {
 }
 
 // githubConnectionCallback is GitHub's callback. It connects nothing: it keeps the code and sends the browser to
-// Orbit with a one-time token. The signed-in member then finishes (POST /github/me/finish), so a link someone else
+// Nook with a one-time token. The signed-in member then finishes (POST /github/me/finish), so a link someone else
 // started cannot connect the account of whoever opens it.
 func (h *routes) githubConnectionCallback(c *httpx.Ctx) error {
 	query, rejection := parseCallbackQuery(c.R.URL.RawQuery)
@@ -293,7 +293,7 @@ func (h *routes) finishGithubConnection(c *httpx.Ctx) error {
 	}
 	failed := func() error {
 		return problem(http.StatusUnprocessableEntity, "github_connect_failed", "GitHub not connected",
-			"Orbit could not connect GitHub. Start again.")
+			"Nook could not connect GitHub. Start again.")
 	}
 	if body.Token == "" || len(body.Token) > 200 {
 		return failed()
@@ -354,7 +354,7 @@ func (h *routes) finishGithubConnection(c *httpx.Ctx) error {
 	switch outcome {
 	case finishTaken:
 		return problem(http.StatusConflict, "github_account_taken", "GitHub account in use",
-			"This GitHub account is already connected to another Orbit user.")
+			"This GitHub account is already connected to another Nook user.")
 	case finishFailed:
 		return failed()
 	}

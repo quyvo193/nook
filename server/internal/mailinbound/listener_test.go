@@ -121,7 +121,7 @@ func startListener(t *testing.T, database *db.Database, mode listenerMode) *list
 		t.Fatal("the mail listener did not start")
 	}
 	owner := testdb.User(t, database, "owner@example.com")
-	s.workspace = testdb.Workspace(t, database, owner, "Orbit")
+	s.workspace = testdb.Workspace(t, database, owner, "Nook")
 	return s
 }
 
@@ -382,7 +382,7 @@ func TestDeliversToAVerifiedMailbox(t *testing.T) {
 			t.Fatalf("rcpt %s", rcpt)
 		}
 
-		// Orbit's trace headers come first, then the message as sent.
+		// Nook's trace headers come first, then the message as sent.
 		raw := s.raw(r)
 		if !strings.HasPrefix(raw, "Received: from client.sender.test ([127.0.0.1])") ||
 			!strings.Contains(raw, "by "+listenerHost) ||

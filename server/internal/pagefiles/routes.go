@@ -99,7 +99,7 @@ func tooLarge() *httpx.Error {
 		"The upload exceeds the configured size limit.")
 }
 
-// uploadProblem maps an upload service error. Orbit 0.5.1 also mapped blob store I/O errors of kind FileTooLarge (413) and
+// uploadProblem maps an upload service error. Nook 0.5.1 also mapped blob store I/O errors of kind FileTooLarge (413) and
 // InvalidData (400 invalid_multipart); the Go blob store has no such kinds, so they are 500 here.
 func uploadProblem(err error) error {
 	var fileTooLarge *files.FileTooLargeError

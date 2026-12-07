@@ -48,7 +48,7 @@ func (h *routes) createBackup(c *httpx.Ctx) error {
 	snapshot, err := backups.Create(c.Context(), h.db)
 	if err != nil {
 		slog.Error("backup failed", "error", err.Error())
-		code, detail := "backup_failed", "Orbit could not create a verified backup. The server log has the cause."
+		code, detail := "backup_failed", "Nook could not create a verified backup. The server log has the cause."
 		var storage *files.S3Error
 		if backup.IsKind(err, backup.KindObjectStorage) && errors.As(err, &storage) {
 			code = "backup_upload_failed"
@@ -89,7 +89,7 @@ func (h *routes) listBackups(c *httpx.Ctx) error {
 	}
 	fail := func(err error) error {
 		return httpx.NewError(http.StatusInternalServerError, "backup_list_failed", "Backup list failed",
-			"Orbit could not read the stored backups.").WithCause(err)
+			"Nook could not read the stored backups.").WithCause(err)
 	}
 	items, err := backups.List(c.Context())
 	if err != nil {
@@ -141,7 +141,7 @@ func (h *routes) downloadBackup(c *httpx.Ctx) error {
 	}
 	failed := func(err error) error {
 		return httpx.NewError(http.StatusInternalServerError, "backup_download_failed", "Backup download failed",
-			"Orbit could not verify or package this backup.").WithCause(err)
+			"Nook could not verify or package this backup.").WithCause(err)
 	}
 	snapshot, err := backups.Verify(c.Context(), c.Path("backup_id"))
 	if backup.IsKind(err, backup.KindNotFound) {
@@ -235,7 +235,7 @@ func (h *routes) deleteBackup(c *httpx.Ctx) error {
 	}
 	if err != nil {
 		return httpx.NewError(http.StatusInternalServerError, "backup_delete_failed", "Backup delete failed",
-			"Orbit could not delete this backup.").WithCause(err)
+			"Nook could not delete this backup.").WithCause(err)
 	}
 	return c.NoContent()
 }

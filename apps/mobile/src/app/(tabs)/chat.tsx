@@ -195,7 +195,7 @@ export default function ChatScreen() {
         title={perApp ? 'Chat colours' : 'Custom theme'}
         description={
           perApp
-            ? 'Colours of chat screens. Orbit uses your Light, System or Dark theme. Only you see them.'
+            ? 'Colours of chat screens. Nook uses your Light, System or Dark theme. Only you see them.'
             : 'Colours of the whole app, in place of Light, System or Dark. Only you see them, and text stays readable on every colour.'
         }
         value={theme}

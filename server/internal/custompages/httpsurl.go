@@ -11,7 +11,7 @@ import (
 
 // parseHTTPS parses an https URL with the WHATWG parser (no base URL) and serializes it, or returns false when
 // the input does not parse or is not https. The serialization is the one the stored page URLs already have
-// (the test cases were made with the rust-url 2.5.8 parser of Orbit 0.5.1). Only the special-scheme path of the
+// (the test cases were made with the rust-url 2.5.8 parser of Nook 0.5.1). Only the special-scheme path of the
 // parser is implemented. hasCredentials is a username or a password in the URL; the serialization leaves them out.
 func parseHTTPS(input string) (serialized string, hasCredentials bool, ok bool) {
 	// Trim C0 control characters and spaces; ASCII tab and newline are skipped everywhere.

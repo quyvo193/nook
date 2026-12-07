@@ -158,9 +158,9 @@ export function preSendWarnings(input: PreSendInput): string[] {
   const suppressed = recipients.filter((address) => entries.has(lower(address)))
   if (suppressed.length === 1) {
     const reason = SUPPRESSION_REASONS[entries.get(lower(suppressed[0]!))!.reason] ?? 'it bounced before'
-    warnings.push(`${suppressed[0]}: ${reason}. Orbit will skip it.`)
+    warnings.push(`${suppressed[0]}: ${reason}. Nook will skip it.`)
   } else if (suppressed.length > 1) {
-    warnings.push(`${suppressed.length} recipients are on the suppression list. Orbit will skip them.`)
+    warnings.push(`${suppressed.length} recipients are on the suppression list. Nook will skip them.`)
   }
   return warnings
 }
@@ -171,7 +171,7 @@ export function notReadyText(reason: string | null | undefined): string {
     case 'domain_unverified':
       return 'The domain of this address is not verified yet.'
     case 'inbound_not_live':
-      return 'Mail for this domain does not arrive at Orbit yet.'
+      return 'Mail for this domain does not arrive at Nook yet.'
     case 'dkim_inactive':
       return 'The DKIM record of this domain is not active yet.'
     case 'no_route':

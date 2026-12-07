@@ -1,6 +1,6 @@
 package mail
 
-// When may a vacation auto-reply be sent (RFC 3834 and Orbit's own rules)?
+// When may a vacation auto-reply be sent (RFC 3834 and Nook's own rules)?
 
 import (
 	"slices"

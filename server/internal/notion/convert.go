@@ -10,23 +10,23 @@ import (
 	"github.com/coollabsio/orbit/server/internal/platform/jsonx"
 )
 
-// Notion block JSON → BlockNote block JSON for Orbit pages. Pure functions, no IO.
+// Notion block JSON → BlockNote block JSON for Nook pages. Pure functions, no IO.
 //
-// The caller fetches a page's block tree, downloads its Notion-hosted files (CollectFileRefs), creates Orbit pages,
-// and then converts with a Resolver that answers "which Orbit page is this Notion page?" and "which Orbit URL has
+// The caller fetches a page's block tree, downloads its Notion-hosted files (CollectFileRefs), creates Nook pages,
+// and then converts with a Resolver that answers "which Nook page is this Notion page?" and "which Nook URL has
 // this file?".
 //
-// Output follows Orbit's editor schema (BlockNote 0.55 default blocks + the custom page and callout blocks): every
+// Output follows Nook's editor schema (BlockNote 0.55 default blocks + the custom page and callout blocks): every
 // block is { id, type, props, content?, children } with all props spelled out. Blocks are map[string]any, so they
 // encode with sorted keys like a generic JSON value. Lossy mappings are counted in ConvertReport.
 
 // Resolver answers the converter's questions about the import. Ids passed in are normalized (dashed, lowercase)
 // Notion ids.
 type Resolver interface {
-	// PageLink is the Orbit page id for an imported Notion page or database; false when it is not part of the
+	// PageLink is the Nook page id for an imported Notion page or database; false when it is not part of the
 	// import (links then point to Notion).
 	PageLink(notionID string) (string, bool)
-	// FileURL is the uploaded Orbit copy of a Notion-hosted file; false when it was not downloaded.
+	// FileURL is the uploaded Nook copy of a Notion-hosted file; false when it was not downloaded.
 	FileURL(file *NotionFileRef) (ResolvedFile, bool)
 	// PageTitle is a title for a Notion page when the block itself has none (link_to_page, relations).
 	PageTitle(notionID string) (string, bool)
@@ -35,7 +35,7 @@ type Resolver interface {
 	DatabaseIsInline(notionID string) bool
 	// UserName is a display name for a Notion user id (people properties and mentions without a name).
 	UserName(userID string) (string, bool)
-	// MemberByEmail is the Orbit member with this email (lowercase), for user mentions that carry one; false
+	// MemberByEmail is the Nook member with this email (lowercase), for user mentions that carry one; false
 	// keeps the mention as @Name text.
 	MemberByEmail(email string) (ResolvedMember, bool)
 }
@@ -46,7 +46,7 @@ type ResolvedFile struct {
 	Name string `json:"name"`
 }
 
-// ResolvedMember is an Orbit member a Notion user mention points to.
+// ResolvedMember is an Nook member a Notion user mention points to.
 type ResolvedMember struct {
 	UserID string
 	Name   string
@@ -60,7 +60,7 @@ type MapResolver struct {
 	// InlineDatabases is Notion's is_inline by Notion database id.
 	InlineDatabases map[string]bool
 	Users           map[string]string
-	// Members are Orbit members by lowercase email.
+	// Members are Nook members by lowercase email.
 	Members map[string]ResolvedMember
 }
 
@@ -110,7 +110,7 @@ type ConvertOptions struct {
 	// MaxContentBytes cuts top-level blocks (and adds a note) once the serialized content would exceed it; nil
 	// keeps everything. Default 900 KB, below the 1 MiB page body limit.
 	MaxContentBytes *int
-	// RowProperties starts a database row with its properties as a table. Off for rows imported into an Orbit
+	// RowProperties starts a database row with its properties as a table. Off for rows imported into an Nook
 	// database, which hold the values themselves.
 	RowProperties bool
 }
@@ -185,7 +185,7 @@ func (c *ConvertContext) pageHref(notionID, fallback string, hasFallback bool) s
 	return notionURL(notionID)
 }
 
-// ConvertedPage is a converted page: Orbit page fields plus BlockNote content.
+// ConvertedPage is a converted page: Nook page fields plus BlockNote content.
 type ConvertedPage struct {
 	Title string `json:"title"`
 	// Icon is the emoji icon, when the Notion icon is an emoji.
@@ -500,7 +500,7 @@ func simpleBlock(node *BlockNode, kind string, props map[string]any, ctx *Conver
 // defaultCalloutEmoji is the default callout emoji (same as the editor's callout block).
 const defaultCalloutEmoji = "💡"
 
-// calloutBlock turns a callout into Orbit's callout block (emoji, colors, rich text, nested children). A Notion
+// calloutBlock turns a callout into Nook's callout block (emoji, colors, rich text, nested children). A Notion
 // icon that is not an emoji (native icon, custom emoji, image) becomes the default emoji and is counted as
 // callout_icon.
 func calloutBlock(node *BlockNode, ctx *ConvertContext, out []any) []any {

@@ -1,4 +1,4 @@
-// Package httpx is Orbit's HTTP core: the handler signature, problem+json errors, request decoding, the router
+// Package httpx is Nook's HTTP core: the handler signature, problem+json errors, request decoding, the router
 // and the platform middleware.
 package httpx
 
@@ -8,8 +8,8 @@ import (
 	"github.com/coollabsio/orbit/server/internal/platform/jsonx"
 )
 
-// Problem is the problem+json body of every error (RFC 9457 with Orbit's extensions). The optional fields are
-// left out when empty, and the fields keep the order that earlier Orbit servers wrote.
+// Problem is the problem+json body of every error (RFC 9457 with Nook's extensions). The optional fields are
+// left out when empty, and the fields keep the order that earlier Nook servers wrote.
 type Problem struct {
 	Type      string              `json:"type"`
 	Title     string              `json:"title"`

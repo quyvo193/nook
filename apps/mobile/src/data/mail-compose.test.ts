@@ -55,7 +55,7 @@ test('the first Send warns in the web order; suppressed recipients are named', (
     'You mention an attachment, but no file is attached.',
     'The subject is empty.',
     'out@else.test is outside the workspace. This thread had only workspace addresses.',
-    'out@else.test: the address does not take mail. Orbit will skip it.',
+    'out@else.test: the address does not take mail. Nook will skip it.',
   ])
   const many = Array.from({ length: 11 }, (_, index) => `p${index}@orbit.test`)
   expect(preSendWarnings({ ...base, text: 'Hi {name}', subject: 'Plan', to: many })).toEqual(['{name} is still a placeholder.', 'Reply all goes to 11 people.'])
@@ -63,8 +63,8 @@ test('the first Send warns in the web order; suppressed recipients are named', (
 })
 
 test('a new draft starts with the signature; a written one with its own text', () => {
-  const addresses = [address('a1', '<p>Bob<br>Orbit</p>')]
-  expect(initialFields(draft(), addresses).body).toBe('\n\nBob\nOrbit')
+  const addresses = [address('a1', '<p>Bob<br>Nook</p>')]
+  expect(initialFields(draft(), addresses).body).toBe('\n\nBob\nNook')
   expect(initialFields(draft({ body_html: '<p>Hello</p>' }), addresses).body).toBe('Hello')
   expect(serverFields(draft()).body).toBe('')
 })

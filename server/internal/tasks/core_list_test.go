@@ -285,7 +285,7 @@ func hashOfTree(t *testing.T, tree taskfilter.FilterGroup) string {
 	return digest
 }
 
-// The fingerprint names every part of the query in the form of Orbit 0.5.1 and hashes the tree's JSON, so cursors
+// The fingerprint names every part of the query in the form of Nook 0.5.1 and hashes the tree's JSON, so cursors
 // of that version keep working.
 func TestReadsFingerprintMatchesRust(t *testing.T) {
 	ws := id.MustParse("01900000-0000-7000-8000-000000000001")

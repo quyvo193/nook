@@ -77,7 +77,7 @@ func (m *Mount) MaintenanceStep(kind, failure string, run func(ctx context.Conte
 var maintenanceOrder = map[string][]string{
 	WorkspaceRetention: {"workspace export cleanup failed", "retention maintenance failed", "OAuth client pruning failed"},
 	ImportCleanup: {"Notion import cleanup failed", "Asana import cleanup failed", "Linear import cleanup failed",
-		"Trello import cleanup failed", "Obsidian import cleanup failed", "Orbit import cleanup failed"},
+		"Trello import cleanup failed", "Obsidian import cleanup failed", "Nook import cleanup failed"},
 }
 
 // orderedSteps is the steps of kind in maintenanceOrder. A step that the table does not name is an error, so a new
@@ -127,7 +127,7 @@ func (m *Mount) OnShutdown(name string, run func(ctx context.Context) error) {
 // SetupURL records the initial setup URL that `orbit serve` prints (initialize_auth, D1).
 func (m *Mount) SetupURL(url string) { m.setupURL = url }
 
-// LargeUpload lets one route take bodies above the upload limit (the Orbit archive import).
+// LargeUpload lets one route take bodies above the upload limit (the Nook archive import).
 func (m *Mount) LargeUpload(upload httpx.LargeUpload) { m.largeUpload = &upload }
 
 // Wrap puts middleware around the router, inside the platform layer (the billing guard).

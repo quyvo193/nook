@@ -23,7 +23,7 @@ const SOURCE: FlowSource<'linear'> = {
   detail: (item) => item.linear_user_name,
   scanning: () => ({ headline: 'Finding your Linear teams…', text: 'Listing every team the key can see.' }),
   cancel: {
-    before: 'Orbit deletes the Linear API key. You can start a new import at any time.',
+    before: 'Nook deletes the Linear API key. You can start a new import at any time.',
     started: 'Projects and issues already imported stay. The import stops before the next issue.',
   },
   importing: {
@@ -61,7 +61,7 @@ function ConnectStep() {
         <ConnectSection title="Connect Linear"
           intro={
             <Paragraph>
-              Create a personal API key at <ExternalLink url={KEY_URL} /> (with read access it can read everything you can see in Linear). Orbit keeps it encrypted only until the import finishes.
+              Create a personal API key at <ExternalLink url={KEY_URL} /> (with read access it can read everything you can see in Linear). Nook keeps it encrypted only until the import finishes.
             </Paragraph>
           }
         >
@@ -135,7 +135,7 @@ function Chooser({ item, tree }: { item: LinearImport; tree: LinearImportTree })
         onImport={() => start.mutate({ importId: item.id, body: { team_ids: [...selected] } })}
       >
         <Text className="min-w-0 flex-1 text-[12px] leading-[16px] text-muted-foreground">
-          Each team becomes a new Orbit project with its workflow states, issues, sub-issues, labels, comments, files and relations. Nobody is notified.
+          Each team becomes a new Nook project with its workflow states, issues, sub-issues, labels, comments, files and relations. Nobody is notified.
         </Text>
       </ChooserFooter>
     </View>

@@ -119,7 +119,7 @@ export default function App() {
         <Route path="oauth/consent" element={<OAuthConsentPage />} />
         {/* outside GuestGate: connect and confirm come back here signed in */}
         <Route path="login/callback" element={<ProviderCallbackPage />} />
-        {/* outside GuestGate: the Orbit app's passkey sign-in asks for the passkey whether or not this browser is signed in */}
+        {/* outside GuestGate: the Nook app's passkey sign-in asks for the passkey whether or not this browser is signed in */}
         <Route path="login/app" element={<AppSignInPage />} />
         <Route path="accept-invitation" element={<AcceptInvitationPage />} />
         <Route path="confirm-email" element={<ConfirmEmailPage />} />

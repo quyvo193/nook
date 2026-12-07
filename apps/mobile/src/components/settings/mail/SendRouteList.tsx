@@ -118,7 +118,7 @@ function SendRouteRow({ first, scope, route, hostname, onEdit }: { first: boolea
   const removeRoute = () =>
     setConfirm({
       title: `Remove ${route.name}?`,
-      description: 'Orbit stops sending through it. A route that a domain uses, or the default route, cannot be removed.',
+      description: 'Nook stops sending through it. A route that a domain uses, or the default route, cannot be removed.',
       confirmLabel: 'Remove',
       danger: true,
       onConfirm: () => {
@@ -195,7 +195,7 @@ function SendTestDialog({ scope, route, onClose }: { scope: ProviderScope; route
 
   const stepColor = { ok: presenceColors.online, failed: colors.destructive, skipped: colors.mutedForeground }
   return (
-    <Dialog visible title={`Send a test through ${route.name}`} description="Orbit sends a short message and shows the result of each step." onClose={onClose} footer={<Button label="Close" variant="outline" onPress={onClose} />}>
+    <Dialog visible title={`Send a test through ${route.name}`} description="Nook sends a short message and shows the result of each step." onClose={onClose} footer={<Button label="Close" variant="outline" onPress={onClose} />}>
       <View className="gap-3">
         <Input
           accessibilityLabel="Send a test message to"

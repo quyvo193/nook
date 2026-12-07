@@ -1,6 +1,6 @@
 package secretbox
 
-// A proof on a copy of a real database that Orbit 0.5.1 wrote: every sealed value that the app key opens
+// A proof on a copy of a real database that Nook 0.5.1 wrote: every sealed value that the app key opens
 // directly, and the raw mail messages under the workspace data keys that it seals. Set ORBIT_PROOF_DB (an SQLite
 // copy), ORBIT_PROOF_ATTACHMENTS (its attachment directory) and ORBIT_APP_KEY; the test skips without them and
 // prints only counts.

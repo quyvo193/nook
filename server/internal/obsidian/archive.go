@@ -2,7 +2,7 @@ package obsidian
 
 // Where an uploaded vault waits for its jobs. Like a workspace export, in the workspace's own
 // bucket, the installation bucket (when attachments go there), or the server's disk, so any server of the cluster
-// can run the scan and the import. The Orbit import stores its archives here too.
+// can run the scan and the import. The Nook import stores its archives here too.
 
 import (
 	"context"
@@ -147,7 +147,7 @@ func (s *ArchiveStore) Delete(ctx context.Context, workspaceID, importID id.ID, 
 	}
 	bucket := s.bucket(workspaceID, location)
 	if bucket == nil {
-		// The bucket was removed from the settings; its objects are out of Orbit's reach.
+		// The bucket was removed from the settings; its objects are out of Nook's reach.
 		return nil
 	}
 	return bucket.Delete(ctx, key)

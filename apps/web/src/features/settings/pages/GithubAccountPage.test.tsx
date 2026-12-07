@@ -79,7 +79,7 @@ test('the connection finishes in the workspace the flow started in', async () =>
 test('a GitHub account of another member is refused with a clear message', async () => {
   serveFinish(problem(409, 'github_account_taken'), {})
   const view = renderWithWorkspace(<GithubAccountPage />, { path: '/profile/github?github=finish&token=t1' })
-  expect(await view.findByText('This GitHub account is already connected to another Orbit user.')).toBeTruthy()
+  expect(await view.findByText('This GitHub account is already connected to another Nook user.')).toBeTruthy()
 })
 
 test('a link that another member started is refused', async () => {

@@ -6,7 +6,7 @@ import { PullLink } from '@/features/pulls/components/PullLink'
 const STATE_LABEL: Record<string, string> = { paused: 'Paused PR', merged: 'Merged PR', closed: 'Closed PR' }
 const row = 'flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-xs text-foreground transition-colors duration-150 ease-out hover:bg-muted'
 
-/** The pull requests linked to a task: each opens in Orbit's viewer over the task, with "Open on GitHub" next to it. */
+/** The pull requests linked to a task: each opens in Nook's viewer over the task, with "Open on GitHub" next to it. */
 export function TaskPullRequests({ links }: { links: GithubLink[] }) {
   return <div className="grid gap-1">
     {links.map((link) => {

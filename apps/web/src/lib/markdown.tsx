@@ -240,7 +240,7 @@ export function renderMarkdownText(text: string, keyPrefix: string, mentionToken
       const markdownImage = token.match(/^!\[([^\]\n]*)\]\((https?:\/\/[^\s)]+)\)$/)
       const src = markdownImage?.[2] || htmlSource
       const alt = markdownImage?.[1] ?? htmlAlt ?? 'Image'
-      // An image of another server loads through Orbit, so that server does not learn who read the text (a tracking pixel).
+      // An image of another server loads through Nook, so that server does not learn who read the text (a tracking pixel).
       parts.push(src && /^https?:\/\//i.test(src)
         ? <img key={key} src={proxiedImageUrl(src, window.location.origin)} alt={alt} loading="lazy" className="my-2 block h-auto max-w-full rounded-md" />
         : token)

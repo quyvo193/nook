@@ -78,11 +78,11 @@ function MailDomains() {
       {disabled ? (
         <Alert>
           <Danger />
-          <AlertTitle>Mail is off on this Orbit server</AlertTitle>
+          <AlertTitle>Mail is off on this Nook server</AlertTitle>
           <AlertDescription>An instance administrator can turn it on in Admin → Mail.</AlertDescription>
         </Alert>
       ) : null}
-      <SettingsCard title="Add a domain" description="Orbit receives mail for the domain once its verification record is in the DNS.">
+      <SettingsCard title="Add a domain" description="Nook receives mail for the domain once its verification record is in the DNS.">
         <form className="flex flex-col gap-3" onSubmit={submit}>
           <Field>
             <FieldLabel htmlFor="mail-domain-name">
@@ -203,7 +203,7 @@ function DomainCard({
     }
     const timer = setTimeout(() => {
       setChecking(null)
-      if (!checking.quiet) toast('The DNS has not answered yet. Orbit checks again on its next run.')
+      if (!checking.quiet) toast('The DNS has not answered yet. Nook checks again on its next run.')
     }, Math.max(0, checking.until - Date.now()))
     return () => clearTimeout(timer)
   }, [checking, waiting, queryClient, workspaceId])
@@ -245,7 +245,7 @@ function DomainCard({
     }
     const confirmed = await confirmAction({
       title: `Remove ${domain.name}?`,
-      description: 'No address uses it. Orbit stops receiving mail for it, and you can delete its DNS records afterwards.',
+      description: 'No address uses it. Nook stops receiving mail for it, and you can delete its DNS records afterwards.',
       confirmLabel: 'Remove',
       danger: true,
     })
@@ -259,7 +259,7 @@ function DomainCard({
   async function rotateKey() {
     const confirmed = await confirmAction({
       title: `Make a new DKIM key for ${domain.name}?`,
-      description: 'Orbit keeps signing with the current key until the new record is published and found by the DNS check. Then it switches, and you can delete the old record a few days later.',
+      description: 'Nook keeps signing with the current key until the new record is published and found by the DNS check. Then it switches, and you can delete the old record a few days later.',
       confirmLabel: 'Make new key',
     })
     if (!confirmed) return
@@ -308,11 +308,11 @@ function DomainCard({
   const blocked: Partial<Record<StepKey, ReactNode>> = {
     receive: (
       <StepNote>
-        This Orbit server has no mail host name, so Orbit cannot say which MX record to publish. An instance administrator sets it in Admin → Mail
+        This Nook server has no mail host name, so Nook cannot say which MX record to publish. An instance administrator sets it in Admin → Mail
         {providers.length > 0 ? ', or you can receive through a provider above.' : '.'}
       </StepNote>
     ),
-    send: <StepNote>This domain has no DKIM key yet. Click Check DNS; Orbit makes the key with the next check.</StepNote>,
+    send: <StepNote>This domain has no DKIM key yet. Click Check DNS; Nook makes the key with the next check.</StepNote>,
   }
 
   return (
@@ -332,7 +332,7 @@ function DomainCard({
         </button>
         <Switch
           aria-label={`Receive mail for ${domain.name}`}
-          title={domain.status === 'disabled' ? 'Mail off: Orbit refuses all mail for this domain' : 'Mail on'}
+          title={domain.status === 'disabled' ? 'Mail off: Nook refuses all mail for this domain' : 'Mail on'}
           checked={domain.status !== 'disabled'}
           disabled={setEnabled.isPending}
           onCheckedChange={(enabled: boolean) => setEnabled.mutate({ domainId: domain.id, enabled }, {
@@ -387,7 +387,7 @@ function DomainCard({
                   <AlertTitle>The verification record is gone</AlertTitle>
                   <AlertDescription>
                     {verify?.status.status === 'wrong' ? `The TXT record at ${verify.name} has another value. ` : `The TXT record at ${verify?.name ?? `_orbit-verify.${domain.name}`} was not found. `}
-                    {domain.grace_ends_at ? `Orbit receives mail for ${domain.name} until ${dateTime(domain.grace_ends_at)}, then refuses it. ` : null}
+                    {domain.grace_ends_at ? `Nook receives mail for ${domain.name} until ${dateTime(domain.grace_ends_at)}, then refuses it. ` : null}
                     Publish the record again under Verify the domain, then click Check DNS.
                   </AlertDescription>
                 </Alert>
@@ -411,7 +411,7 @@ function DomainCard({
             <SettingsRow className="flex-nowrap py-2">
               <span className="flex min-w-0 flex-1 items-center gap-1.5 text-xs text-muted-foreground">
                 {statusText(domain)}
-                <InfoTip text={`Orbit checks the DNS every 10 minutes for 72 hours after you add a domain, then less often. While this page is open, it also checks when you come back to it. DNS changes can take a few minutes to show.`} />
+                <InfoTip text={`Nook checks the DNS every 10 minutes for 72 hours after you add a domain, then less often. While this page is open, it also checks when you come back to it. DNS changes can take a few minutes to show.`} />
               </span>
               <Button type="button" variant="ghost" size="sm" className="shrink-0 text-muted-foreground" onClick={downloadZoneFile}>
                 <DocumentDownload />

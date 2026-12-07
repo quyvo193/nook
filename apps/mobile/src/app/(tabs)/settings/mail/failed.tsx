@@ -12,7 +12,7 @@ import { useOrbit } from '../../../../orbit-context'
 import { Button, EmptyState, Text } from '../../../../ui'
 
 /**
- * The web's Settings → Mail → Failed messages: messages Orbit accepted but could not file into their mailboxes
+ * The web's Settings → Mail → Failed messages: messages Nook accepted but could not file into their mailboxes
  * (`failed`), or that have waited for over an hour without a job (`stuck`), and the deliveries no mailbox took.
  */
 export default function FailedMailScreen() {
@@ -47,12 +47,12 @@ function FailedMail() {
     )
   }
   const { count: total, receipts: rows, rejected } = receipts.data
-  if (total === 0 && rejected.length === 0) return <EmptyState icon="smsTracking" title="No failed messages" description="Every message Orbit accepted reached its mailboxes." />
+  if (total === 0 && rejected.length === 0) return <EmptyState icon="smsTracking" title="No failed messages" description="Every message Nook accepted reached its mailboxes." />
   const shown = rows.length < total ? ` The newest ${rows.length} are shown.` : ''
   return (
     <>
       {total > 0 ? (
-        <SettingsCard title="Failed messages" description={`${count(total, 'message', 'messages')} did not reach their mailboxes. Orbit keeps each one; fix the cause, then retry.${shown}`} flush>
+        <SettingsCard title="Failed messages" description={`${count(total, 'message', 'messages')} did not reach their mailboxes. Nook keeps each one; fix the cause, then retry.${shown}`} flush>
           {rows.map((receipt, index) => (
             <ReceiptRow key={receipt.id} receipt={receipt} first={index === 0} />
           ))}
@@ -93,7 +93,7 @@ function ReceiptRow({ receipt, first }: { receipt: MailFailedReceipt; first: boo
         onPress={() => {
           setNotice(undefined)
           retry.mutate(receipt.id, {
-            onSuccess: () => setNotice({ text: 'Orbit files the message again' }),
+            onSuccess: () => setNotice({ text: 'Nook files the message again' }),
             onError: (error) => setNotice({ text: mailProblem(error, 'The message could not be retried.'), error: true }),
           })
         }}
@@ -102,12 +102,12 @@ function ReceiptRow({ receipt, first }: { receipt: MailFailedReceipt; first: boo
   )
 }
 
-/** Mail a provider accepted that Orbit could not deliver, so the sender got no bounce. Kept for 30 days. */
+/** Mail a provider accepted that Nook could not deliver, so the sender got no bounce. Kept for 30 days. */
 function NotDelivered({ rejected }: { rejected: MailRejectedDelivery[] }) {
   return (
     <SettingsCard
       title="Not delivered"
-      description="A provider accepted these messages, but no mailbox could take them, so the sender was not told. Orbit kept no copy. They stay listed for 30 days."
+      description="A provider accepted these messages, but no mailbox could take them, so the sender was not told. Nook kept no copy. They stay listed for 30 days."
       flush
     >
       {rejected.map((entry, index) => (

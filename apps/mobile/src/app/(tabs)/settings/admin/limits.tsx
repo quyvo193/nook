@@ -83,7 +83,7 @@ function LimitsCard({ limits }: { limits: LimitsView }) {
   )
 }
 
-/** The web's "Outside images" card: images that one server loads at once through Orbit. */
+/** The web's "Outside images" card: images that one server loads at once through Nook. */
 function ImageFetchesCard({ limits, environment }: { limits: LimitsView; environment: EnvironmentView }) {
   const save = useSaveLimits()
   const [fetches, setFetches] = useState(String(limits.image_proxy_fetches))
@@ -97,7 +97,7 @@ function ImageFetchesCard({ limits, environment }: { limits: LimitsView; environ
   }
 
   return (
-    <SettingsCard title="Outside images" description="Images from other servers (in mail, messages, pages and link cards) load through Orbit, so those servers do not learn who reads them.">
+    <SettingsCard title="Outside images" description="Images from other servers (in mail, messages, pages and link cards) load through Nook, so those servers do not learn who reads them.">
       <View className="gap-4">
         <Input
           label="Images loaded at once per server"

@@ -36,7 +36,7 @@ type Options struct {
 	Alerts *AdminAlerts
 	// PublicOrigin is ORBIT_PUBLIC_ORIGIN, for recovery links and provider callback URLs.
 	PublicOrigin string
-	// Billing is Orbit Cloud (billing::enabled).
+	// Billing is Nook Cloud (billing::enabled).
 	Billing bool
 	// Environment is the ORBIT_* instance settings.
 	Environment *config.InstanceConfig
@@ -49,7 +49,7 @@ type Options struct {
 	Compressor *imagecompression.ImageCompressor
 	// Backups is nil when the backup service is not available (503 backup_unavailable).
 	Backups *backup.Service
-	// UpdateCheck is nil when ORBIT_UPDATE_CHECK=false or on Orbit Cloud.
+	// UpdateCheck is nil when ORBIT_UPDATE_CHECK=false or on Nook Cloud.
 	UpdateCheck *UpdateCheck
 	// Version is the version this server runs.
 	Version string
@@ -137,7 +137,7 @@ func withInstance(instance string, err error) error {
 
 func setByEnvironment(variables string) *httpx.Error {
 	return httpx.NewError(http.StatusConflict, "set_by_environment", "Set by the environment",
-		variables+" sets this on the server. Change the environment variable and restart Orbit.")
+		variables+" sets this on the server. Change the environment variable and restart Nook.")
 }
 
 func emailNotConfigured() *httpx.Error {
@@ -414,12 +414,12 @@ func (m *customPageMode) UnmarshalJSON(data []byte) error {
 
 type customPagePolicyBody struct {
 	Mode customPageMode `json:"mode"`
-	// https origins without a path, for the listed mode. Kept in the other modes. Not Orbit's own origin.
+	// https origins without a path, for the listed mode. Kept in the other modes. Not Nook's own origin.
 	Origins []string `json:"origins" default:""`
 }
 
 // frameOriginList is orbit_platform::frame_origin_list: the origins as the browser writes them, without
-// duplicates; false and the entry for one that is not an https origin or is Orbit's own.
+// duplicates; false and the entry for one that is not an https origin or is Nook's own.
 func frameOriginList(entries []string, publicOrigin string) ([]string, string, bool) {
 	own, hasOwn := config.FrameOrigin(publicOrigin)
 	origins := []string{}
@@ -490,7 +490,7 @@ func (h *routes) setCustomPagePolicy(c *httpx.Ctx) error {
 	if !ok {
 		return httpx.NewError(http.StatusUnprocessableEntity, "invalid_frame_origin", "Invalid origin",
 			rustDebug(entry)+" is not allowed. Use https origins without a path, such as https://grafana.example.com, "+
-				"and not Orbit's own address.")
+				"and not Nook's own address.")
 	}
 	if err := h.settings.SetCustomPagePolicy(c.Context(), s.User.ID, string(body.Mode), origins, c.RequestID(),
 		timestamp.Now()); err != nil {
@@ -599,7 +599,7 @@ func isWhitespace(r rune) bool {
 	return r >= 0x2000 && r <= 0x200A
 }
 
-// removeSMTP removes the mail server. Registration closes with it. Orbit Cloud refuses (409 smtp_required).
+// removeSMTP removes the mail server. Registration closes with it. Nook Cloud refuses (409 smtp_required).
 func (h *routes) removeSMTP(c *httpx.Ctx) error {
 	s, err := h.requireRoot(c)
 	if err != nil {
@@ -611,7 +611,7 @@ func (h *routes) removeSMTP(c *httpx.Ctx) error {
 	err = h.settings.ClearSMTP(c.Context(), s.User.ID, c.RequestID(), timestamp.Now())
 	if errors.Is(err, ErrSMTPRequired) {
 		return httpx.NewError(http.StatusConflict, "smtp_required", "Mail server required",
-			"Orbit Cloud needs a mail server. Save a different one instead.")
+			"Nook Cloud needs a mail server. Save a different one instead.")
 	}
 	if err != nil {
 		return httpx.Internal(err)
@@ -661,7 +661,7 @@ func storageUnreachable(err error) *httpx.Error {
 		summary = s3Error.Summary()
 	}
 	return httpx.NewError(http.StatusBadGateway, "storage_unreachable", "Storage unreachable",
-		"Orbit could not use the bucket: "+summary)
+		"Nook could not use the bucket: "+summary)
 }
 
 func storageInUse(detail string) *httpx.Error {
@@ -833,7 +833,7 @@ type storageOptionsBody struct {
 	S3KeepDeletedDays *uint32 `json:"s3_keep_deleted_days"`
 }
 
-// saveStorageOptions saves where attachments and backups are stored, and how often Orbit backs up by itself.
+// saveStorageOptions saves where attachments and backups are stored, and how often Nook backs up by itself.
 func (h *routes) saveStorageOptions(c *httpx.Ctx) error {
 	var body storageOptionsBody
 	if err := c.DecodeJSON(&body); err != nil {
@@ -921,7 +921,7 @@ func (h *routes) provider(c *httpx.Ctx) (instance.Provider, error) {
 	provider, ok := instance.ParseProvider(c.Path("provider"))
 	if !ok {
 		return "", httpx.NewError(http.StatusNotFound, "provider_not_found", "Unknown provider",
-			"Orbit can sign in with google, github or oidc.")
+			"Nook can sign in with google, github or oidc.")
 	}
 	if instance.EnvironmentOf(h.db).SignInProvider(provider) != nil {
 		variables := map[instance.Provider]string{instance.Google: "ORBIT_GOOGLE_CLIENT_ID",

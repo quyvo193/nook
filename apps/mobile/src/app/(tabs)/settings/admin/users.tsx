@@ -144,7 +144,7 @@ export default function AdminUsersScreen() {
       <SettingsCard title="Overview" description="Deleted accounts and deleted workspaces are not counted. A trial belongs to a workspace." flush>
         <StatRow stats={stats} />
       </SettingsCard>
-      <SettingsCard title="Active users" description="Accounts that used Orbit while signed in during the last 24 hours, 7 days and 30 days. API tokens do not count." flush>
+      <SettingsCard title="Active users" description="Accounts that used Nook while signed in during the last 24 hours, 7 days and 30 days. API tokens do not count." flush>
         <StatRow stats={active} />
       </SettingsCard>
       <SettingsCard

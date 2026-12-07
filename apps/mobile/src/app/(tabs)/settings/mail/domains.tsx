@@ -57,11 +57,11 @@ function MailDomains() {
     <>
       {disabled ? (
         <View accessibilityRole="alert" className="gap-1 rounded-lg border border-border bg-card p-3">
-          <Text className="font-noto-medium text-[13px] text-foreground">Mail is off on this Orbit server</Text>
+          <Text className="font-noto-medium text-[13px] text-foreground">Mail is off on this Nook server</Text>
           <Text className="text-[13px] leading-[19px] text-muted-foreground">An instance administrator can turn it on in Admin → Mail.</Text>
         </View>
       ) : null}
-      <SettingsCard title="Add a domain" description="Orbit receives mail for the domain once its verification record is in the DNS.">
+      <SettingsCard title="Add a domain" description="Nook receives mail for the domain once its verification record is in the DNS.">
         <View className="gap-3">
           <Input
             label="Domain"

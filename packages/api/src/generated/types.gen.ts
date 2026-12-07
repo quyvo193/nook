@@ -64,22 +64,22 @@ export type ActionResponsePayload = IncomingWebhookPayload & {
  */
 export type ActiveUserCounts = {
     /**
-     * Used Orbit in the last 24 hours.
+     * Used Nook in the last 24 hours.
      */
     daily: number;
     /**
-     * Used Orbit in the last 30 days.
+     * Used Nook in the last 30 days.
      */
     monthly: number;
     /**
-     * Used Orbit in the last 7 days.
+     * Used Nook in the last 7 days.
      */
     weekly: number;
 };
 
 export type AddMailSuppressionRequest = {
     /**
-     * The address that Orbit must not send to.
+     * The address that Nook must not send to.
      */
     address: string;
     /**
@@ -246,7 +246,7 @@ export type AsanaImport = {
     id: string;
     progress: AsanaImportProgress;
     /**
-     * The Orbit projects the import created that still exist, in selection order.
+     * The Nook projects the import created that still exist, in selection order.
      */
     project_ids: Array<string>;
     report: null | AsanaImportReport;
@@ -335,7 +335,7 @@ export type AsanaImportReport = {
      */
     skipped_subtasks: number;
     /**
-     * Time tracking entries Orbit cannot hold (0 or more than 1,440 minutes, no valid day).
+     * Time tracking entries Nook cannot hold (0 or more than 1,440 minutes, no valid day).
      */
     skipped_time_entries: number;
     /**
@@ -343,7 +343,7 @@ export type AsanaImportReport = {
      */
     time_entries_imported: number;
     /**
-     * Tasks whose Asana assignee has no Orbit member with the same email (left unassigned).
+     * Tasks whose Asana assignee has no Nook member with the same email (left unassigned).
      */
     unmatched_assignees: number;
 };
@@ -374,7 +374,7 @@ export type AsanaImportWorkspace = {
 };
 
 /**
- * A legacy attachment, cleaned: texts are Orbit Markdown, links http(s) and images https.
+ * A legacy attachment, cleaned: texts are Nook Markdown, links http(s) and images https.
  */
 export type AttachmentBlock = {
     author_icon?: string | null;
@@ -491,7 +491,7 @@ export type AuditEvent = {
 
 export type AuthOptions = {
     /**
-     * Orbit Cloud: workspaces need a subscription (Settings → Billing) to be writable.
+     * Nook Cloud: workspaces need a subscription (Settings → Billing) to be writable.
      */
     billing_enabled: boolean;
     /**
@@ -532,7 +532,7 @@ export type AuthOptions = {
      */
     registration_open: boolean;
     /**
-     * The Orbit release this server runs, from `[workspace.package] version` in `Cargo.toml` (for example `0.1.0`).
+     * The Nook release this server runs, from `[workspace.package] version` in `Cargo.toml` (for example `0.1.0`).
      */
     version: string;
 };
@@ -823,7 +823,7 @@ export type BulkItem = {
 
 /**
  * A Block Kit button. With `url` it opens the link. Without one it sends `action_id` and `value`
- * to the integration, which needs interactivity (not there yet), so Orbit shows it disabled.
+ * to the integration, which needs interactivity (not there yet), so Nook shows it disabled.
  */
 export type ButtonElement = {
     action_id?: string | null;
@@ -1632,7 +1632,7 @@ export type CreateCustomPageBody = {
      */
     slug: string;
     /**
-     * An https URL that `policy` allows, not on Orbit's own origin.
+     * An https URL that `policy` allows, not on Nook's own origin.
      */
     url: string;
 };
@@ -1839,7 +1839,7 @@ export type CreateMailSendRouteBody = {
      * `cloudflare` api_token and event_secret, `postmark` server_token, webhook_user and
      * webhook_password, `resend` api_key and webhook_secret, `postshiba` smtp_username,
      * smtp_password and webhook_secret. `direct` has none. The `webhook_secret` of `resend` and
-     * `postshiba` is optional: without it, Orbit refuses the route's events.
+     * `postshiba` is optional: without it, Nook refuses the route's events.
      */
     secrets?: {
         [key: string]: string;
@@ -1902,7 +1902,7 @@ export type CreateOrbitImportBody = {
      */
     token: string;
     /**
-     * The other Orbit instance, `https://orbit.example.com`.
+     * The other Nook instance, `https://orbit.example.com`.
      */
     url: string;
 };
@@ -2069,7 +2069,7 @@ export type CustomPage = {
     id: string;
     name: string;
     /**
-     * The page's address in Orbit: `/pages/{slug}`. Unique in the workspace.
+     * The page's address in Nook: `/pages/{slug}`. Unique in the workspace.
      */
     slug: string;
     updated_at: string;
@@ -2118,7 +2118,7 @@ export type CustomPagePolicyBody = {
     mode: CustomPageMode;
     /**
      * https origins without a path, such as `https://grafana.example.com`, for the `listed` mode. Kept in the other
-     * modes. Not Orbit's own origin.
+     * modes. Not Nook's own origin.
      */
     origins?: Array<string>;
 };
@@ -2743,7 +2743,7 @@ export type DeleteAccountBody = {
 export type DeliveryBody = 'manual' | 'smtp';
 
 /**
- * One click that Orbit sent to a webhook's request URL.
+ * One click that Nook sent to a webhook's request URL.
  */
 export type DeliveryRecord = {
     action_id: string;
@@ -3219,7 +3219,7 @@ export type GithubPullDetail = {
      */
     state: string;
     /**
-     * Orbit tasks linked to this pull request that the member can see.
+     * Nook tasks linked to this pull request that the member can see.
      */
     tasks: Array<GithubPullTaskRef>;
     title: string;
@@ -3480,7 +3480,7 @@ export type ImportPerson = {
 export type ImportSource = 'asana' | 'linear' | 'trello';
 
 /**
- * What a tool posts: the payload of a Slack incoming webhook. Fields that Orbit does not use
+ * What a tool posts: the payload of a Slack incoming webhook. Fields that Nook does not use
  * (`channel`, `unfurl_links`) are ignored, so a Slack payload posts as it is.
  */
 export type IncomingWebhookPayload = {
@@ -3556,7 +3556,7 @@ export type InstanceSettingsView = {
     oidc_provision: boolean;
     registration_open: boolean;
     /**
-     * Registration can open: a mail server or (not on Orbit Cloud) a sign-in provider confirms new emails.
+     * Registration can open: a mail server or (not on Nook Cloud) a sign-in provider confirms new emails.
      */
     registration_ready: boolean;
     /**
@@ -3713,7 +3713,7 @@ export type LimitsView = {
      */
     chat_message_max_chars: number;
     /**
-     * Outside images (mail, messages, pages, link cards) that one server loads at once through Orbit; more wait.
+     * Outside images (mail, messages, pages, link cards) that one server loads at once through Nook; more wait.
      * One user has at most 6 of them.
      */
     image_proxy_fetches: number;
@@ -3744,7 +3744,7 @@ export type LinearImport = {
     linear_user_name: string | null;
     progress: LinearImportProgress;
     /**
-     * The Orbit projects the import created that still exist, in selection order.
+     * The Nook projects the import created that still exist, in selection order.
      */
     project_ids: Array<string>;
     report: null | LinearImportReport;
@@ -3834,12 +3834,12 @@ export type LinearImportReport = {
      */
     relations_linked: number;
     /**
-     * Relations Orbit cannot hold: a second relation between the same two tasks, a second
+     * Relations Nook cannot hold: a second relation between the same two tasks, a second
      * duplicate of one task, or a duplicate of a duplicate.
      */
     relations_skipped: number;
     /**
-     * Issues whose Linear assignee has no Orbit member with the same email (left unassigned).
+     * Issues whose Linear assignee has no Nook member with the same email (left unassigned).
      */
     unmatched_assignees: number;
 };
@@ -3855,7 +3855,7 @@ export type LinearImportStage = 'reading' | 'creating' | 'details' | 'linking';
 export type LinearImportStatus = 'scanning' | 'ready' | 'queued' | 'importing' | 'completed' | 'failed' | 'cancelled' | 'expired';
 
 /**
- * A Linear team in the scan tree; importing it makes one Orbit project.
+ * A Linear team in the scan tree; importing it makes one Nook project.
  */
 export type LinearImportTeam = {
     archived: boolean;
@@ -4638,7 +4638,7 @@ export type ListPublicTask = {
          */
         parent_task_id: string | null;
         /**
-         * The task's page in the Orbit web app.
+         * The task's page in the Nook web app.
          */
         url: string;
     }>;
@@ -5035,7 +5035,7 @@ export type MailCertificate = {
     last_error?: string | null;
     pending?: null | MailCertificatePending;
     /**
-     * When Orbit renews it (daily check: DNS-01 with a DNS provider, else HTTP-01). `null` unless Orbit got it.
+     * When Nook renews it (daily check: DNS-01 with a DNS provider, else HTTP-01). `null` unless Nook got it.
      */
     renew_after?: string | null;
     source: MailCertificateSourceView;
@@ -5346,7 +5346,7 @@ export type MailFailedReceipts = {
     count: number;
     receipts: Array<MailFailedReceipt>;
     /**
-     * Mail a provider accepted that Orbit could not deliver (no body was kept), newest 100.
+     * Mail a provider accepted that Nook could not deliver (no body was kept), newest 100.
      */
     rejected: Array<MailRejectedDelivery>;
 };
@@ -5653,7 +5653,7 @@ export type MailProviderList = {
 export type MailProviderScope = 'instance' | 'workspace';
 
 /**
- * The secrets a provider gives (PostShiba, Mailgun, Resend, SES); Orbit makes Cloudflare's and Postmark's.
+ * The secrets a provider gives (PostShiba, Mailgun, Resend, SES); Nook makes Cloudflare's and Postmark's.
  */
 export type MailProviderSecretsBody = {
     /**
@@ -5723,7 +5723,7 @@ export type MailProviderView = {
      */
     domain_count: number;
     /**
-     * The secrets Orbit made (Cloudflare, Postmark), only in the response that made them.
+     * The secrets Nook made (Cloudflare, Postmark), only in the response that made them.
      */
     generated_secrets?: {
         [key: string]: string;
@@ -5816,7 +5816,7 @@ export type MailSendPolicyList = {
 export type MailSendRouteList = {
     default_route_id?: string | null;
     /**
-     * `ORBIT_MAIL_HOSTNAME` is set and this is not Orbit Cloud, so the `direct` kind can be
+     * `ORBIT_MAIL_HOSTNAME` is set and this is not Nook Cloud, so the `direct` kind can be
      * created.
      */
     direct_available: boolean;
@@ -5857,7 +5857,7 @@ export type MailSendRouteView = {
      */
     events_url?: string | null;
     /**
-     * Secrets Orbit made for this route, shown once (in the answer that created it).
+     * Secrets Nook made for this route, shown once (in the answer that created it).
      */
     generated?: {
         [key: string]: string;
@@ -6289,7 +6289,7 @@ export type MessageBlock = {
 } | {
     accessory?: null | ActionElement;
     /**
-     * Names the block in a click payload. Orbit makes one (`b0`, `b1`, …) when it is missing.
+     * Names the block in a click payload. Nook makes one (`b0`, `b1`, …) when it is missing.
      */
     block_id?: string | null;
     fields?: Array<BlockText>;
@@ -6514,7 +6514,7 @@ export type NotificationRecord = {
     comment_id?: string | null;
     created_at: string;
     /**
-     * Who acted on GitHub (their GitHub login; they may have no Orbit account).
+     * Who acted on GitHub (their GitHub login; they may have no Nook account).
      */
     github_actor_login?: string | null;
     github_pull_number?: number | null;
@@ -6686,7 +6686,7 @@ export type NotionImportProgress = {
  */
 export type NotionImportReport = {
     /**
-     * Notion data sources imported as Orbit databases.
+     * Notion data sources imported as Nook databases.
      */
     databases_imported: number;
     /**
@@ -6989,7 +6989,7 @@ export type OidcProvisionBody = {
 export type OptionalTaskProperty = 'milestone' | 'cycle' | 'estimate';
 
 /**
- * An Orbit import. Never contains the token.
+ * An Nook import. Never contains the token.
  */
 export type OrbitImport = {
     created_at: string;
@@ -7058,7 +7058,7 @@ export type OrbitImportReport = {
      */
     skipped_existing: number;
     /**
-     * Source members without an Orbit member of the same email here; their tasks are
+     * Source members without an Nook member of the same email here; their tasks are
      * unassigned and their comments and messages are written by the importer with a header.
      */
     unmatched_users: Array<OrbitImportUnmatchedUser>;
@@ -7705,7 +7705,7 @@ export type PageNotificationRecord = {
         comment_id?: string | null;
         created_at: string;
         /**
-         * Who acted on GitHub (their GitHub login; they may have no Orbit account).
+         * Who acted on GitHub (their GitHub login; they may have no Nook account).
          */
         github_actor_login?: string | null;
         github_pull_number?: number | null;
@@ -8049,7 +8049,7 @@ export type PasskeyRecord = {
  */
 export type PasswordChallenge = {
     /**
-     * The Orbit account the provider account connects to.
+     * The Nook account the provider account connects to.
      */
     email: string;
     /**
@@ -8139,7 +8139,7 @@ export type PreviewPersonalMailboxesBody = {
 };
 
 /**
- * An RFC 9457 response body with Orbit's stable machine-readable extensions.
+ * An RFC 9457 response body with Nook's stable machine-readable extensions.
  */
 export type Problem = {
     code: string;
@@ -9262,7 +9262,7 @@ export type PublicDocFile = {
     page_id: string;
     size_bytes: number;
     /**
-     * The file's address inside Orbit: put it in the doc's Markdown (`![name](url)` for an
+     * The file's address inside Nook: put it in the doc's Markdown (`![name](url)` for an
      * image, `[name](url)` for a file) or use it as the doc's cover. Signed-in members open it.
      */
     url: string;
@@ -10083,7 +10083,7 @@ export type PublicTask = {
      */
     parent_task_id: string | null;
     /**
-     * The task's page in the Orbit web app.
+     * The task's page in the Nook web app.
      */
     url: string;
 };
@@ -10865,7 +10865,7 @@ export type RecoveryCompleteBody = {
 };
 
 /**
- * Self-hosted returns the link (201); Orbit Cloud emails it to the account instead and returns where (202).
+ * Self-hosted returns the link (201); Nook Cloud emails it to the account instead and returns where (202).
  */
 export type RecoveryLink = {
     expires_at: string;
@@ -11156,7 +11156,7 @@ export type RouteSettings = {
     stream?: string | null;
     /**
      * SES: the SNS topic (`arn:aws:sns:…`, or the `aws-cn`/`aws-us-gov` partition) the configuration set publishes bounces, complaints
-     * and deliveries to. Orbit takes events of this topic only (SNS signs every topic's
+     * and deliveries to. Nook takes events of this topic only (SNS signs every topic's
      * messages); without it, SES events are refused.
      */
     topic_arn?: string | null;
@@ -11480,21 +11480,21 @@ export type StartAppPasskeyBody = {
 
 export type StartAppPasskeyResponse = {
     /**
-     * Orbit's own sign-in page for this flow. Open it in the system browser's auth session.
+     * Nook's own sign-in page for this flow. Open it in the system browser's auth session.
      */
     authorize_url: string;
 };
 
 export type StartAsanaImportBody = {
     /**
-     * Projects of the scan tree to import (each becomes a new Orbit project).
+     * Projects of the scan tree to import (each becomes a new Nook project).
      */
     project_gids: Array<string>;
 };
 
 export type StartLinearImportBody = {
     /**
-     * Teams of the scan tree to import (each becomes a new Orbit project).
+     * Teams of the scan tree to import (each becomes a new Nook project).
      */
     team_ids: Array<string>;
 };
@@ -11543,7 +11543,7 @@ export type StartProviderBody = {
      */
     redirect: string;
     /**
-     * A path in Orbit to open afterwards, given back with the handoff.
+     * A path in Nook to open afterwards, given back with the handoff.
      */
     return_to?: string | null;
 };
@@ -11557,7 +11557,7 @@ export type StartProviderResponse = {
 
 export type StartTrelloImportBody = {
     /**
-     * Boards of the scan tree to import (each becomes a new Orbit project).
+     * Boards of the scan tree to import (each becomes a new Nook project).
      */
     board_ids: Array<string>;
 };
@@ -11643,7 +11643,7 @@ export type StorageOptionsBody = {
      */
     backups_in_s3: boolean;
     /**
-     * Days (1–365) a deleted or replaced attachment file stays in S3 before Orbit deletes it. Omitted: unchanged.
+     * Days (1–365) a deleted or replaced attachment file stays in S3 before Nook deletes it. Omitted: unchanged.
      */
     s3_keep_deleted_days?: number | null;
 };
@@ -11659,7 +11659,7 @@ export type StorageView = {
      */
     backups_in_s3: boolean;
     /**
-     * Orbit has not counted the files to move since the switch changed yet; `files_to_move` is 0 until it has.
+     * Nook has not counted the files to move since the switch changed yet; `files_to_move` is 0 until it has.
      */
     checking: boolean;
     /**
@@ -11668,7 +11668,7 @@ export type StorageView = {
     files_to_move: number;
     image_compression?: null | CompressionStatus;
     /**
-     * Why moving files stopped last time. Orbit retries every ten minutes.
+     * Why moving files stopped last time. Nook retries every ten minutes.
      */
     move_error?: string | null;
     s3?: null | S3View;
@@ -12513,7 +12513,7 @@ export type TrelloImport = {
     id: string;
     progress: TrelloImportProgress;
     /**
-     * The Orbit projects the import created that still exist, in selection order.
+     * The Nook projects the import created that still exist, in selection order.
      */
     project_ids: Array<string>;
     report: null | TrelloImportReport;
@@ -12528,7 +12528,7 @@ export type TrelloImport = {
 };
 
 /**
- * A Trello board in the scan tree; importing it makes one Orbit project.
+ * A Trello board in the scan tree; importing it makes one Nook project.
  */
 export type TrelloImportBoard = {
     /**
@@ -12617,7 +12617,7 @@ export type TrelloImportReport = {
      */
     refused_files: number;
     /**
-     * Card members with no single Orbit member of the same full name (named in the
+     * Card members with no single Nook member of the same full name (named in the
      * description instead).
      */
     unmatched_members: number;
@@ -12861,7 +12861,7 @@ export type UpdateMeBody = {
 };
 
 /**
- * Whether a newer Orbit release is out, for installation admins.
+ * Whether a newer Nook release is out, for installation admins.
  */
 export type UpdateStatus = {
     /**
@@ -12870,7 +12870,7 @@ export type UpdateStatus = {
     current_version: string;
     /**
      * The newer release; `null` when the server runs the latest one, the check is off
-     * (`ORBIT_UPDATE_CHECK=false`, Orbit Cloud) or the CDN did not answer.
+     * (`ORBIT_UPDATE_CHECK=false`, Nook Cloud) or the CDN did not answer.
      */
     latest_version?: string | null;
     /**
@@ -13116,7 +13116,7 @@ export type WorkspaceAccess = 'full' | 'trial' | 'read_only';
  */
 export type WorkspaceBucketView = {
     /**
-     * Orbit has not counted the files to move since the bucket was saved or removed yet; `files_to_move` is 0
+     * Nook has not counted the files to move since the bucket was saved or removed yet; `files_to_move` is 0
      * until it has.
      */
     checking: boolean;
@@ -13126,7 +13126,7 @@ export type WorkspaceBucketView = {
      */
     files_to_move: number;
     /**
-     * Why moving files stopped last time. Orbit retries every ten minutes.
+     * Why moving files stopped last time. Nook retries every ten minutes.
      */
     move_error?: string | null;
     /**

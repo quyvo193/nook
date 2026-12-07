@@ -30,7 +30,7 @@ func renderMail(html string) Rendered {
 	return RenderDocument(html, viewOptions(false))
 }
 
-// mailPart is the document without Orbit's own parts (the base style sheet and the frame script), so assertions see
+// mailPart is the document without Nook's own parts (the base style sheet and the frame script), so assertions see
 // only what came from the mail.
 func mailPart(t *testing.T, html string) string {
 	t.Helper()
@@ -40,7 +40,7 @@ func mailPart(t *testing.T, html string) string {
 	return strings.Replace(strings.ReplaceAll(rendered, script, ""), base, "", 1)
 }
 
-// frameScriptOf returns Orbit's frame script element: exactly one, with the nonce, at the end of the body.
+// frameScriptOf returns Nook's frame script element: exactly one, with the nonce, at the end of the body.
 func frameScriptOf(t *testing.T, document string) string {
 	t.Helper()
 	open := "<script nonce=\"" + viewNonce + "\">"
@@ -55,7 +55,7 @@ func frameScriptOf(t *testing.T, document string) string {
 	return document[start:end]
 }
 
-// baseStyleOf returns Orbit's base style sheet: the first `<style>` element, right after the charset.
+// baseStyleOf returns Nook's base style sheet: the first `<style>` element, right after the charset.
 func baseStyleOf(t *testing.T, document string) string {
 	t.Helper()
 	start := strings.Index(document, "<style>")

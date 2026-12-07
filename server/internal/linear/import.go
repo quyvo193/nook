@@ -1,7 +1,7 @@
 package linear
 
 // A member pastes a Linear personal API key, a linear.scan job lists the teams it can see, the member
-// picks teams, and a linear.import job copies each team into a new Orbit project.
+// picks teams, and a linear.import job copies each team into a new Nook project.
 //
 // State machine (linear_imports.status), as for Asana imports: scanning → ready → queued → importing → completed;
 // any active state can become failed or cancelled, and a ready import that is not started within 24 hours becomes
@@ -9,15 +9,15 @@ package linear
 //
 // Jobs carry only the import id. Progress lives in linear_import_items, so a restarted job continues where it
 // stopped, and every step converges on a second run:
-//   - Phase A, per selected team: create the Orbit project (its id recorded first), map the workflow states to
+//   - Phase A, per selected team: create the Nook project (its id recorded first), map the workflow states to
 //     statuses (same name reuses), and list its issues and their relations as items, one page at a time. Each page
 //     is stored with the cursor of the next one. Phases B and C run for each page as soon as it is stored.
-//   - Phase B, per issue: create the Orbit task (its id recorded first) under its parent when the parent is in the
+//   - Phase B, per issue: create the Nook task (its id recorded first) under its parent when the parent is in the
 //     same team, was created, and is less than MaxSubIssueDepth levels deep. An issue whose parent is not created
 //     yet waits; once every team is listed it starts a new tree.
 //   - Phase C, per issue: uploaded files (downloaded with the key, attached, and their URLs in the description
 //     rewritten), then comments (skipping as many as the importer already wrote).
-//   - Phase D, per relation: blocks, related and duplicate relations between imported issues. A relation Orbit
+//   - Phase D, per relation: blocks, related and duplicate relations between imported issues. A relation Nook
 //     cannot hold is skipped and counted.
 //
 // An issue that fails is recorded and the import continues; a revoked key fails the import. What was imported
@@ -246,7 +246,7 @@ type Import struct {
 	Tree *Tree `json:"tree"`
 	// Report is set once the import was started.
 	Report *Report `json:"report"`
-	// ProjectIDs are the Orbit projects the import created that still exist, in selection order.
+	// ProjectIDs are the Nook projects the import created that still exist, in selection order.
 	ProjectIDs []id.ID          `json:"project_ids"`
 	CreatedAt  timestamp.Millis `json:"created_at"`
 	UpdatedAt  timestamp.Millis `json:"updated_at"`
@@ -320,7 +320,7 @@ func isItem(err error) (string, bool) {
 	return "", false
 }
 
-// teamContext is the Orbit side of one imported team, built from its item.
+// teamContext is the Nook side of one imported team, built from its item.
 type teamContext struct {
 	projectID id.ID
 	// states maps state id → status id.
@@ -329,7 +329,7 @@ type teamContext struct {
 	openStatus id.ID
 	// labels maps lowercase name → label id.
 	labels map[string]id.ID
-	// milestones maps Orbit name (<Linear project> / <milestone>) → milestone id.
+	// milestones maps Nook name (<Linear project> / <milestone>) → milestone id.
 	milestones map[string]id.ID
 	// cycles maps Linear cycle number → cycle id; nil when the cycle overlaps one the project had.
 	cycles map[int64]*id.ID
@@ -998,7 +998,7 @@ func (s *Service) writeProgress(ctx context.Context, importID id.ID, client *Cli
 
 func equalPtr(a, b *int64) bool { return (a == nil && b == nil) || (a != nil && b != nil && *a == *b) }
 
-// prepareTeam is phase A for one team: the Orbit project, a status per workflow state, and the items.
+// prepareTeam is phase A for one team: the Nook project, a status per workflow state, and the items.
 func (s *Service) prepareTeam(r *run, team item, index int) error {
 	var stored storedTeam
 	s.itemData(r.db, r.importID, "team", team.linearID, &stored)
@@ -1047,7 +1047,7 @@ func (s *Service) prepareTeam(r *run, team item, index int) error {
 				continue
 			}
 			if existing.Category == "duplicate" {
-				// Orbit's Duplicate status is entered only through a duplicate relation (phase D), so Linear's
+				// Nook's Duplicate status is entered only through a duplicate relation (phase D), so Linear's
 				// "Duplicate" state lands on a cancelled status until then.
 				for _, cancelled := range statuses {
 					if cancelled.Category == "cancelled" {
@@ -1260,7 +1260,7 @@ func (s *Service) createReady(r *run, allListed bool) error {
 	return s.saveReport(r)
 }
 
-// parentTask is the Orbit parent of a pending issue: wait while its parent is not created yet; else the task to
+// parentTask is the Nook parent of a pending issue: wait while its parent is not created yet; else the task to
 // create it under, or nil for the top level (no parent, a parent in another team, not imported, failed, or too
 // deep; the item's parent is then cleared).
 func (s *Service) parentTask(ctx context.Context, importID id.ID, it *item, allListed bool) (*id.ID, bool, error) {
@@ -1447,7 +1447,7 @@ func (s *Service) teamContext(r *run, team item) (*teamContext, error) {
 
 func noTeam() error { return taskimport.ItemFailure("Its team could not be imported.") }
 
-// createTask is phase B for one issue: its Orbit task, created silently under the recorded id.
+// createTask is phase B for one issue: its Nook task, created silently under the recorded id.
 func (s *Service) createTask(r *run, it *item, parent *id.ID) error {
 	if _, ok := r.teams[it.teamID]; !ok {
 		return noTeam()
@@ -1515,8 +1515,8 @@ func (s *Service) createTask(r *run, it *item, parent *id.ID) error {
 	return s.touch(r.db, r.importID)
 }
 
-// taskInput is the Orbit task for a Linear issue: status from its workflow state, priority, assignee by email,
-// labels, due date, and a description with what Orbit has no field for.
+// taskInput is the Nook task for a Linear issue: status from its workflow state, priority, assignee by email,
+// labels, due date, and a description with what Nook has no field for.
 func (s *Service) taskInput(r *run, teamID string, issue Issue, parent *id.ID, detached bool) (tasks.CreateTask, error) {
 	labels := []id.ID{}
 	for _, label := range issue.Labels.Nodes {
@@ -1838,7 +1838,7 @@ func lessOption(a, b *string) bool {
 }
 
 // attachUploads downloads and attaches the uploads (a file already attached, by content, is reused) and returns
-// each Linear URL with the Orbit URL that replaces it.
+// each Linear URL with the Nook URL that replaces it.
 func (s *Service) attachUploads(r *run, taskID id.ID, uploads []upload) ([]taskimport.FileURL, error) {
 	if len(uploads) == 0 {
 		return nil, nil
@@ -1881,8 +1881,8 @@ func (s *Service) attachUploads(r *run, taskID id.ID, uploads []upload) ([]taski
 	return files, nil
 }
 
-// link is phase D for one relation. A relation to an issue outside the import, or of a kind Orbit has no
-// equivalent for (similar), is dropped; one Orbit's rules reject is counted as skipped. The checks run before the
+// link is phase D for one relation. A relation to an issue outside the import, or of a kind Nook has no
+// equivalent for (similar), is dropped; one Nook's rules reject is counted as skipped. The checks run before the
 // write, so no write fails on a constraint.
 func (s *Service) link(r *run, it item, created map[string]id.ID) error {
 	var relation *storedRelation
@@ -1956,7 +1956,7 @@ func (s *Service) link(r *run, it item, created map[string]id.ID) error {
 	return nil
 }
 
-// createdTasks maps Linear issue id → Orbit task id of the issues that exist in Orbit.
+// createdTasks maps Linear issue id → Nook task id of the issues that exist in Nook.
 func (s *Service) createdTasks(ctx context.Context, importID id.ID) (map[string]id.ID, error) {
 	items, err := s.loadItems(ctx, importID, "issue", itemsAll)
 	if err != nil {
@@ -2263,7 +2263,7 @@ func issueLabel(issue Issue) string {
 	return title
 }
 
-// labelName is a label's Orbit name: Group/Name for a label inside a group.
+// labelName is a label's Nook name: Group/Name for a label inside a group.
 func labelName(label Label) (string, bool) {
 	if label.Name == nil {
 		return "", false
@@ -2281,7 +2281,7 @@ func labelName(label Label) (string, bool) {
 	return taskimport.Clamp(full, 100, 100), true
 }
 
-// stateCategory is Orbit's status category for a Linear workflow state type.
+// stateCategory is Nook's status category for a Linear workflow state type.
 func stateCategory(kind *string) string {
 	if kind != nil {
 		switch *kind {
@@ -2317,7 +2317,7 @@ func sameStatusName(a, b string) bool {
 	return normal(a) == normal(b)
 }
 
-// priority is Orbit priority from Linear's 0 (none), 1 (urgent), 2 (high), 3 (medium), 4 (low).
+// priority is Nook priority from Linear's 0 (none), 1 (urgent), 2 (high), 3 (medium), 4 (low).
 func priority(value float64) string {
 	if math.IsNaN(value) {
 		return "none"
@@ -2374,7 +2374,7 @@ func links(client *Client, issue Issue) []taskimport.Link {
 	return out
 }
 
-// estimate is Orbit's estimate for a Linear one: whole points in 0..=1000.
+// estimate is Nook's estimate for a Linear one: whole points in 0..=1000.
 func estimate(value float64) *int64 {
 	if math.IsInf(value, 0) || math.IsNaN(value) {
 		return nil
@@ -2406,7 +2406,7 @@ func milestoneName(issue Issue, milestone ProjectMilestone) (string, bool) {
 	return taskimport.Clamp(full, 200, 200), true
 }
 
-// description is the issue's markdown, then what Orbit has no field for (a cycle that could not be set included),
+// description is the issue's markdown, then what Nook has no field for (a cycle that could not be set included),
 // then the links.
 func description(issue Issue, body string, unmatchedAssignee *string, detached, cycleSet bool,
 	issueLinks []taskimport.Link) string {

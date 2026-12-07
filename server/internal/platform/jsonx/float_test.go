@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// Expected texts are the output of serde_json 1.0.151, which wrote the stored JSON of Orbit 0.5.1.
+// Expected texts are the output of serde_json 1.0.151, which wrote the stored JSON of Nook 0.5.1.
 func TestFormatFloatMatchesSerdeJSON(t *testing.T) {
 	cases := []struct {
 		value float64

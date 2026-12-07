@@ -25,7 +25,7 @@ const (
 	dnsTokenAAD    = "mail-dns-provider"
 )
 
-// ChallengeMethod is how the CA checked that Orbit controls the host name.
+// ChallengeMethod is how the CA checked that Nook controls the host name.
 type ChallengeMethod string
 
 const (
@@ -150,7 +150,7 @@ type CertificateState struct {
 	LastError     *string
 	LastAttemptAt *timestamp.Millis
 	Dns           *DnsProvider
-	// DnsRecordID is the TXT record Orbit created at the provider and has not deleted yet.
+	// DnsRecordID is the TXT record Nook created at the provider and has not deleted yet.
 	DnsRecordID *string
 }
 
@@ -363,7 +363,7 @@ func (s *Store) SetMailHostname(ctx context.Context, hostname *string, actorID *
 	return tx.Commit()
 }
 
-// SetDnsRecordID remembers (or forgets, nil) the TXT record Orbit created at the DNS provider.
+// SetDnsRecordID remembers (or forgets, nil) the TXT record Nook created at the DNS provider.
 func (s *Store) SetDnsRecordID(ctx context.Context, recordID *string) error {
 	return s.certificateUpdate(ctx, "UPDATE mail_certificate SET dns_record_id = $1 WHERE id = 1", recordID)
 }

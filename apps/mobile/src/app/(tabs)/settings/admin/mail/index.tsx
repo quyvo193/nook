@@ -80,7 +80,7 @@ function DomainsCard({ admin }: { admin: MailAdmin }) {
   return (
     <SettingsCard
       title="Mail"
-      description="Orbit receives and sends mail for the verified domains of each workspace, through its own SMTP listener or through a mail provider. Enabled: every workspace gets the Mail app and its settings. Disabled: Mail is hidden for everyone and the workspace mail API refuses. Mail for domains added before still arrives and shows again when you enable it."
+      description="Nook receives and sends mail for the verified domains of each workspace, through its own SMTP listener or through a mail provider. Enabled: every workspace gets the Mail app and its settings. Disabled: Mail is hidden for everyone and the workspace mail API refuses. Mail for domains added before still arrives and shows again when you enable it."
       actions={<Button label={enabled ? 'Disable' : 'Enable'} variant={enabled ? 'outline' : 'primary'} disabled={save.isPending} onPress={toggle} />}
       flush
     >
@@ -100,8 +100,8 @@ function DomainsCard({ admin }: { admin: MailAdmin }) {
         <OptionText title="Mode">
           <OptionHint>
             {admin.mode === 'relay'
-              ? 'Relay: a trusted mail service receives the mail and sends it to Orbit, which uses its authentication results.'
-              : 'Direct: the MX record points to Orbit, which checks SPF, DKIM and DMARC itself.'}
+              ? 'Relay: a trusted mail service receives the mail and sends it to Nook, which uses its authentication results.'
+              : 'Direct: the MX record points to Nook, which checks SPF, DKIM and DMARC itself.'}
           </OptionHint>
         </OptionText>
         <Badge label={admin.mode === 'relay' ? 'Relay' : 'Direct'} tone="outline" />
@@ -114,7 +114,7 @@ function DomainsCard({ admin }: { admin: MailAdmin }) {
 
 /**
  * The steps to receive mail on this server's own MX, in task order. The first open step that is not done opens;
- * each step says what to do and, where Orbit can do it, has the button.
+ * each step says what to do and, where Nook can do it, has the button.
  */
 function ReceiveSetupCard({ admin, hasProviders, refreshing, onRefresh }: { admin: MailAdmin; hasProviders: boolean; refreshing: boolean; onRefresh: () => void }) {
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null)
@@ -186,7 +186,7 @@ function EnableMailButton({ setNotice }: { setNotice: (notice: Notice) => void }
   )
 }
 
-const HOSTNAME_HELP = 'The SMTP greeting, the MX target of every domain, the name the certificate must cover and, for direct sending, the name of the sending address. Without it, Orbit cannot send directly.'
+const HOSTNAME_HELP = 'The SMTP greeting, the MX target of every domain, the name the certificate must cover and, for direct sending, the name of the sending address. Without it, Nook cannot send directly.'
 
 function HostnameForm({ admin, setConfirm, setNotice }: { admin: MailAdmin; setConfirm: (request: ConfirmRequest) => void; setNotice: (notice: Notice) => void }) {
   const save = useSetMailHostname()
@@ -272,7 +272,7 @@ function GetCertificateButton() {
 }
 
 const CERTIFICATE_DESCRIPTION =
-  'The certificate the SMTP listener offers for STARTTLS. Orbit gets it from Let’s Encrypt for the mail hostname and renews it automatically: through Cloudflare when it is connected, else with the HTTP check. Every server of a cluster loads it within a minute.'
+  'The certificate the SMTP listener offers for STARTTLS. Nook gets it from Let’s Encrypt for the mail hostname and renews it automatically: through Cloudflare when it is connected, else with the HTTP check. Every server of a cluster loads it within a minute.'
 
 /** The line under the card or the certificate step after a request: the web shows it as a toast. */
 function requestResult(next: MailCertificate): Notice {
@@ -285,8 +285,8 @@ function requestResult(next: MailCertificate): Notice {
 const METHOD_WORDS: Record<MailCertificateMethod, string> = { http: 'HTTP check', dns: 'DNS record' }
 
 /**
- * **Certificate**: Orbit gets one from Let's Encrypt for the mail hostname: with a connected Cloudflare token, through
- * a TXT record that Orbit adds itself; else an HTTP check, with a TXT record the admin adds as the fallback. Files from
+ * **Certificate**: Nook gets one from Let's Encrypt for the mail hostname: with a connected Cloudflare token, through
+ * a TXT record that Nook adds itself; else an HTTP check, with a TXT record the admin adds as the fallback. Files from
  * `ORBIT_MAIL_TLS_CERT` / `ORBIT_MAIL_TLS_KEY` win and make this card read only.
  */
 function CertificateCard() {
@@ -347,7 +347,7 @@ function CertificateBody({ certificate }: { certificate: MailCertificate }) {
       <>
         {fromEnvironment ? (
           <SettingsRow first>
-            <Text className={`flex-1 ${muted}`}>From the files in ORBIT_MAIL_TLS_CERT and ORBIT_MAIL_TLS_KEY. Orbit loads new files within a minute. Remove both settings to let Orbit get the certificate.</Text>
+            <Text className={`flex-1 ${muted}`}>From the files in ORBIT_MAIL_TLS_CERT and ORBIT_MAIL_TLS_KEY. Nook loads new files within a minute. Remove both settings to let Nook get the certificate.</Text>
           </SettingsRow>
         ) : !hostname ? (
           <SettingsRow first>
@@ -373,7 +373,7 @@ function CertificateBody({ certificate }: { certificate: MailCertificate }) {
             <View className="flex-1 min-w-0">
               <LabelTip
                 label="No certificate yet, so the listener offers no STARTTLS."
-                text={`The HTTP check needs port 80 of ${hostname} to reach the reverse proxy, which sends /.well-known/acme-challenge/ to Orbit. Behind Coolify or Traefik, the proxy keeps that path for its own certificates, so connect Cloudflare or use a DNS record: you add a TXT record once, and again for each renewal.`}
+                text={`The HTTP check needs port 80 of ${hostname} to reach the reverse proxy, which sends /.well-known/acme-challenge/ to Nook. Behind Coolify or Traefik, the proxy keeps that path for its own certificates, so connect Cloudflare or use a DNS record: you add a TXT record once, and again for each renewal.`}
                 className={muted}
               />
             </View>
@@ -381,7 +381,7 @@ function CertificateBody({ certificate }: { certificate: MailCertificate }) {
         ) : null}
         {!fromEnvironment && hostname ? <DnsProviderRow certificate={certificate} onNotice={setNotice} /> : null}
         {pending?.method === 'dns' && provider && !start.isPending ? (
-          <SettingsRow><Text accessibilityRole="text" className={`flex-1 ${muted}`}>Orbit added the TXT record at Cloudflare, and Let’s Encrypt is checking {hostname}.</Text></SettingsRow>
+          <SettingsRow><Text accessibilityRole="text" className={`flex-1 ${muted}`}>Nook added the TXT record at Cloudflare, and Let’s Encrypt is checking {hostname}.</Text></SettingsRow>
         ) : null}
         {pending?.method === 'dns' && !provider && pending.dns_name && pending.dns_value ? (
           <DnsStep
@@ -427,7 +427,7 @@ function DnsProviderRow({ certificate, onNotice }: { certificate: MailCertificat
   const remove = () =>
     setConfirm({
       title: 'Remove the Cloudflare token?',
-      description: 'Orbit then renews the certificate with the HTTP check.',
+      description: 'Nook then renews the certificate with the HTTP check.',
       confirmLabel: 'Remove',
       danger: true,
       onConfirm: () => {
@@ -439,7 +439,7 @@ function DnsProviderRow({ certificate, onNotice }: { certificate: MailCertificat
       },
     })
   return (
-    <CertRow label="DNS provider" tip="With a Cloudflare API token, Orbit adds the TXT record of the DNS check itself, for each renewal too. This works behind any proxy and without port 80.">
+    <CertRow label="DNS provider" tip="With a Cloudflare API token, Nook adds the TXT record of the DNS check itself, for each renewal too. This works behind any proxy and without port 80.">
       {provider ? (
         <View className="flex-row items-center gap-2">
           <Text className="text-right text-[13px] leading-[19px] text-muted-foreground">Cloudflare · {provider.zone_name ?? provider.zone_id}</Text>
@@ -490,7 +490,7 @@ function CloudflareDialog({ visible, onClose, onConnected }: { visible: boolean;
     <Dialog
       visible={visible}
       title="Connect Cloudflare"
-      description="Orbit adds the TXT record for Let’s Encrypt itself, gets the certificate and renews it."
+      description="Nook adds the TXT record for Let’s Encrypt itself, gets the certificate and renews it."
       onClose={close}
       footer={
         <>
@@ -510,7 +510,7 @@ function CloudflareDialog({ visible, onClose, onConnected }: { visible: boolean;
       />
       <Input
         label="API token"
-        help="In Cloudflare, open My Profile → API Tokens and create a token with the permission Zone → DNS → Edit, for this zone only. Orbit checks it, stores it encrypted and never shows it again."
+        help="In Cloudflare, open My Profile → API Tokens and create a token with the permission Zone → DNS → Edit, for this zone only. Nook checks it, stores it encrypted and never shows it again."
         autoCapitalize="none"
         autoCorrect={false}
         secureTextEntry
@@ -532,7 +532,7 @@ function DnsStep({ name, value, busy, verifying, onVerify, onCancel }: { name: s
     <View className="gap-3 border-t border-border px-4 py-3">
       <LabelTip
         label="Add this TXT record at your DNS provider, then click Verify."
-        text="Orbit looks the record up before it asks Let’s Encrypt, so a record that is not visible yet does not use up the check. DNS can take a few minutes. You can delete the record once the certificate is loaded."
+        text="Nook looks the record up before it asks Let’s Encrypt, so a record that is not visible yet does not use up the check. DNS can take a few minutes. You can delete the record once the certificate is loaded."
         className="text-[13px] leading-[19px] text-foreground"
       />
       <View className="gap-1">
@@ -573,7 +573,7 @@ function TestCard({ admin, hasProviders }: { admin: MailAdmin; hasProviders: boo
   const chosen = options.some((option) => option.value === domainId) ? domainId : (options[0]?.value ?? '')
   // mail from a provider reaches the test address too, so the listener is needed only without one
   const unavailable = !admin.enabled && !hasProviders
-    ? 'Add an incoming provider in Admin → Mail → Providers, or turn on this server’s SMTP listener (ORBIT_MAIL_ENABLED=true, then restart Orbit).'
+    ? 'Add an incoming provider in Admin → Mail → Providers, or turn on this server’s SMTP listener (ORBIT_MAIL_ENABLED=true, then restart Nook).'
     : options.length === 0
       ? 'No workspace has a verified domain yet. Add one in Settings → Mail → Domains of a workspace.'
       : null
@@ -581,7 +581,7 @@ function TestCard({ admin, hasProviders }: { admin: MailAdmin; hasProviders: boo
   return (
     <SettingsCard
       title="Test message"
-      description="Send a mail from an outside account (for example Gmail) to a one-time address. It does not go to a mailbox; the card shows what Orbit saw."
+      description="Send a mail from an outside account (for example Gmail) to a one-time address. It does not go to a mailbox; the card shows what Nook saw."
       flush
     >
       <View className="gap-2 px-4 py-3">
@@ -617,7 +617,7 @@ function TestResult({ test, result, failed }: { test: MailTestAddress; result: M
       {status === 'waiting' ? (
         <View className="flex-row items-center gap-2">
           {failed ? null : <Spinner />}
-          <Note>{failed ? 'The result could not be read. Orbit tries again.' : 'Waiting for the message…'}</Note>
+          <Note>{failed ? 'The result could not be read. Nook tries again.' : 'Waiting for the message…'}</Note>
         </View>
       ) : null}
       {status === 'expired' ? <Note>The address expired before a message arrived. Make a new one.</Note> : null}

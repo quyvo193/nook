@@ -70,7 +70,7 @@ func newHarness(t *testing.T, database *db.Database) *harness {
 	Register(router, auth, service)
 	pages.Register(router, auth, pages.NewStore(database))
 	owner := testdb.User(t, database, "owner@example.com")
-	workspaceID := testdb.Workspace(t, database, owner, "Orbit")
+	workspaceID := testdb.Workspace(t, database, owner, "Nook")
 	tx, err := database.ImmediateTransaction(ctx)
 	if err != nil {
 		t.Fatal(err)

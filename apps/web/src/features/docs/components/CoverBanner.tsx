@@ -106,7 +106,7 @@ export function CoverBanner({
       <img
         ref={imgRef}
         className="pointer-events-none size-full object-cover"
-        // a cover on another server loads through Orbit, which hides the reader from it
+        // a cover on another server loads through Nook, which hides the reader from it
         src={proxiedImageUrl(url, window.location.origin)}
         alt=""
         draggable={false}

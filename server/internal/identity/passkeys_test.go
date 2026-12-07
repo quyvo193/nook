@@ -20,10 +20,10 @@ import (
 	"github.com/coollabsio/orbit/server/internal/platform/db"
 )
 
-// rustPasskey is a passkey that Orbit 0.5.1 stored after a Chromium virtual authenticator registered it.
+// rustPasskey is a passkey that Nook 0.5.1 stored after a Chromium virtual authenticator registered it.
 const rustPasskey = `{"cred":{"cred_id":"CSRM4WWk5expNl8ZZurzKGrsUxrxX91NATaxwle13sk","cred":{"type_":"ES256","key":{"EC_EC2":{"curve":"SECP256R1","x":"9bsB8GAlSyvp56nGYfw7J3_WKrIRktCFSnvuT8NZg6A","y":"-IgQaxd9aTBLHFDEuQuduCtJbWKHdsPt2vu_hmEgeI0"}}},"counter":4,"transports":null,"user_verified":true,"backup_eligible":false,"backup_state":false,"registration_policy":"required","extensions":{"cred_protect":"Ignored","hmac_create_secret":"NotRequested","appid":"NotRequested","cred_props":{"Unsigned":{"rk":true}}},"attestation":{"data":"None","metadata":"None"},"attestation_format":"none"}}`
 
-// A passkey that Orbit 0.5.1 stored reads and writes back byte for byte, and its key survives the trip through COSE.
+// A passkey that Nook 0.5.1 stored reads and writes back byte for byte, and its key survives the trip through COSE.
 func TestRustPasskeyRoundTrips(t *testing.T) {
 	var passkey rsPasskey
 	if err := json.Unmarshal([]byte(rustPasskey), &passkey); err != nil {

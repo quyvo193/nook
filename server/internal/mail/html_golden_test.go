@@ -1,6 +1,6 @@
 package mail
 
-// Golden parity of the HTML functions of html.go and compose.go. The goldens were made by Orbit 0.5.1 (tag
+// Golden parity of the HTML functions of html.go and compose.go. The goldens were made by Nook 0.5.1 (tag
 // v0.5.1): the Go output must equal them, so do not regenerate them from Go output.
 //
 // The inputs come from testdata/html/gen_cases.go. The corpus is stored gzipped:

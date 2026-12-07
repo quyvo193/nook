@@ -4,7 +4,7 @@ import { Button } from './Button'
 import { OrbitLoader } from './OrbitLoader'
 import { Text } from './Text'
 
-/** A screen that loads: the pixel "O" loader, as on the web. */
+/** A screen that loads: the pixel arch loader, as on the web. */
 export function LoadingView() {
   return (
     <View className="flex-1 items-center justify-center">

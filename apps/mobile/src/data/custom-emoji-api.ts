@@ -55,7 +55,7 @@ export const EMOJI_PROBLEMS: Record<string, string> = {
   validation_failed: 'A name has 2 to 32 characters: lower case letters, digits and underscores.',
   emoji_name_taken: 'An emoji with this name exists already. Choose another name.',
   emoji_limit_reached: 'The workspace has 200 custom emoji, which is the limit. Delete one first.',
-  storage_quota_exceeded: 'The workspace storage is full. Delete files, or ask the administrator of this Orbit for a higher quota.',
+  storage_quota_exceeded: 'The workspace storage is full. Delete files, or ask the administrator of this Nook for a higher quota.',
 }
 
 // ---- stickers (`chat/stickers` on the server)
@@ -87,7 +87,7 @@ export function stickerProblem(file: { type: string; size: number }, name: strin
 export const STICKER_PROBLEMS: Record<string, string> = {
   chat_forbidden: 'Only workspace owners and administrators can manage stickers.',
   sticker_too_large: 'The image is too large. The limit is 512 KB.',
-  storage_quota_exceeded: 'The workspace storage is full. Delete files, or ask the administrator of this Orbit for a higher quota.',
+  storage_quota_exceeded: 'The workspace storage is full. Delete files, or ask the administrator of this Nook for a higher quota.',
   invalid_sticker: 'The file is not a PNG, JPEG, WebP or GIF image.',
   validation_failed: 'A name has 2 to 30 characters.',
   sticker_name_taken: 'A sticker with this name exists already. Choose another name.',
@@ -96,7 +96,7 @@ export const STICKER_PROBLEMS: Record<string, string> = {
 
 /** The reason in words: ours for a known code, else what the server said (with the status), else that it did not answer. */
 export function serverProblem(error: unknown, fallback: string, problems: Record<string, string>): string {
-  if (!(error instanceof ApiProblem)) return `${fallback} Orbit did not answer. Check your connection and try again.`
+  if (!(error instanceof ApiProblem)) return `${fallback} Nook did not answer. Check your connection and try again.`
   return problems[error.code] ?? `${fallback} ${error.detail} (${error.status} ${error.code})`
 }
 

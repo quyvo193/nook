@@ -40,11 +40,11 @@ export function McpCards({ tokens }: { tokens: ReactNode }) {
   const url = mcpUrl(session.server)
   return (
     <>
-      <SettingsCard title="MCP server" description="AI clients such as Claude, Codex and Grok can use tasks, docs, chat and mail through this address. Sign in with your Orbit account and select the workspace, projects and permissions.">
+      <SettingsCard title="MCP server" description="AI clients such as Claude, Codex and Grok can use tasks, docs, chat and mail through this address. Sign in with your Nook account and select the workspace, projects and permissions.">
         <Code text={url} />
       </SettingsCard>
 
-      <SettingsCard title="Connect a client" description="Run the command for your client in a terminal. Then sign in to Orbit in the browser, select the projects and permissions, then allow access.">
+      <SettingsCard title="Connect a client" description="Run the command for your client in a terminal. Then sign in to Nook in the browser, select the projects and permissions, then allow access.">
         <View className="gap-4">
           {mcpClientCommands(url).map((entry) => (
             <View key={entry.client} className="gap-1.5">
@@ -67,7 +67,7 @@ export function ConnectedApps() {
   const disconnect = useDisconnectOAuth()
   const list = connections.data ?? []
   return (
-    <SettingsCard title="Connected apps" description="MCP clients with approved Orbit access. Disconnecting an app stops its access and refresh tokens." flush>
+    <SettingsCard title="Connected apps" description="MCP clients with approved Nook access. Disconnecting an app stops its access and refresh tokens." flush>
       {connections.isPending ? <View className="p-4"><Note loading>Loading connections…</Note></View> : null}
       {connections.isError ? <View className="p-4"><Note error>Connections could not be loaded.</Note></View> : null}
       {connections.data && list.length === 0 ? <View className="p-4"><Note>No connected apps.</Note></View> : null}

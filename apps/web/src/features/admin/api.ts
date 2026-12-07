@@ -20,7 +20,7 @@ export function useAdminUsers(search: string) {
   })
 }
 
-/** The number of accounts, of daily, weekly and monthly active users and, on Orbit Cloud, of ongoing and expired trials. Admins only. */
+/** The number of accounts, of daily, weekly and monthly active users and, on Nook Cloud, of ongoing and expired trials. Admins only. */
 export function useAdminUserSummary() {
   return useQuery({
     queryKey: queryKeys.adminUserSummary,
@@ -28,7 +28,7 @@ export function useAdminUserSummary() {
   })
 }
 
-/** A newer Orbit release (`latest_version`, `release_url`), when the server found one. Admins only: pass `enabled` false for other users. */
+/** A newer Nook release (`latest_version`, `release_url`), when the server found one. Admins only: pass `enabled` false for other users. */
 export function useUpdateStatus(enabled: boolean) {
   return useQuery({
     queryKey: queryKeys.adminUpdate,

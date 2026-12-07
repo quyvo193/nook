@@ -161,7 +161,7 @@ func healthcheck(address netip.AddrPort) (string, error) {
 	if len(fields) < 2 || !strings.HasPrefix(fields[1], "2") {
 		return "", fmt.Errorf("readiness endpoint returned %s", statusLine)
 	}
-	return "Orbit is ready", nil
+	return "Nook is ready", nil
 }
 
 // ioError writes a network error as its text and errno: "Connection refused (os error 111)". A timeout while

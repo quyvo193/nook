@@ -115,7 +115,7 @@ func (h *routes) githubManifestCallback(c *httpx.Ctx) error {
 	if err != nil {
 		detail := "GitHub did not accept the registration code."
 		if github.IsKind(err, github.Network) {
-			detail = "Orbit could not contact GitHub."
+			detail = "Nook could not contact GitHub."
 		}
 		return problem(http.StatusBadGateway, "github_registration_failed", "GitHub registration failed", detail)
 	}
@@ -248,7 +248,7 @@ func (h *routes) githubWebhook(c *httpx.Ctx) error {
 		return problem(http.StatusRequestEntityTooLarge, "github_payload_too_large", "GitHub payload too large",
 			"The webhook payload is too large.")
 	}
-	// Every delivery of a GitHub App names the App. Without it Orbit would have to try the secret of every
+	// Every delivery of a GitHub App names the App. Without it Nook would have to try the secret of every
 	// workspace, so one unsigned request would cost an HMAC per connected workspace.
 	if appID == nil {
 		return invalidSignature()
@@ -290,10 +290,10 @@ func (h *routes) githubWebhook(c *httpx.Ctx) error {
 	}
 	if workspace == "" {
 		if unreadable {
-			// The delivery may be for the App whose secret Orbit cannot read: GitHub can redeliver it once the app
+			// The delivery may be for the App whose secret Nook cannot read: GitHub can redeliver it once the app
 			// key is fixed.
 			return problem(http.StatusServiceUnavailable, "app_key_invalid", "App key invalid",
-				"Orbit cannot read the saved GitHub credentials.")
+				"Nook cannot read the saved GitHub credentials.")
 		}
 		return invalidSignature()
 	}
@@ -430,7 +430,7 @@ func (h *routes) githubWebhook(c *httpx.Ctx) error {
 	case 1:
 	default:
 		return problem(http.StatusConflict, "github_labels_ambiguous", "GitHub labels conflict",
-			"This GitHub issue or pull request has labels for more than one Orbit project.")
+			"This GitHub issue or pull request has labels for more than one Nook project.")
 	}
 	projectID, err := id.Parse(selected[0].project)
 	if err != nil {
@@ -655,7 +655,7 @@ func verifyGithubSignature(secret []byte, signature string, body []byte) bool {
 	return hmac.Equal(mac.Sum(nil), expected)
 }
 
-// readOnly is read_only: the workspace is read-only (Orbit Cloud without a subscription) and takes no changes from
+// readOnly is read_only: the workspace is read-only (Nook Cloud without a subscription) and takes no changes from
 // integrations.
 func (h *routes) readOnly(c *httpx.Ctx, workspaceID id.ID) (bool, error) {
 	readOnly, err := hooks.WorkspaceReadOnly(c.Context(), workspaceID)

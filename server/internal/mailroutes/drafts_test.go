@@ -73,7 +73,7 @@ func TestDraftRoutes(t *testing.T) {
 			}
 		}
 		ownerUser := testdb.User(t, database, "owner@example.com")
-		workspace := testdb.Workspace(t, database, ownerUser, "Orbit")
+		workspace := testdb.Workspace(t, database, ownerUser, "Nook")
 		memberUser := testdb.User(t, database, "member@example.com")
 		testdb.Member(t, database, workspace, memberUser, "member")
 		exec("UPDATE instance_settings SET mail_enabled = 1 WHERE id = 1")

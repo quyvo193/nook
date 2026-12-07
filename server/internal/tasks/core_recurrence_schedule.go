@@ -1,7 +1,7 @@
 package tasks
 
 // Owner: CORE-RECUR. When the next occurrence of a recurring task is due. Pure: the
-// rule is parsed already, and all calendar math happens in the rule's time zone, with the rules of Orbit 0.5.1
+// rule is parsed already, and all calendar math happens in the rule's time zone, with the rules of Nook 0.5.1
 // (month arithmetic clamps the day, the civil calendar spans the years -9999 to 9999, and a local time in a
 // daylight saving gap or fold takes the later offset of the gap and the earlier of the fold).
 

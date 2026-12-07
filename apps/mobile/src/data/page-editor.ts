@@ -121,7 +121,7 @@ export const PROBLEM_RESPONSES: Record<CollabProblem, ProblemResponse> = {
 
 const DOCS_LINK = /^\/docs\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:[?#].*)?$/i
 
-/** The page id of an in-app `/docs/<uuid>` link (or the same on the Orbit server), else `null`. */
+/** The page id of an in-app `/docs/<uuid>` link (or the same on the Nook server), else `null`. */
 export function docsLinkPageId(href: string, server: string): string | null {
   const path = href.startsWith(server.replace(/\/+$/, '') + '/') ? href.slice(server.replace(/\/+$/, '').length) : href
   return DOCS_LINK.exec(path)?.[1]?.toLowerCase() ?? null

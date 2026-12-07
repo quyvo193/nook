@@ -92,11 +92,11 @@ type env struct {
 	outbox    *mailer.Outbox
 	owner     client // the root user, an installation admin, owner of the workspace
 	anonymous client
-	workspace string // the id of the workspace "Orbit"
+	workspace string // the id of the workspace "Nook"
 	base      string // /api/v1/workspaces/<workspace>
 }
 
-// newEnv is setup_owner: a root user who owns the workspace "Orbit", made through POST /api/v1/workspaces.
+// newEnv is setup_owner: a root user who owns the workspace "Nook", made through POST /api/v1/workspaces.
 func newEnv(t *testing.T, database *db.Database) *env {
 	t.Helper()
 	router := httpx.NewRouter()
@@ -122,7 +122,7 @@ func newEnv(t *testing.T, database *db.Database) *env {
 	e.exec("UPDATE users SET installation_admin = 1 WHERE id = $1", e.owner.userID)
 	e.exec("INSERT INTO installation_state (id, initialized, root_user_id) VALUES (1, 1, $1) "+
 		"ON CONFLICT (id) DO UPDATE SET initialized = 1, root_user_id = $1", e.owner.userID)
-	created := e.owner.do("POST", "/api/v1/workspaces", map[string]any{"name": "Orbit"})
+	created := e.owner.do("POST", "/api/v1/workspaces", map[string]any{"name": "Nook"})
 	if created.status != http.StatusCreated {
 		t.Fatalf("create workspace: %d %s", created.status, created.raw)
 	}
@@ -264,7 +264,7 @@ func TestInvitationPreviewIsPublicReadOnlyAndRejectsInactiveTokens(t *testing.T)
 				if state == "pending" || state == "existing_account" {
 					body := preview.obj(t)
 					channels, _ := body["channels"].([]any)
-					if preview.status != http.StatusOK || body["email"] != email || body["workspace_name"] != "Orbit" ||
+					if preview.status != http.StatusOK || body["email"] != email || body["workspace_name"] != "Nook" ||
 						channels == nil || len(channels) != 0 || len(body) != 3 {
 						t.Fatalf("%s: %d %s", state, preview.status, preview.raw)
 					}

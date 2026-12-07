@@ -64,7 +64,7 @@ func newImportHarness(t *testing.T, database *db.Database, withDatabases bool) *
 	h := &importHarness{t: t, database: database, fake: fake, pageFiles: pagefiles.NewStore(database, uploads)}
 	h.withKey(&iaAppKey)
 	owner := testdb.User(t, database, "owner@example.com")
-	workspaceID := testdb.Workspace(t, database, owner, "Orbit")
+	workspaceID := testdb.Workspace(t, database, owner, "Nook")
 	tx, err := database.ImmediateTransaction(ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -304,7 +304,7 @@ func (h *importHarness) page(cookie, pageID string) (int, any) {
 	return h.call(cookie, "GET", "/api/v1/workspaces/"+h.workspaceID+"/pages/"+pageID, nil)
 }
 
-// orbitID is the Orbit page id of an imported Notion page.
+// orbitID is the Nook page id of an imported Notion page.
 func (h *importHarness) orbitID(importID, notionID string) string {
 	h.t.Helper()
 	ids := h.strings("SELECT page_id FROM notion_import_items WHERE import_id = $1 AND notion_id = $2",

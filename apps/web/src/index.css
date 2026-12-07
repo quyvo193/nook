@@ -150,7 +150,7 @@
     --chart-3: oklch(0.546 0.245 262.881);
     --chart-4: oklch(0.488 0.243 264.376);
     --chart-5: oklch(0.424 0.199 265.638);
-    /* Coolify's dark sidebar is brand-black (#120e1a); Orbit's brand is pink, so pink-black */
+    /* Coolify's dark sidebar is brand-black (#120e1a); Nook's brand is pink, so pink-black */
     --sidebar: oklch(0.17 0.018 359);
     --sidebar-foreground: oklch(0.985 0 0);
     --sidebar-primary: oklch(0.659 0.216 358.989);
@@ -305,7 +305,7 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* the "Orbit is unavailable" loader: one side of the logo lights up, then rests while the other three take their turn */
+/* the "Nook is unavailable" loader: one side of the logo lights up, then rests while the other three take their turn */
 @theme {
   --animate-orbit-chase: orbit-chase 1.6s ease-in-out infinite both;
 

@@ -1,4 +1,4 @@
-// Package serdejson reads JSON with the rules of Orbit 0.5.1 (serde_json 1.0, default features), so that the mail
+// Package serdejson reads JSON with the rules of Nook 0.5.1 (serde_json 1.0, default features), so that the mail
 // package accepts and refuses exactly the payloads that older servers accepted and refused:
 //
 //   - A Value (serde_json::Value): strings must be valid UTF-8 without lone surrogate escapes,

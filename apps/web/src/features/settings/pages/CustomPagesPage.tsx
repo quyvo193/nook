@@ -33,13 +33,13 @@ export function CustomPagesPage() {
   return <>
     <SettingsCard
       title="Custom pages"
-      description="Show your own dashboards and internal tools in the sidebar. Each page opens in a sandboxed frame. The site must allow Orbit in its frame-ancestors."
+      description="Show your own dashboards and internal tools in the sidebar. Each page opens in a sandboxed frame. The site must allow Nook in its frame-ancestors."
       actions={<Button type="button" disabled={!policy || policy.mode === 'off' || (policy.mode === 'listed' && policy.origins.length === 0)} onClick={() => setEditing('new')}>Add page</Button>}
     >
       {pages.isPending ? <LoadingText>Loading…</LoadingText> : policy?.mode === 'off' ? (
-        <p className="m-0 text-muted-foreground">Custom pages are off on this Orbit. Its administrator turns them on in Admin → General.</p>
+        <p className="m-0 text-muted-foreground">Custom pages are off on this Nook. Its administrator turns them on in Admin → General.</p>
       ) : policy?.mode === 'listed' && policy.origins.length === 0 ? (
-        <p className="m-0 text-muted-foreground">No site is allowed yet. The administrator of this Orbit adds sites in Admin → General → Custom pages, for example <code>https://grafana.example.com</code>.</p>
+        <p className="m-0 text-muted-foreground">No site is allowed yet. The administrator of this Nook adds sites in Admin → General → Custom pages, for example <code>https://grafana.example.com</code>.</p>
       ) : policy?.mode === 'listed' ? (
         <p className="m-0 text-muted-foreground">Allowed origins: {policy.origins.map((origin, index) => <span key={origin}>{index ? ', ' : null}<code>{origin}</code></span>)}</p>
       ) : (
@@ -108,7 +108,7 @@ function CustomPageDialog({ workspaceId, page, onClose }: { workspaceId: string;
           <Field><FieldLabel htmlFor="custom-page-icon">Icon</FieldLabel><Input id="custom-page-icon" value={icon} maxLength={8} onChange={(event) => setIcon(event.target.value)} placeholder="🚀" /></Field>
         </div>
         <Field>
-          <FieldLabel htmlFor="custom-page-url">URL <RequiredMark /> <InfoTip text="An https URL that this Orbit allows. A path or query after the page's address in Orbit is added to it." /></FieldLabel>
+          <FieldLabel htmlFor="custom-page-url">URL <RequiredMark /> <InfoTip text="An https URL that this Nook allows. A path or query after the page's address in Nook is added to it." /></FieldLabel>
           <Input id="custom-page-url" type="url" value={url} maxLength={2048} onChange={(event) => setUrl(event.target.value)} placeholder="https://grafana.example.com/d/deploys" />
         </Field>
         <Field>

@@ -7,7 +7,7 @@ export type StepKey = 'verify' | 'receive' | 'send' | 'inbox'
 
 /**
  * `done`: every record found. `todo`: a record is not published yet. `problem`: a record has another value.
- * `unknown`: not checked yet, or the DNS did not answer. `blocked`: Orbit cannot say which record to publish.
+ * `unknown`: not checked yet, or the DNS did not answer. `blocked`: Nook cannot say which record to publish.
  */
 export type StepState = 'done' | 'todo' | 'problem' | 'unknown' | 'blocked'
 
@@ -61,11 +61,11 @@ export function setupSteps(domain: DomainForSetup): SetupStep[] {
   }
   const mx = of('mx')
   const dkim = of('dkim')
-  const send = step('send', 'Send mail', 'Needed to send mail that you write in Orbit. Orbit signs each message with this DKIM key, whichever send route delivers it: Orbit itself, an SMTP relay or a provider. Without the record, Orbit does not send mail from this domain. Skip this step if you write mail only in another mail service, or if the domain only receives mail.', dkim, false, dkim.length === 0 ? 'No DKIM key yet' : null)
+  const send = step('send', 'Send mail', 'Needed to send mail that you write in Nook. Nook signs each message with this DKIM key, whichever send route delivers it: Nook itself, an SMTP relay or a provider. Without the record, Nook does not send mail from this domain. Skip this step if you write mail only in another mail service, or if the domain only receives mail.', dkim, false, dkim.length === 0 ? 'No DKIM key yet' : null)
   return [
-    step('verify', 'Verify the domain', `Proves that ${domain.name} is yours. Orbit receives mail for it once this record is found.`, of('verify')),
+    step('verify', 'Verify the domain', `Proves that ${domain.name} is yours. Nook receives mail for it once this record is found.`, of('verify')),
     // without a provider, the MX record names this server, which is known only with a mail hostname
-    step('receive', 'Receive mail', `Sends mail for ${domain.name} to ${domain.provider ? domain.provider.name : 'this Orbit server'}.`, mx, false, mx.length === 0 ? 'Mail host name not set' : null),
+    step('receive', 'Receive mail', `Sends mail for ${domain.name} to ${domain.provider ? domain.provider.name : 'this Nook server'}.`, mx, false, mx.length === 0 ? 'Mail host name not set' : null),
     // during a rotation the old key still signs: the new record is something to do, not a problem
     domain.dkim_rotating && send.state !== 'done' ? { ...send, state: 'todo', summary: 'Publish the new key' } : send,
     step('inbox', 'Reach the inbox', 'Recommended. SPF and DMARC tell other mail servers to trust mail from this domain, so it does not go to spam.', of('spf', 'dmarc'), true),
@@ -99,7 +99,7 @@ export function zoneFile(domain: Pick<MailDomain, 'name' | 'records'>, ttl = 360
       : (record.txt_strings.length > 0 ? record.txt_strings : [record.value]).map(quoted).join(' ')
     return `${record.name.replace(/\.$/, '')}.\t${ttl}\tIN\t${record.type}\t${value}`
   })
-  return [`; Orbit mail records for ${domain.name}`, ...lines, ''].join('\n')
+  return [`; Nook mail records for ${domain.name}`, ...lines, ''].join('\n')
 }
 
 export interface DnsHost {

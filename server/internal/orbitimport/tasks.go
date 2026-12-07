@@ -30,7 +30,7 @@ const (
 	maxDepth = 50
 )
 
-// projectContext is the Orbit side of one imported project.
+// projectContext is the Nook side of one imported project.
 type projectContext struct {
 	projectID id.ID
 	// statuses is source status id → status id.
@@ -224,7 +224,7 @@ func teamspaceFailure(err error) error {
 	case errors.As(err, &conflict) || slices.ContainsFunc([]error{teamspaces.ErrForbidden, teamspaces.ErrNotEmpty,
 		teamspaces.ErrLastTeamspace, teamspaces.ErrProjectNotFound, teamspaces.ErrProjectTaken},
 		func(known error) bool { return errors.Is(err, known) }):
-		return taskimport.ItemFailure("Orbit refused the teamspace: " + err.Error() + ".")
+		return taskimport.ItemFailure("Nook refused the teamspace: " + err.Error() + ".")
 	}
 	return taskimport.TransientFailure("database error: " + err.Error())
 }
@@ -284,7 +284,7 @@ func (s *Service) ensureProjectStructure(ctx context.Context, r *run, it *item, 
 		switch status.Category {
 		case "started", "completed":
 			category = status.Category
-		// Orbit's Duplicate status is entered only through a duplicate relation.
+		// Nook's Duplicate status is entered only through a duplicate relation.
 		case "cancelled", "duplicate":
 			category = "cancelled"
 		}
@@ -713,7 +713,7 @@ func description(task *Task, body string, unmatchedAssignees []string, unmatched
 	if len(unmatchedAssignees) > 0 {
 		fields = append(fields, taskimport.FieldValue{Name: "Assignees", Value: strings.Join(unmatchedAssignees, ", ")})
 	}
-	return taskimport.WithSourceDetails(body, "Imported from Orbit", fields, nil)
+	return taskimport.WithSourceDetails(body, "Imported from Nook", fields, nil)
 }
 
 // fillTask imports the field values, files, comments, time entries and relations of one task. Each step skips
@@ -906,7 +906,7 @@ type newEntry struct {
 
 // importTimeEntries imports the task's time entries that no earlier import or attempt created. Each batch is
 // written with its links in one transaction, so a retry never logs an entry twice. Time of a person without an
-// account here is logged on the importer, with their name above the note; an entry Orbit cannot hold (bad minutes
+// account here is logged on the importer, with their name above the note; an entry Nook cannot hold (bad minutes
 // or day) is left out.
 func (s *Service) importTimeEntries(ctx context.Context, r *run, taskID id.ID, entries []TimeEntry) error {
 	var pending []newEntry
@@ -1032,7 +1032,7 @@ func readFile(r *run, path string, limit uint64) ([]byte, error) {
 	return data, nil
 }
 
-// linkTasks adds a blocks, related or duplicate relation between two imported tasks; one Orbit cannot hold (a
+// linkTasks adds a blocks, related or duplicate relation between two imported tasks; one Nook cannot hold (a
 // second relation between the same pair, a second duplicate) is left out.
 func (s *Service) linkTasks(ctx context.Context, r *run, source, target id.ID, kind string) error {
 	if source == target {

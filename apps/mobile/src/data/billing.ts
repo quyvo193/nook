@@ -12,7 +12,7 @@ export async function workspaceBilling(client: OrbitClient, workspaceId: string)
   return (await getBilling({ client, path: { workspace_id: workspaceId }, throwOnError: true })).data
 }
 
-/** Orbit Cloud: the caller's trial, which every workspace they create shares. */
+/** Nook Cloud: the caller's trial, which every workspace they create shares. */
 export const accountTrialKey = ['account-trial'] as const
 
 export async function accountTrial(client: OrbitClient): Promise<AccountTrial> {
@@ -127,7 +127,7 @@ export function renewal(billing: BillingView): string | null {
 
 /** The Billing card's explanation (its title's tooltip on the web). */
 export function billingDescription(billing: BillingView): string {
-  if (billing.exempt) return 'This workspace is included with Orbit and needs no plan.'
+  if (billing.exempt) return 'This workspace is included with Nook and needs no plan.'
   if (billing.trial_days > 0) {
     return `Each workspace has its own plan. Your account has one ${billing.trial_days}-day trial: it starts with your first workspace, and every workspace you create shares its end. Without an active plan after it, a workspace is read-only: everything stays readable and exportable.`
   }

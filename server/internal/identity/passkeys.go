@@ -1,8 +1,8 @@
 package identity
 
-// Adding passkeys in the account settings and signing in with one, in the browser and for the Orbit app.
+// Adding passkeys in the account settings and signing in with one, in the browser and for the Nook app.
 // go-webauthn's protocol package does the cryptographic part, and this file adds the checks that webauthn-rs
-// made in Orbit 0.5.1, in its order.
+// made in Nook 0.5.1, in its order.
 
 import (
 	"bytes"
@@ -123,7 +123,7 @@ type pendingPasskeyLogin struct {
 	} `json:"state"`
 }
 
-// AppSignIn is a passkey sign-in the Orbit app started, from start to exchange.
+// AppSignIn is a passkey sign-in the Nook app started, from start to exchange.
 type AppSignIn struct {
 	// S256 of the verifier the app keeps; the exchange must bring the verifier.
 	ClientChallenge string `json:"client_challenge"`
@@ -153,7 +153,7 @@ type storedPasskey struct {
 
 func unavailable() *httpx.Error {
 	return httpx.NewError(http.StatusConflict, "passkeys_unavailable", "Passkeys are not available",
-		"Passkeys need Orbit to be opened at a domain name, not an IP address.")
+		"Passkeys need Nook to be opened at a domain name, not an IP address.")
 }
 
 func invalidPasskey() *httpx.Error {
@@ -246,7 +246,7 @@ func (h *routes) startPasskeyRegistration(c *httpx.Ctx) error {
 		"excludeCredentials": exclude,
 		"extensions":         map[string]any{"credProps": true},
 		"pubKeyCredParams":   params,
-		"rp":                 map[string]any{"id": h.passkeys.rpID, "name": "Orbit"},
+		"rp":                 map[string]any{"id": h.passkeys.rpID, "name": "Nook"},
 		"timeout":            passkeyTimeout,
 		"user": map[string]any{"displayName": s.User.DisplayName, "id": b64(userHandle(s.User.ID)),
 			"name": s.User.Email},
@@ -670,7 +670,7 @@ func appUnprocessable(code, detail string) *httpx.Error {
 	return httpx.NewError(http.StatusUnprocessableEntity, code, "Invalid passkey sign-in", detail).WithInstance(appStart)
 }
 
-// startAppPasskeySignIn starts a passkey sign-in for the Orbit app. A passkey belongs to the server's web origin,
+// startAppPasskeySignIn starts a passkey sign-in for the Nook app. A passkey belongs to the server's web origin,
 // so the app opens the returned page in the system browser; the page ends at the app's redirect with a one-time
 // handoff code, which the app trades with its verifier at /api/v1/auth/providers/exchange.
 func (h *routes) startAppPasskeySignIn(c *httpx.Ctx) error {
@@ -727,7 +727,7 @@ func (h *routes) finishAppPasskeySignIn(c *httpx.Ctx) error {
 	var app pendingAppSignIn
 	if !taken.Decode(KindAppSignIn, &app) {
 		return httpx.NewError(http.StatusBadRequest, "invalid_app_sign_in", "Sign-in expired",
-			"This sign-in has expired or was already used. Go back to the Orbit app and start again.").WithInstance(instance)
+			"This sign-in has expired or was already used. Go back to the Nook app and start again.").WithInstance(instance)
 	}
 	handoff, err := h.pending.Insert(ctx, pendingPasskeyHandoff{Kind: KindPasskeyHandoff, Flow: app.Flow,
 		PasskeyID: stored.ID, UserID: stored.UserID, Passkey: stored.Passkey})

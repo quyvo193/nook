@@ -29,7 +29,7 @@ import (
 const (
 	idempotencyHeader = "Idempotency-Key"
 	maxKeyLen         = 255
-	// The size of the JSON body that the API accepts, and of a response that Orbit keeps.
+	// The size of the JSON body that the API accepts, and of a response that Nook keeps.
 	maxIdempotentBodyBytes = 2 * 1024 * 1024
 	// How long a key keeps its response.
 	keepMillis = 24 * 60 * 60 * 1000

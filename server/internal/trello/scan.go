@@ -18,7 +18,7 @@ import (
 // MaxBoards is the most boards one scan lists.
 const MaxBoards = 1_000
 
-// TreeBoard is TrelloImportBoard: a Trello board in the scan tree; importing it makes one Orbit project.
+// TreeBoard is TrelloImportBoard: a Trello board in the scan tree; importing it makes one Nook project.
 type TreeBoard struct {
 	// ID is what board_ids takes to import this board.
 	ID   string `json:"id"`

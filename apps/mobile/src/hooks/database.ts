@@ -64,7 +64,7 @@ export function useRememberRelatedPages() {
     )
 }
 
-/** A read-only workspace (Orbit Cloud billing) refuses every write; the billing line already says so. */
+/** A read-only workspace (Nook Cloud billing) refuses every write; the billing line already says so. */
 /** Whether a linked view's host page is locked: its lock freezes the linked views. `true` until known, and without a host. */
 export function useHostLocked(hostId: string): boolean {
   const { client, workspaceId } = useOrbit()

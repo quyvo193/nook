@@ -123,7 +123,7 @@ func (h *routes) serverMetadata(c *httpx.Ctx) error {
 func (h *routes) resourceMetadata(c *httpx.Ctx) error {
 	return c.OK(map[string]any{"resource": h.resource, "authorization_servers": []string{h.origin},
 		"scopes_supported": scopes, "bearer_methods_supported": []string{"header"},
-		"resource_name": "Orbit tasks, docs, chat and mail"})
+		"resource_name": "Nook tasks, docs, chat and mail"})
 }
 
 type registration struct {

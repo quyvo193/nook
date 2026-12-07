@@ -1,6 +1,6 @@
 package mail
 
-// Golden parity of the auth area (auth, sign and dkim on mail-auth 0.13). The goldens were made by Orbit 0.5.1
+// Golden parity of the auth area (auth, sign and dkim on mail-auth 0.13). The goldens were made by Nook 0.5.1
 // (tag v0.5.1): the Go output must equal them, so do not regenerate them from Go output. The inputs come from
 // testdata/auth/gen_cases.py.
 //

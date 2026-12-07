@@ -19,7 +19,7 @@ func TestSeedMailIsCompleteAndSafeToRunAgain(t *testing.T) {
 		ctx := context.Background()
 		developer := testdb.User(t, database, "test@example.com")
 		member := testdb.User(t, database, "member@example.com")
-		workspace := testdb.Workspace(t, database, developer, "Orbit")
+		workspace := testdb.Workspace(t, database, developer, "Nook")
 		now := timestamp.Now()
 		if _, err := database.Pool().ExecContext(ctx, "UPDATE users SET installation_admin = 1 WHERE id = $1",
 			developer.String()); err != nil {

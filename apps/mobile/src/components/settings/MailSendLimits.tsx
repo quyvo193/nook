@@ -45,7 +45,7 @@ function TierDefaultsCard() {
       title="Tier limits"
       description={
         cloud
-          ? 'Limits and the pause apply only to mail sent through a shared route: the instance default route or Direct. A workspace\'s own relay or email API has none. A new workspace starts on New. Orbit moves it to Standard after 14 days of sending without a pause, with under 2 % hard bounces and under 0.1 % complaints. Sending pauses when, over at least 100 recipients in 7 days, more than 5 % bounce hard or more than 0.3 % complain.'
+          ? 'Limits and the pause apply only to mail sent through a shared route: the instance default route or Direct. A workspace\'s own relay or email API has none. A new workspace starts on New. Nook moves it to Standard after 14 days of sending without a pause, with under 2 % hard bounces and under 0.1 % complaints. Sending pauses when, over at least 100 recipients in 7 days, more than 5 % bounce hard or more than 0.3 % complain.'
           : 'Limits and the pause apply only to mail sent through a shared route: the instance default route or Direct. A workspace\'s own relay or email API has none. A new workspace starts on Unlimited: it has no send limits. To limit a workspace, choose New, Standard or Custom under Sending by workspace. A workspace on New moves to Standard after 14 days of sending without a pause, with under 2 % hard bounces and under 0.1 % complaints. Sending pauses when, over at least 100 recipients in 7 days, more than 5 % bounce hard or more than 0.3 % complain.'
       }
     >
@@ -200,7 +200,7 @@ function LimitsForm({ policy, onClose }: { policy: MailSendPolicy; onClose: () =
       }
     >
       <View className="gap-2">
-        <LabelTip label="Tier" text="New and Standard use the tier limits above on this page. A workspace on Custom keeps its own numbers: Orbit does not promote it. Unlimited has no send limits." />
+        <LabelTip label="Tier" text="New and Standard use the tier limits above on this page. A workspace on Custom keeps its own numbers: Nook does not promote it. Unlimited has no send limits." />
         <Select label="Tier" value={tier} options={TIER_OPTIONS} onChange={setTier} />
       </View>
       {tier === 'custom' ? <LimitInputs texts={texts} onChange={setTexts} /> : null}

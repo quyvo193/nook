@@ -250,7 +250,7 @@ function RecipientChip({
         !valid
           ? 'Not a valid email address. Press Enter or click to fix it.'
           : suppressed
-            ? `${name ? `${address}. ` : ''}${suppressionText(suppressed)}. Orbit will skip it.`
+            ? `${name ? `${address}. ` : ''}${suppressionText(suppressed)}. Nook will skip it.`
             : name
               ? address
               : ''

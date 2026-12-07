@@ -160,7 +160,7 @@ export function usePasskeyLogin() {
 }
 
 /**
- * The browser step of the Orbit app's passkey sign-in (`/login/app`): the same ceremony, but the server signs nobody in
+ * The browser step of the Nook app's passkey sign-in (`/login/app`): the same ceremony, but the server signs nobody in
  * here. It answers with the app's redirect and a one-time handoff, which only the app that started can use.
  */
 export function useAppPasskeySignIn() {
@@ -180,7 +180,7 @@ export function useAppPasskeySignIn() {
 
 /**
  * Leaves for the provider's sign-in page. `connect` and `confirm` apply to the signed-in account; `return_to` is an
- * Orbit path that comes back with the handoff.
+ * Nook path that comes back with the handoff.
  */
 export function useStartProviderSignIn() {
   return useMutation({

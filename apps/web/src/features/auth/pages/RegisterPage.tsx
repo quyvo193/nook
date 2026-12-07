@@ -21,7 +21,7 @@ function RequestRegistration() {
   // OpenID Connect can create accounts also when registration is closed (Admin → Sign-in providers).
   const providers = options.data?.provider_registration_open ? options.data.providers : options.data?.oidc_provision ? ['oidc' as const] : []
   if (options.data && !options.data.registration_open && providers.length === 0) {
-    return <AuthMessage title="Registration is closed" detail="This Orbit does not accept new accounts. Ask an administrator for an invitation." />
+    return <AuthMessage title="Registration is closed" detail="This Nook does not accept new accounts. Ask an administrator for an invitation." />
   }
   if (options.data && !options.data.registration_open) {
     return (

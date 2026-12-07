@@ -6,7 +6,7 @@ import (
 	"github.com/coollabsio/orbit/server/internal/platform/id"
 )
 
-// Hooks of the Notion, Obsidian and Orbit imports (D9a).
+// Hooks of the Notion, Obsidian and Nook imports (D9a).
 
 // ImportRunEnded ends an import run: each importer's job handler calls it after every run, with the
 // ImportSource key ("notion", "obsidian", "asana", "linear", "trello") and the import's id. It tells the user

@@ -25,7 +25,7 @@ const (
 	CloseBadMessage = 4400
 	// CloseSession: the session ended (logout, revocation, expiry, suspension): sign in again.
 	CloseSession = 4401
-	// CloseReadOnly: the workspace became read-only (Orbit Cloud, no subscription).
+	// CloseReadOnly: the workspace became read-only (Nook Cloud, no subscription).
 	CloseReadOnly = 4402
 	// CloseForbidden: no access any more.
 	CloseForbidden = 4403

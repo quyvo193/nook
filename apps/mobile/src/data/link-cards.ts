@@ -49,7 +49,7 @@ export function linkTaskIds(body: string, keys: readonly string[], origin: strin
 
 export type OrbitLinkTarget = { kind: 'task' | 'page' | 'view'; id: string }
 
-/** The Orbit task (by id or identifier), page or saved view a URL of this server names; `null` for any other URL. */
+/** The Nook task (by id or identifier), page or saved view a URL of this server names; `null` for any other URL. */
 export function orbitLinkTarget(url: string, origin: string): OrbitLinkTarget | null {
   let parsed: URL
   try {

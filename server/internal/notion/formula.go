@@ -7,14 +7,14 @@ import (
 	"github.com/coollabsio/orbit/server/internal/platform/id"
 )
 
-// Notion formulas as live Orbit formulas (spec P2/P3 15.10). Notion's API returns a formula's
+// Notion formulas as live Nook formulas (spec P2/P3 15.10). Notion's API returns a formula's
 // expression with each property as `{{notion:block_property:<property id>:…}}` (older responses use
-// `prop("Name")`). An expression that parses and type checks with the Orbit parser stays a live formula; any
+// `prop("Name")`). An expression that parses and type checks with the Nook parser stays a live formula; any
 // other keeps the static values of its result type.
 
 const formulaTokenStart = "{{notion:block_property:"
 
-// KeepLive turns each planned formula property of plan whose expression Orbit can run into a formula.
+// KeepLive turns each planned formula property of plan whose expression Nook can run into a formula.
 func KeepLive(database id.ID, source *Source, plan *DatabasePlan) {
 	properties := make([]databases.Property, len(plan.Properties))
 	for position, planned := range plan.Properties {
@@ -79,7 +79,7 @@ func KeepLive(database id.ID, source *Source, plan *DatabasePlan) {
 	}
 }
 
-// orbitExpression is the expression with each Notion property token as `prop("<Orbit property id>")`; false for
+// orbitExpression is the expression with each Notion property token as `prop("<Nook property id>")`; false for
 // a token that does not close.
 func orbitExpression(database id.ID, expression string) (string, bool) {
 	var out strings.Builder

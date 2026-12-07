@@ -7,7 +7,7 @@ import (
 	"golang.org/x/net/idna"
 )
 
-// MaxAddressLen is the longest address Orbit accepts (RFC 5321 path limit minus the angle brackets).
+// MaxAddressLen is the longest address Nook accepts (RFC 5321 path limit minus the angle brackets).
 const MaxAddressLen = 254
 
 const (
@@ -24,7 +24,7 @@ type Address struct {
 
 func (a Address) String() string { return a.Local + "@" + a.Domain }
 
-// AddressError values; their texts are the error texts of Orbit 0.5.1.
+// AddressError values; their texts are the error texts of Nook 0.5.1.
 var (
 	ErrAddressEmpty         = errors.New("the address is empty")
 	ErrAddressTooLong       = errors.New("the address is too long")
@@ -37,7 +37,7 @@ var (
 )
 
 // NormalizeAddress normalizes `local@domain`: lowercase, IDNA A-label domain, no trailing dot. Source routes,
-// quoted local parts and `%`/`!` routing are refused, so no address can make Orbit relay.
+// quoted local parts and `%`/`!` routing are refused, so no address can make Nook relay.
 func NormalizeAddress(input string) (Address, error) {
 	switch {
 	case input == "":
@@ -78,7 +78,7 @@ func BaseLocal(local string) string {
 	return local
 }
 
-// idnaProfile is UTS #46 processing as `idna::domain_to_ascii` of Orbit 0.5.1 does it: non-transitional, any ASCII
+// idnaProfile is UTS #46 processing as `idna::domain_to_ascii` of Nook 0.5.1 does it: non-transitional, any ASCII
 // allowed (the host-name rules are checked by NormalizeDomain), hyphens anywhere, no DNS length check.
 var idnaProfile = idna.New(idna.MapForLookup(), idna.StrictDomainName(false), idna.CheckHyphens(false),
 	idna.Transitional(false), idna.BidiRule())

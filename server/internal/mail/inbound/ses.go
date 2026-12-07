@@ -16,7 +16,7 @@ import (
 )
 
 // Amazon SES receiving: a receipt rule stores the message in S3 and publishes a notification to an
-// SNS topic with an HTTPS subscription to Orbit. Orbit verifies the SNS signature with the
+// SNS topic with an HTTPS subscription to Nook. Nook verifies the SNS signature with the
 // certificate at SigningCertURL (which must be an SNS host), confirms the subscription, and reads
 // the S3 object.
 // https://docs.aws.amazon.com/sns/latest/dg/sns-verify-signature-of-message-verify-message-signature.html

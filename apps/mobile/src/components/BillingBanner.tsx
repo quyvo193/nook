@@ -9,7 +9,7 @@ import { useTheme } from '../theme'
 import { Icon, Text } from '../ui'
 
 /**
- * The web's `ReadOnlyBanner` (Orbit Cloud): the trial's days left, or the read-only line, above the dock on every tab.
+ * The web's `ReadOnlyBanner` (Nook Cloud): the trial's days left, or the read-only line, above the dock on every tab.
  * Information only: store rules forbid steering to purchases outside the app, so it has no link and names no plan or price.
  */
 export function BillingBanner() {

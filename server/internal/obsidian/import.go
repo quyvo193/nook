@@ -2,7 +2,7 @@ package obsidian
 
 // A member uploads a zip of a vault, an obsidian.scan job checks it and lists its folders and
 // notes as a page tree, the member picks everything or some of it plus a destination, and an obsidian.import job
-// creates the Orbit pages.
+// creates the Nook pages.
 //
 // State machine (obsidian_imports.status): scanning → ready → queued → importing → completed; any active state can
 // become failed or cancelled, and a ready import that is not started within 24 hours becomes expired. The archive

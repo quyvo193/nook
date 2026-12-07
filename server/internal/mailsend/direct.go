@@ -1,6 +1,6 @@
 package mailsend
 
-// Direct delivery: Orbit delivers to each recipient domain's MX hosts on port 25, with STARTTLS when offered.
+// Direct delivery: Nook delivers to each recipient domain's MX hosts on port 25, with STARTTLS when offered.
 
 import (
 	"context"

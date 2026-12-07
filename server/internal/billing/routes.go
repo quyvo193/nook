@@ -17,7 +17,7 @@ import (
 )
 
 // Billing routes: the workspace's plan, Stripe Checkout and Billing Portal redirects (owner
-// only), and the Stripe webhook. Mounted only in Orbit Cloud, so they answer 404 elsewhere.
+// only), and the Stripe webhook. Mounted only in Nook Cloud, so they answer 404 elsewhere.
 
 const webhookPath = "/api/v1/billing/stripe/webhook"
 
@@ -310,7 +310,7 @@ func (h *routes) audit(c *httpx.Ctx, workspaceID, actorID id.ID, action string, 
 }
 
 // refuseDuplicateCheckout asks Stripe, not the stored state, so a subscription whose webhook has not arrived yet
-// also counts: a live one refuses the checkout (and queues the sync Orbit missed), and open Checkout Sessions
+// also counts: a live one refuses the checkout (and queues the sync Nook missed), and open Checkout Sessions
 // expire, so a second tab cannot subscribe the workspace twice.
 func (h *routes) refuseDuplicateCheckout(c *httpx.Ctx, workspaceID id.ID, customerID, instance string) error {
 	ctx, stripe := c.Context(), h.billing.stripe

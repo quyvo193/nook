@@ -101,8 +101,8 @@ test('the Email form keeps the saved password when the field is empty and trims 
     from_address: 'orbit@example.com',
     from_name: null,
   })
-  const saved = smtpDraft({ host: 'h', port: 25, security: 'none', username: 'u', password_set: true, from_address: 'a@b.c', from_name: 'Orbit' })
-  expect(smtpBody({ ...saved, password: 'secret' })).toMatchObject({ username: 'u', password: 'secret', from_name: 'Orbit', port: 25 })
+  const saved = smtpDraft({ host: 'h', port: 25, security: 'none', username: 'u', password_set: true, from_address: 'a@b.c', from_name: 'Nook' })
+  expect(smtpBody({ ...saved, password: 'secret' })).toMatchObject({ username: 'u', password: 'secret', from_name: 'Nook', port: 25 })
 })
 
 test('limits: empty or 0 is no limit, storage is in GB, anything else is refused', () => {
@@ -154,14 +154,14 @@ test('job limits: the form, its defaults, and what it saves', () => {
   expect(jobLimitsBody(kinds, { 'notion.import': { concurrency: ' ', workspace_concurrency: '3' } })).toEqual({ kinds: [{ kind: 'notion.import', concurrency: null, workspace_concurrency: 3 }] })
 })
 
-test('Orbit Cloud without a mail server turns off the actions that email the person, and says why', () => {
+test('Nook Cloud without a mail server turns off the actions that email the person, and says why', () => {
   const actions = adminActions(user({ two_factor: true }), root)
   const blocked = (options: { billing_enabled: boolean; email_enabled: boolean } | undefined) => actions.map((action) => [action, adminActionBlocked(action, options)])
   expect(blocked({ billing_enabled: true, email_enabled: false })).toEqual([
-    ['change-email', 'Needs a mail server on Orbit Cloud'],
+    ['change-email', 'Needs a mail server on Nook Cloud'],
     ['make-admin', null],
-    ['recovery-link', 'Needs a mail server on Orbit Cloud'],
-    ['reset-two-factor', 'Needs a mail server on Orbit Cloud'],
+    ['recovery-link', 'Needs a mail server on Nook Cloud'],
+    ['reset-two-factor', 'Needs a mail server on Nook Cloud'],
     ['suspend', null],
   ])
   expect(blocked({ billing_enabled: true, email_enabled: true }).filter(([, reason]) => reason !== null)).toEqual([])

@@ -111,11 +111,11 @@ type bucketView struct {
 	S3 *s3View `json:"s3"`
 	// The bucket was removed: its files move back to the installation's storage, then it disappears.
 	Removing bool `json:"removing"`
-	// Orbit has not counted the files to move since the bucket was saved or removed yet.
+	// Nook has not counted the files to move since the bucket was saved or removed yet.
 	Checking bool `json:"checking"`
 	// The workspace's files still waiting to move into the bucket (or back out of it).
 	FilesToMove uint64 `json:"files_to_move"`
-	// Why moving files stopped last time. Orbit retries every ten minutes.
+	// Why moving files stopped last time. Nook retries every ten minutes.
 	MoveError *string `json:"move_error"`
 }
 
@@ -332,7 +332,7 @@ func storageUnreachable(err error) error {
 		summary = s3Error.Summary()
 	}
 	return httpx.NewError(http.StatusBadGateway, "storage_unreachable", "Storage unreachable",
-		fmt.Sprintf("Orbit could not use the bucket: %s", summary))
+		fmt.Sprintf("Nook could not use the bucket: %s", summary))
 }
 
 // scope is the signed-in user (401) and the workspace of the path (404).

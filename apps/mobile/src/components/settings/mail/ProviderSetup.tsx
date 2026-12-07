@@ -35,7 +35,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
 
 /**
  * What to set up at the provider: the webhook URL, the steps and (Cloudflare) the Email Worker. `generated` holds the
- * secrets Orbit made, which only the create answer has. With `provider`: **Also send through this provider**.
+ * secrets Nook made, which only the create answer has. With `provider`: **Also send through this provider**.
  */
 export function ProviderSetup({ setup, generated, provider, scope }: { setup: MailProviderSetup; generated?: Record<string, string> | null; provider?: MailProviderView; scope?: ProviderScope }) {
   const { colors } = useTheme()
@@ -46,7 +46,7 @@ export function ProviderSetup({ setup, generated, provider, scope }: { setup: Ma
         <View accessibilityRole="alert" className="gap-1 rounded-lg border border-border bg-card p-3">
           <View className="flex-row items-center gap-1.5">
             <Icon name="danger" size={16} color={colors.foreground} />
-            <Text className="min-w-0 flex-1 font-noto-medium text-[13px] text-foreground">Copy these now. Orbit does not show them again.</Text>
+            <Text className="min-w-0 flex-1 font-noto-medium text-[13px] text-foreground">Copy these now. Nook does not show them again.</Text>
           </View>
           <Text className="text-[12px] leading-[17px] text-muted-foreground">If you lose them, remove the provider and add it again.</Text>
         </View>
@@ -95,7 +95,7 @@ function ProviderSendRoute({ provider, scope }: { provider: MailProviderView; sc
       <LabelTip
         label={route ? `Also sends mail through the route ${route.name}` : 'Send mail too'}
         className="font-noto-medium text-[13px] text-foreground"
-        text="A send route with the same account, so your domains can send through this provider. Orbit asks only for what the provider does not have yet."
+        text="A send route with the same account, so your domains can send through this provider. Nook asks only for what the provider does not have yet."
       />
       {route ? null : (
         <View className="flex-row">

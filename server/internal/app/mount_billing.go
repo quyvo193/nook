@@ -8,7 +8,7 @@ import (
 	"github.com/coollabsio/orbit/server/internal/instance"
 )
 
-// Orbit Cloud billing (D1): the routes, the read-only guard, the hooks and the Stripe jobs. A self-hosted server
+// Nook Cloud billing (D1): the routes, the read-only guard, the hooks and the Stripe jobs. A self-hosted server
 // (no ORBIT_CLOUD) mounts none of it.
 func init() {
 	register(func(m *Mount) error {
@@ -31,7 +31,7 @@ func init() {
 				return err
 			}
 			if settings.SMTP == nil {
-				slog.Warn("Orbit Cloud has no mail server: email change, invitations by email, password reset and " +
+				slog.Warn("Nook Cloud has no mail server: email change, invitations by email, password reset and " +
 					"sign-up do not work until one is saved in Admin → System email")
 			}
 			return nil

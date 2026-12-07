@@ -46,10 +46,10 @@ test('a bounce reason in plain words for each kind', () => {
   )
   expect(bounceReason('gave_up', null)).toBe('Gave up after 5 days')
   expect(bounceReason('route', 'Route error: 401')).toBe('The sending route has a problem')
-  expect(bounceReason('unreadable', null)).toBe('Orbit could not read the sent message')
-  // Orbit refused it itself: its own text is the reason
+  expect(bounceReason('unreadable', null)).toBe('Nook could not read the sent message')
+  // Nook refused it itself: its own text is the reason
   expect(bounceReason('rejected', '  5.3.4 The message is larger than the route allows  ')).toBe('5.3.4 The message is larger than the route allows')
-  expect(bounceReason('rejected', null)).toBe('Orbit refused to send it')
+  expect(bounceReason('rejected', null)).toBe('Nook refused to send it')
   expect(bounceReason(null, null)).toBe('The message was not delivered')
 })
 

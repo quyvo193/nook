@@ -103,7 +103,7 @@ test('a URL in angle brackets stays text in code and after a backslash; an image
   expect(view.getByRole('img').getAttribute('src')).toBe(`${window.location.origin}/i.png`)
 })
 
-test('an image of another server loads through Orbit, not from that server', () => {
+test('an image of another server loads through Nook, not from that server', () => {
   const view = preview('![chart](https://z.com/a.png) <img src="https://z.com/b.png?x=1&y=2" alt="pic">')
 
   expect(Array.from(view.container.querySelectorAll('img')).map((image) => [image.getAttribute('alt'), image.getAttribute('src')])).toEqual([

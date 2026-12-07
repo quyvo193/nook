@@ -308,7 +308,7 @@ type MailAttachmentInfo struct {
 }
 
 // mail is the mail store for scope, after the checks of the web app's mail routes: a personal token, and mail
-// on for this Orbit server.
+// on for this Nook server.
 func (a *Authorized) mail(ctx context.Context, scope apitokens.Scope) (*mailstore.Store, error) {
 	if err := a.content(scope); err != nil {
 		return nil, err

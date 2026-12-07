@@ -29,7 +29,7 @@ import (
 )
 
 // TestGenerateCorpus rewrites testdata/events/cases.json and the test certificates (the keys are
-// kept, so certificates stay the same). The cases.golden.json file stays as Orbit 0.5.1 made it.
+// kept, so certificates stay the same). The cases.golden.json file stays as Nook 0.5.1 made it.
 func TestGenerateCorpus(t *testing.T) {
 	if os.Getenv("ORBIT_EVENTS_GEN") == "" {
 		t.Skip("set ORBIT_EVENTS_GEN=1 to rewrite the corpus inputs")
@@ -1051,7 +1051,7 @@ func (g *corpus) mailgunEvents() {
 		add(fmt.Sprintf("status_%02d", i), body(evNow, key, failed("delivery-status", st)))
 	}
 	for i, uv := range []string{`{"orbit":12345678901234567890}`, `{"orbit":-12}`, `{"orbit":1.25}`, `{"orbit":" x "}`, `{"orbit":""}`,
-		`{"orbit":null}`, `{"orbit":{}}`, `{"Orbit":"x"}`, `"orbit"`, `null`, `{"orbit":1e-7}`, `{"orbit":123456789012345680000}`} {
+		`{"orbit":null}`, `{"orbit":{}}`, `{"Nook":"x"}`, `"orbit"`, `null`, `{"orbit":1e-7}`, `{"orbit":123456789012345680000}`} {
 		add(fmt.Sprintf("user_variables_%02d", i), body(evNow, key, failed("user-variables", uv)))
 	}
 	for i, ts := range []string{`1793091170`, `"1793091170.5"`, `-1`, `0`, `1e10`, `null`, `1793091170.9999999`, `179309117.05923693`} {

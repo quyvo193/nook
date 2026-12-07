@@ -12,7 +12,7 @@ import { useSignedIn } from '../session-context'
 import { Button, Input } from '../ui'
 
 /**
- * The web's onboarding workspace step and the switcher's "Create workspace" form: a name, the trial note on Orbit
+ * The web's onboarding workspace step and the switcher's "Create workspace" form: a name, the trial note on Nook
  * Cloud, then Create workspace. Any account may try; the server refuses one over the admin's owned-workspace limit,
  * and its message shows under the field. It renders without a workspace too (`NoWorkspace`), so it reads the session,
  * not `useOrbit()`. A failure keeps the name for a retry.

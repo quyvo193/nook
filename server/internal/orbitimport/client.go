@@ -1,6 +1,6 @@
 package orbitimport
 
-// HTTP client for the public API of another Orbit instance (/api/public/v1), used with an
+// HTTP client for the public API of another Nook instance (/api/public/v1), used with an
 // export API token. The token goes only to the origin the member typed: the URL must be https (or http to a
 // loopback address under the development flag), without credentials, and not a local address (an IP literal is
 // checked here, a host name when it is dialed, see files.PublicDialer); redirects are not followed.
@@ -78,11 +78,11 @@ func clientError(kind clientErrorKind) *ClientError {
 }
 
 func unreachable(detail string) *ClientError {
-	return &ClientError{kind: clientUnreachable, message: "the other Orbit instance could not be reached: " + detail}
+	return &ClientError{kind: clientUnreachable, message: "the other Nook instance could not be reached: " + detail}
 }
 
 func decodeError(detail string) *ClientError {
-	return &ClientError{kind: clientDecode, message: "the answer of the other Orbit instance could not be read: " + detail}
+	return &ClientError{kind: clientDecode, message: "the answer of the other Nook instance could not be read: " + detail}
 }
 
 func tooLargeError(limit uint64) *ClientError {
@@ -224,7 +224,7 @@ func validMode(mode workspaceexport.ExportMode) bool {
 	return mode == workspaceexport.ModeFull || mode == workspaceexport.ModePersonal
 }
 
-// ParseOrigin is parse_origin: the origin of another Orbit instance, checked as OrbitClient requires. The path,
+// ParseOrigin is parse_origin: the origin of another Nook instance, checked as OrbitClient requires. The path,
 // query and fragment of what the member typed are dropped. The result ends with "/".
 func ParseOrigin(raw string, allowLocal bool) (string, error) {
 	raw = taskimport.TrimSpace(raw)
@@ -319,7 +319,7 @@ func NewOrbitClient(origin, token string, allowLocal bool, version string) (*Orb
 		},
 	}
 	return &OrbitClient{http: client, origin: origin, authorization: "Bearer " + token,
-		userAgent: "Orbit/" + version + " (import)"}, nil
+		userAgent: "Nook/" + version + " (import)"}, nil
 }
 
 func asciiGraphic(value string) bool {
@@ -501,7 +501,7 @@ func (c *OrbitClient) problem(response *http.Response) error {
 		message = firstChars(body.Detail, 300)
 	}
 	return &ClientError{kind: clientAPI,
-		message: fmt.Sprintf("the other Orbit instance answered %d: %s", status, message)}
+		message: fmt.Sprintf("the other Nook instance answered %d: %s", status, message)}
 }
 
 // statusText is http::StatusCode's Display: "503 Service Unavailable".

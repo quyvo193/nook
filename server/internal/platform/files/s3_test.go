@@ -124,7 +124,7 @@ func TestConfigsOverlapOnOneBucketWithNestedPrefixes(t *testing.T) {
 func TestRejectsEndpointsWithAPathAndInvalidBuckets(t *testing.T) {
 	for _, test := range []struct{ endpoint, bucket, want string }{
 		{"https://s3.example.com/bucket", "orbit", "invalid object storage settings: endpoint must be an http(s) URL without a path"},
-		{"https://s3.example.com", "Orbit Files", "invalid object storage settings: bucket must use lowercase letters, digits, '-' and '.'"},
+		{"https://s3.example.com", "Nook Files", "invalid object storage settings: bucket must use lowercase letters, digits, '-' and '.'"},
 		{"s3.example.com", "orbit", "invalid object storage settings: endpoint must be a URL"},
 		{"https://s3.example.com?x=1", "orbit", "invalid object storage settings: endpoint must be an http(s) URL without a path"},
 	} {

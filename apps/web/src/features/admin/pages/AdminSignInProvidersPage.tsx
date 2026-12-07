@@ -21,7 +21,7 @@ import { writeClipboard } from '@/lib/clipboard'
 const PROVIDERS: { provider: Provider; title: string; variable: string; description: string }[] = [
   { provider: 'google', title: 'Google', variable: 'ORBIT_GOOGLE_*', description: 'Create a client of type "Web application" in Google Cloud Console (APIs & Services → Credentials) and add the callback URL as an authorized redirect URI.' },
   { provider: 'github', title: 'GitHub', variable: 'ORBIT_GITHUB_*', description: 'Register an app in GitHub (Settings → Developer settings → OAuth Apps) with the callback URL as its authorization callback URL.' },
-  { provider: 'oidc', title: 'OpenID Connect', variable: 'ORBIT_OIDC_*', description: 'Sign in with your own identity provider (Authentik, Keycloak, Authelia, Zitadel, Pocket ID…). Register Orbit as a confidential client with the callback URL as its redirect URI, and the scopes openid, email and profile.' },
+  { provider: 'oidc', title: 'OpenID Connect', variable: 'ORBIT_OIDC_*', description: 'Sign in with your own identity provider (Authentik, Keycloak, Authelia, Zitadel, Pocket ID…). Register Nook as a confidential client with the callback URL as its redirect URI, and the scopes openid, email and profile.' },
 ]
 
 function problemText(error: unknown, fallback: string) {
@@ -33,7 +33,7 @@ function callbackUrlOf(provider: Provider, saved: SignInProviderView | null) {
   return saved?.callback_url ?? `${window.location.origin}/api/v1/auth/providers/${provider}/callback`
 }
 
-/** "Continue with Google / GitHub / SSO" on the sign-in page: the client each provider issued to this Orbit. */
+/** "Continue with Google / GitHub / SSO" on the sign-in page: the client each provider issued to this Nook. */
 export function AdminSignInProvidersPage() {
   const settings = useInstanceSettings()
   if (settings.isPending) return <SettingsCard title="Sign-in providers"><p><LoadingText>Loading settings…</LoadingText></p></SettingsCard>
@@ -95,7 +95,7 @@ function ProviderCard({ provider, title, description, saved, lockedBy, children 
           <CallbackUrlField id={`${id}-callback`} url={callbackUrlOf(provider, saved)} />
           {oidc ? (
             <Field className="min-[900px]:col-span-2">
-              <FieldLabel htmlFor={`${id}-issuer`}>Issuer <RequiredMark /> <InfoTip text="The issuer URL of the provider, for example https://auth.example.com/application/o/orbit/. Orbit reads {issuer}/.well-known/openid-configuration. If you change it later, people connect their accounts again." /></FieldLabel>
+              <FieldLabel htmlFor={`${id}-issuer`}>Issuer <RequiredMark /> <InfoTip text="The issuer URL of the provider, for example https://auth.example.com/application/o/orbit/. Nook reads {issuer}/.well-known/openid-configuration. If you change it later, people connect their accounts again." /></FieldLabel>
               <Input id={`${id}-issuer`} type="url" required autoComplete="off" spellCheck={false} className="font-mono" disabled={locked} value={issuer} onChange={(event) => setIssuer(event.target.value)} />
             </Field>
           ) : null}
@@ -132,7 +132,7 @@ function ProvisionSwitch({ on, locked }: { on: boolean; locked: boolean }) {
   return (
     <Field className="min-[900px]:col-span-2">
       <div className="flex items-center justify-between gap-3">
-        <FieldLabel htmlFor={id}>Create accounts at first sign-in <InfoTip text="On: anyone who can sign in at your identity provider gets an Orbit account at their first sign-in, also when open registration is off. Email sign-up does not change. Off: a first sign-in creates an account only when registration is open." /></FieldLabel>
+        <FieldLabel htmlFor={id}>Create accounts at first sign-in <InfoTip text="On: anyone who can sign in at your identity provider gets an Nook account at their first sign-in, also when open registration is off. Email sign-up does not change. Off: a first sign-in creates an account only when registration is open." /></FieldLabel>
         <Switch
           id={id}
           checked={on}

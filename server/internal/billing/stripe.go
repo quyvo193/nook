@@ -72,7 +72,7 @@ func NewStripeClient(cfg config.BillingConfig) *StripeClient {
 		secretKey: string(cfg.SecretKey)}
 }
 
-// Subscription is a subscription as GET /v1/subscriptions/{id} returns it, reduced to what Orbit stores.
+// Subscription is a subscription as GET /v1/subscriptions/{id} returns it, reduced to what Nook stores.
 type Subscription struct {
 	ID                string            `json:"id"`
 	Customer          string            `json:"customer"`

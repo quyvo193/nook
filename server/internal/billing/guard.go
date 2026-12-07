@@ -19,7 +19,7 @@ import (
 	"github.com/coollabsio/orbit/server/internal/session"
 )
 
-// The read-only guard: in Orbit Cloud, a member's write to /api/v1/workspaces/{id}[/…] of a
+// The read-only guard: in Nook Cloud, a member's write to /api/v1/workspaces/{id}[/…] of a
 // workspace without a subscription that grants access answers 402 workspace_read_only. Reads stay open, and so
 // do the writes in allowedWrites. Co-editing sockets open read-only instead (CollabReadOnly). During the trial, a
 // member's create in limitedCreates answers 402 trial_limit_reached once the workspace holds the limit; tasks
@@ -156,7 +156,7 @@ func CollabReadOnly(r *http.Request) bool {
 	return readOnly
 }
 
-// Guard is the guard middleware (guard::layer). Orbit Cloud only: a self-hosted router never has it.
+// Guard is the guard middleware (guard::layer). Nook Cloud only: a self-hosted router never has it.
 func (b *Billing) Guard(auth *session.Authenticator) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

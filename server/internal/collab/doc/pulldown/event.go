@@ -1,4 +1,4 @@
-// Package pulldown is a port of the parts of pulldown-cmark 0.13.6 that Orbit's markdown import
+// Package pulldown is a port of the parts of pulldown-cmark 0.13.6 that Nook's markdown import
 // uses: CommonMark with tables, strikethrough, task lists, wikilinks and YAML metadata blocks,
 // read as the same event stream with the same byte ranges as `Parser::into_offset_iter`.
 package pulldown

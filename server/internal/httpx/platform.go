@@ -58,7 +58,7 @@ type platform struct {
 	secureRequired bool
 }
 
-// Platform wraps next with Orbit's request identity, proxy, origin, contract, rate limit, size and time limits, and
+// Platform wraps next with Nook's request identity, proxy, origin, contract, rate limit, size and time limits, and
 // response policy: every response gets x-request-id and the security headers, and a 500 always has the generic
 // internal problem body. next finds the request's RequestInfo with InfoOf.
 func Platform(opts PlatformOptions, next http.Handler) http.Handler {

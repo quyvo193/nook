@@ -1071,7 +1071,7 @@ export function useRotateDkim() {
   })
 }
 
-/** Puts an address on the suppression list by hand: Orbit no longer sends to it. */
+/** Puts an address on the suppression list by hand: Nook no longer sends to it. */
 export function useAddSuppression() {
   const queryClient = useQueryClient()
   const workspaceId = useWorkspaceId()

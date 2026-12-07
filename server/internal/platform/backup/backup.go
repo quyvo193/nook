@@ -1,5 +1,5 @@
-// Package backup makes, lists, verifies and restores Orbit backups in one on-disk and S3 format, which backups
-// written by older servers (Orbit 0.5.1 and earlier) also use, so they still restore: a snapshot directory
+// Package backup makes, lists, verifies and restores Nook backups in one on-disk and S3 format, which backups
+// written by older servers (Nook 0.5.1 and earlier) also use, so they still restore: a snapshot directory
 // with manifest.json, the database (an SQLite file, or zstd-compressed COPY files of Postgres) and the attachment
 // files, every file encrypted with the backup's own key when the server has an app key (crypto.go).
 package backup

@@ -11,7 +11,7 @@ import { useAddSuppression, useRemoveSuppression, useSuppressions } from '../../
 import { useOrbit } from '../../../../orbit-context'
 import { Button, EmptyState, Input, Text } from '../../../../ui'
 
-/** The web's Settings → Mail → Suppressions: addresses Orbit no longer sends to, with search, **Add** and **Remove**. */
+/** The web's Settings → Mail → Suppressions: addresses Nook no longer sends to, with search, **Add** and **Remove**. */
 export default function MailSuppressionsScreen() {
   const queryClient = useQueryClient()
   const { workspaceId } = useOrbit()
@@ -42,7 +42,7 @@ function Suppressions() {
   const removeRow = (row: MailSuppression) =>
     setConfirm({
       title: `Send to ${row.address} again?`,
-      description: 'Orbit sends to it again. If it bounces or complains again, it comes back on the list.',
+      description: 'Nook sends to it again. If it bounces or complains again, it comes back on the list.',
       confirmLabel: 'Remove',
       onConfirm: () => {
         setNotice(undefined)
@@ -70,7 +70,7 @@ function Suppressions() {
   return (
     <SettingsCard
       title="Suppressions"
-      description="Addresses that bounced hard, marked your mail as spam or that you added. Orbit does not send to them, so your domains keep a good reputation. Remove an address only when you know it works again."
+      description="Addresses that bounced hard, marked your mail as spam or that you added. Nook does not send to them, so your domains keep a good reputation. Remove an address only when you know it works again."
       flush
     >
       <SettingsRow first>

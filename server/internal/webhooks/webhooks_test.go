@@ -56,7 +56,7 @@ func newFixture(t *testing.T, database *db.Database, development bool) *fixture 
 	tasks.Register(router, auth, tasks.NewStore(database))
 	webhooks.Register(router, webhooks.NewHandlers(database, auth, appKey, development))
 	ownerID := testdb.User(t, database, "owner@example.com")
-	workspaceID := testdb.Workspace(t, database, ownerID, "Orbit")
+	workspaceID := testdb.Workspace(t, database, ownerID, "Nook")
 	f := &fixture{t: t, database: database, router: router, token: testdb.Session(t, database, ownerID),
 		ownerID: ownerID, workspaceID: workspaceID.String()}
 	f.projectID, f.statusID = f.createProject("GEN")

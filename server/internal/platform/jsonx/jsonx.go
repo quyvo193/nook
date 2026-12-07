@@ -1,4 +1,4 @@
-// Package jsonx encodes JSON in the format that Orbit 0.5.1 wrote, so stored JSON text and response bodies keep the
+// Package jsonx encodes JSON in the format that Nook 0.5.1 wrote, so stored JSON text and response bodies keep the
 // same bytes.
 package jsonx
 

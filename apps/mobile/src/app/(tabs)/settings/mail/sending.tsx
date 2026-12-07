@@ -16,7 +16,7 @@ export default function MailSendingScreen() {
     <SettingsShell title="Settings" nav={WORKSPACE_NAV} onRefresh={mailEnabled && canManage ? () => policy.refetch() : undefined}>
       {!mailEnabled ? (
         <SettingsCard title="Sending">
-          <Note>Mail is off on this Orbit server.</Note>
+          <Note>Mail is off on this Nook server.</Note>
         </SettingsCard>
       ) : !canManage ? (
         <SettingsCard title="Sending">
@@ -52,8 +52,8 @@ function SendLimitsCard() {
       title="Limits"
       description={
         cloud
-          ? 'Limits apply only to mail sent through a shared route: the server’s default route or Direct. Your own relay or email API has no Orbit limits. Recipients are counted, not messages.'
-          : 'Limits apply only to mail sent through a shared route: the server’s default route or Direct. Your own relay or email API has no Orbit limits. A workspace has no limits until your server admin sets them.'
+          ? 'Limits apply only to mail sent through a shared route: the server’s default route or Direct. Your own relay or email API has no Nook limits. Recipients are counted, not messages.'
+          : 'Limits apply only to mail sent through a shared route: the server’s default route or Direct. Your own relay or email API has no Nook limits. A workspace has no limits until your server admin sets them.'
       }
       flush
     >

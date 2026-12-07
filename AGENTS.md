@@ -2,6 +2,20 @@
 
 Read [`.ai/README.md`](.ai/README.md) first: it lists the project guides in order.
 
+## Product name: Nook
+
+This repository is a fork of Orbit (`coollabsio/orbit`, remote `upstream`). Its product name is Nook: write "Nook"
+in every text that people read (UI, emails, error messages, API and tool descriptions, tests of those texts).
+Everything a deployment or a client depends on keeps its Orbit name: `ORBIT_*` settings, the `orbit` binary and Go
+module, `orbit:*` browser storage keys, cookies, the `orb_` token prefix, `X-Orbit-*` headers, `orbit.test`. Do
+not rename those, and do not edit the documentation in `docs/` for the name.
+
+`scripts/nook-rebrand.sh` does the rename (and lists what it leaves alone). To merge upstream: run
+`scripts/nook-rebrand.sh --reverse` and commit, merge `upstream/main`, then run `scripts/nook-rebrand.sh` and commit.
+`scripts/nook-rebrand.sh --check` fails when a file still says Orbit. The logo is the pixel arch in
+`apps/web/public/logo.svg`; the loaders (`index.html`, `OrbitLoader` on web and mobile) and the PNG icons draw the
+same mark.
+
 ## Apps
 
 The repo root is one Bun workspace: `apps/web` (Vite) and `apps/mobile` (Expo, see [`apps/mobile/AGENTS.md`](apps/mobile/AGENTS.md)).

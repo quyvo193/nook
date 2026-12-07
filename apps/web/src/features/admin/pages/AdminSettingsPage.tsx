@@ -32,7 +32,7 @@ export function AdminSettingsPage() {
 
 const MODES: { value: CustomPageMode; label: string; help: string }[] = [
   { value: 'any', label: 'Any https site', help: 'Workspace owners and admins can add pages from any https site. Each user\'s browser allows only the sites of the pages that this user sees.' },
-  { value: 'listed', label: 'Only these sites', help: 'Pages must be on one of the origins below. A page whose origin you remove stays, but Orbit does not show it.' },
+  { value: 'listed', label: 'Only these sites', help: 'Pages must be on one of the origins below. A page whose origin you remove stays, but Nook does not show it.' },
   { value: 'off', label: 'Off', help: 'No custom pages show, and none can be added. The pages stay for later.' },
 ]
 
@@ -63,7 +63,7 @@ function CustomPagesCard({ policy, locked }: { policy: CustomPagePolicy; locked:
   }
 
   return (
-    <SettingsCard title="Custom pages" description="Workspace owners and admins can show web pages in their sidebar (Settings → Custom pages). Orbit frames them in a sandbox. Each site must allow Orbit in its frame-ancestors.">
+    <SettingsCard title="Custom pages" description="Workspace owners and admins can show web pages in their sidebar (Settings → Custom pages). Nook frames them in a sandbox. Each site must allow Nook in its frame-ancestors.">
       <form className="grid gap-3" onSubmit={submit}>
         <RadioGroup aria-label="Which sites" value={mode} disabled={busy} onValueChange={(value) => setMode(value as CustomPageMode)}>
           {MODES.map((item) => (
@@ -98,7 +98,7 @@ function CustomPagesCard({ policy, locked }: { policy: CustomPagePolicy; locked:
 function RegistrationCard({ open, ready, locked }: { open: boolean; ready: boolean; locked: boolean }) {
   const setRegistration = useSetRegistration()
   return (
-    <SettingsCard title="Registration" description="Who can create an account on this Orbit." flush>
+    <SettingsCard title="Registration" description="Who can create an account on this Nook." flush>
       <SettingsRow className="flex-nowrap">
         <div className="flex min-w-0 flex-1 flex-col gap-0.5 text-[0.8125rem]">
           {ready

@@ -117,15 +117,15 @@ func TestGithubAppRegistrationAndProjectLinks(t *testing.T) {
 		if got := at(f.get(workspacePath).body, "repositories", 0, "repository"); got != "acme/repo" {
 			t.Fatalf("workspace repositories: %v", got)
 		}
-		other := obj{"installation_id": 1234, "repository": "acme/other", "label": "Orbit"}
+		other := obj{"installation_id": 1234, "repository": "acme/other", "label": "Nook"}
 		if r := f.send("PUT", f.projectPath(f.project.String()), f.cookie, other); r.status != http.StatusUnprocessableEntity {
 			t.Fatalf("not installed: %d %s", r.status, r.raw)
 		}
-		if r := f.send("PUT", f.projectPath(f.project.String()), f.cookie, link("Orbit")); r.status != http.StatusOK {
+		if r := f.send("PUT", f.projectPath(f.project.String()), f.cookie, link("Nook")); r.status != http.StatusOK {
 			t.Fatalf("link: %d %s", r.status, r.raw)
 		}
 		second := f.secondProject().String()
-		if r := f.send("PUT", f.projectPath(second), f.cookie, link("Orbit")); r.status != http.StatusConflict {
+		if r := f.send("PUT", f.projectPath(second), f.cookie, link("Nook")); r.status != http.StatusConflict {
 			t.Fatalf("duplicate label: %d %s", r.status, r.raw)
 		}
 		if r := f.send("PUT", f.projectPath(second), f.cookie, link("Platform")); r.status != http.StatusOK {
@@ -138,12 +138,12 @@ func TestGithubAppRegistrationAndProjectLinks(t *testing.T) {
 	})
 }
 
-// linked is the registration end state: app 77 installed on acme/repo, the project on label Orbit and a second
+// linked is the registration end state: app 77 installed on acme/repo, the project on label Nook and a second
 // project (returned) on label Platform.
 func linked(t *testing.T, test func(t *testing.T, f *fixture, second id.ID)) {
 	each(t, func(t *testing.T, f *fixture) {
 		f.installApp()
-		if r := f.send("PUT", f.projectPath(f.project.String()), f.cookie, link("Orbit")); r.status != http.StatusOK {
+		if r := f.send("PUT", f.projectPath(f.project.String()), f.cookie, link("Nook")); r.status != http.StatusOK {
 			t.Fatalf("link: %d %s", r.status, r.raw)
 		}
 		second := f.secondProject()
@@ -224,7 +224,7 @@ func (f *fixture) sequence() int64 {
 // (202, nothing changes but a live event); adding it back resumes and updates; a deleted task comes back.
 func TestGithubIssueSyncPausesAndResumesWithTheLabel(t *testing.T) {
 	linked(t, func(t *testing.T, f *fixture, second id.ID) {
-		if status := f.hookStatus("issues", issue("labeled", 12, "GitHub task", "Issue body", "open", "Orbit")); status != http.StatusOK {
+		if status := f.hookStatus("issues", issue("labeled", 12, "GitHub task", "Issue body", "open", "Nook")); status != http.StatusOK {
 			t.Fatalf("labeled: %d", status)
 		}
 		task, _ := f.linkOf(12)
@@ -286,7 +286,7 @@ func TestGithubIssueSyncPausesAndResumesWithTheLabel(t *testing.T) {
 			t.Fatalf("replay: %+v %v", event, err)
 		}
 
-		if status := f.hookStatus("issues", issue("labeled", 12, "Updated after relabeling", "Changed body", "open", "Orbit")); status != http.StatusOK {
+		if status := f.hookStatus("issues", issue("labeled", 12, "Updated after relabeling", "Changed body", "open", "Nook")); status != http.StatusOK {
 			t.Fatalf("relabeled: %d", status)
 		}
 		if again, paused := f.linkOf(12); again != task || paused != 0 || f.taskText(task, "title") != "Updated after relabeling" ||
@@ -309,7 +309,7 @@ func TestGithubIssueSyncPausesAndResumesWithTheLabel(t *testing.T) {
 		if _, paused := f.linkOf(12); paused != 1 {
 			t.Fatal("not paused while deleted")
 		}
-		if status := f.hookStatus("issues", issue("labeled", 12, "Restored from GitHub", "Current GitHub body", "closed", "Orbit")); status != http.StatusOK {
+		if status := f.hookStatus("issues", issue("labeled", 12, "Restored from GitHub", "Current GitHub body", "closed", "Nook")); status != http.StatusOK {
 			t.Fatalf("restore: %d", status)
 		}
 		var deletedAt *int64
@@ -330,7 +330,7 @@ func TestGithubIssueSyncPausesAndResumesWithTheLabel(t *testing.T) {
 		if _, paused := f.linkOf(12); paused != 1 {
 			t.Fatal("not paused after restore")
 		}
-		if status := f.hookStatus("issues", issue("labeled", 12, "Restored from GitHub", "Current GitHub body", "closed", "Orbit")); status != http.StatusOK {
+		if status := f.hookStatus("issues", issue("labeled", 12, "Restored from GitHub", "Current GitHub body", "closed", "Nook")); status != http.StatusOK {
 			t.Fatalf("relabel after restore: %d", status)
 		}
 		if again, paused := f.linkOf(12); again != task || paused != 0 {
@@ -365,7 +365,7 @@ func TestGithubLabelsRouteIssuesToProjects(t *testing.T) {
 		if f.taskText(task, "project_id") != second.String() {
 			t.Fatal("wrong project")
 		}
-		r := f.hook("issues", issue("labeled", 14, "Ambiguous", "", "open", "Orbit", "Platform"), true)
+		r := f.hook("issues", issue("labeled", 14, "Ambiguous", "", "open", "Nook", "Platform"), true)
 		if r.status != http.StatusConflict || at(r.body, "code") != "github_labels_ambiguous" {
 			t.Fatalf("ambiguous: %d %s", r.status, r.raw)
 		}
@@ -387,7 +387,7 @@ func githubPullRequest(action string, number int, title string, state string, me
 // its project links.
 func TestGithubPullRequestSync(t *testing.T) {
 	linked(t, func(t *testing.T, f *fixture, second id.ID) {
-		if status := f.hookStatus("pull_request", githubPullRequest("labeled", 8, "Fix", "open", false, "Orbit")); status != http.StatusOK {
+		if status := f.hookStatus("pull_request", githubPullRequest("labeled", 8, "Fix", "open", false, "Nook")); status != http.StatusOK {
 			t.Fatalf("labeled: %d", status)
 		}
 		var task, kind, state string
@@ -408,7 +408,7 @@ func TestGithubPullRequestSync(t *testing.T) {
 		if n := f.count("SELECT COUNT(*) FROM service_accounts WHERE workspace_id = $1 AND lower(name) = 'github'", f.ws()); n != 1 {
 			t.Fatalf("%d GitHub accounts", n)
 		}
-		if status := f.hookStatus("pull_request", githubPullRequest("edited", 8, "Fix again", "open", false, "Orbit")); status != http.StatusOK ||
+		if status := f.hookStatus("pull_request", githubPullRequest("edited", 8, "Fix again", "open", false, "Nook")); status != http.StatusOK ||
 			f.taskText(task, "title") != "Fix again" {
 			t.Fatalf("edited: %d %s", status, f.taskText(task, "title"))
 		}
@@ -418,13 +418,13 @@ func TestGithubPullRequestSync(t *testing.T) {
 		if _, paused := f.linkOf(8); paused != 1 {
 			t.Fatal("not paused")
 		}
-		if status := f.hookStatus("pull_request", githubPullRequest("labeled", 8, "Resumed", "open", false, "Orbit")); status != http.StatusOK {
+		if status := f.hookStatus("pull_request", githubPullRequest("labeled", 8, "Resumed", "open", false, "Nook")); status != http.StatusOK {
 			t.Fatalf("relabeled: %d", status)
 		}
 		if again, paused := f.linkOf(8); again != task || paused != 0 {
 			t.Fatalf("resumed: %s %d", again, paused)
 		}
-		if status := f.hookStatus("pull_request", githubPullRequest("closed", 8, "Resumed", "closed", true, "Orbit")); status != http.StatusOK ||
+		if status := f.hookStatus("pull_request", githubPullRequest("closed", 8, "Resumed", "closed", true, "Nook")); status != http.StatusOK ||
 			f.category(task) != "completed" {
 			t.Fatalf("merged: %d %s", status, f.category(task))
 		}
@@ -435,7 +435,7 @@ func TestGithubPullRequestSync(t *testing.T) {
 		if _, paused := f.linkOf(8); paused != 1 {
 			t.Fatal("not paused while deleted")
 		}
-		if status := f.hookStatus("pull_request", githubPullRequest("labeled", 8, "Restored PR", "closed", true, "Orbit")); status != http.StatusOK {
+		if status := f.hookStatus("pull_request", githubPullRequest("labeled", 8, "Restored PR", "closed", true, "Nook")); status != http.StatusOK {
 			t.Fatalf("restore: %d", status)
 		}
 		var deletedAt *int64
@@ -453,7 +453,7 @@ func TestGithubPullRequestSync(t *testing.T) {
 			t.Fatalf("%d links", n)
 		}
 
-		unmerged := githubPullRequest("labeled", 9, "Unmerged pull request", "open", false, "Orbit")
+		unmerged := githubPullRequest("labeled", 9, "Unmerged pull request", "open", false, "Nook")
 		if status := f.hookStatus("pull_request", unmerged); status != http.StatusOK {
 			t.Fatalf("unmerged: %d", status)
 		}
@@ -528,18 +528,18 @@ func (f *fixture) liveTasks() int64 {
 }
 
 func openedIssue(number int) obj {
-	body := issue("opened", number, "GitHub task", "", "open", "Orbit")
+	body := issue("opened", number, "GitHub task", "", "open", "Nook")
 	body["installation"] = obj{"id": 1234, "app_id": 77}
 	return body
 }
 
-// seedWebhookApp makes the GitHub App fixture: app 77 installed as 1234, the project on acme/repo/Orbit.
+// seedWebhookApp makes the GitHub App fixture: app 77 installed as 1234, the project on acme/repo/Nook.
 func (f *fixture) seedWebhookApp() {
 	f.exec("INSERT INTO github_apps (workspace_id, app_id, slug, private_key_encrypted, webhook_secret_encrypted, created_at) "+
 		"VALUES ($1, 77, 'orbit-test', $2, $3, 0)", f.ws(), encrypt(f.t, "private-key"), encrypt(f.t, "hook-secret"))
 	f.exec("INSERT INTO github_installations (installation_id, workspace_id, account_login) VALUES (1234, $1, 'acme')", f.ws())
 	f.exec("INSERT INTO github_project_connections (project_id, workspace_id, installation_id, repository, label) "+
-		"VALUES ($1, $2, 1234, 'acme/repo', 'Orbit')", f.project.String(), f.ws())
+		"VALUES ($1, $2, 1234, 'acme/repo', 'Nook')", f.project.String(), f.ws())
 }
 
 // A closed issue goes to Done even when another completed status sorts first, on update and on first sight.

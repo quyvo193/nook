@@ -30,7 +30,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
 
 /**
  * What to set up at the provider: the webhook URL, the steps and (Cloudflare) the Email Worker. `generated` holds the
- * secrets Orbit made, which only the create response has. With `provider`: **Also send through this provider**.
+ * secrets Nook made, which only the create response has. With `provider`: **Also send through this provider**.
  */
 export function ProviderSetup({
   setup,
@@ -49,7 +49,7 @@ export function ProviderSetup({
       {secrets.length > 0 ? (
         <Alert>
           <Danger />
-          <AlertTitle>Copy these now. Orbit does not show them again.</AlertTitle>
+          <AlertTitle>Copy these now. Nook does not show them again.</AlertTitle>
           <AlertDescription>If you lose them, remove the provider and add it again.</AlertDescription>
         </Alert>
       ) : null}
@@ -85,7 +85,7 @@ function ProviderSendRoute({ provider, scope }: { provider: MailProviderView; sc
     <div className="flex flex-wrap items-center gap-2 border-t pt-3">
       <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[0.8125rem] font-medium text-foreground">
         {route ? `Also sends mail through the route ${route.name}` : 'Send mail too'}
-        <InfoTip text="A send route with the same account, so your domains can send through this provider. Orbit asks only for what the provider does not have yet." />
+        <InfoTip text="A send route with the same account, so your domains can send through this provider. Nook asks only for what the provider does not have yet." />
       </span>
       {route ? null : <Button type="button" variant="outline" size="sm" onClick={() => setAdding(true)}>Also send through this provider</Button>}
       {adding ? <ProviderSendRouteForm scope={scope} provider={provider} onClose={() => setAdding(false)} onCreated={setCreated} /> : null}

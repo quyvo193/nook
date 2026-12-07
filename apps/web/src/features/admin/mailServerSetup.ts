@@ -23,13 +23,13 @@ export function serverSteps(admin: MailAdmin, hasProviders: boolean): ServerStep
   const steps: ServerStep[] = [
     step('mail', 'Turn on Mail', 'Every workspace gets the Mail app and its settings.', admin.mail_enabled ? 'done' : 'todo', admin.mail_enabled ? 'On' : 'Off'),
     !admin.enabled
-      ? step('listener', 'Start the SMTP listener', 'Orbit receives mail on port 25 itself. Without it, domains need an incoming provider.', 'todo', 'Off',
+      ? step('listener', 'Start the SMTP listener', 'Nook receives mail on port 25 itself. Without it, domains need an incoming provider.', 'todo', 'Off',
           hasProviders
-            ? 'Domains receive through providers now. To receive on this server too, set ORBIT_MAIL_ENABLED=true and restart Orbit.'
-            : 'Set ORBIT_MAIL_ENABLED=true and restart Orbit, then open port 25 to this server. Or add an incoming provider in Admin → Mail → Providers (no port 25 needed).')
+            ? 'Domains receive through providers now. To receive on this server too, set ORBIT_MAIL_ENABLED=true and restart Nook.'
+            : 'Set ORBIT_MAIL_ENABLED=true and restart Nook, then open port 25 to this server. Or add an incoming provider in Admin → Mail → Providers (no port 25 needed).')
       : listener.running
-        ? step('listener', 'Start the SMTP listener', 'Orbit receives mail on port 25 itself.', 'done', `Running on ${listener.address ?? 'its port'}`)
-        : step('listener', 'Start the SMTP listener', 'Orbit receives mail on port 25 itself.', 'problem', 'Not running',
+        ? step('listener', 'Start the SMTP listener', 'Nook receives mail on port 25 itself.', 'done', `Running on ${listener.address ?? 'its port'}`)
+        : step('listener', 'Start the SMTP listener', 'Nook receives mail on port 25 itself.', 'problem', 'Not running',
             'Read the server log. The address may be in use: check ORBIT_MAIL_SMTP_BIND and ORBIT_MAIL_SMTP_PORT.'),
     step('hostname', 'Set the mail hostname', 'The SMTP greeting, the MX target of every domain and the name the certificate must cover.',
       hostname ? 'done' : 'todo', hostname ?? 'None', 'Enter a name such as mx.example.com.'),
@@ -43,12 +43,12 @@ export function serverSteps(admin: MailAdmin, hasProviders: boolean): ServerStep
     steps.push(step('certificate', 'Get a certificate', certHelp, 'todo', 'None',
       relay
         ? 'Optional in relay mode, when the relay is on a private network.'
-        : 'Behind Coolify or Traefik, connect Cloudflare in the Certificate card first: the HTTP check cannot reach Orbit there. Or set ORBIT_MAIL_TLS_CERT and ORBIT_MAIL_TLS_KEY.',
+        : 'Behind Coolify or Traefik, connect Cloudflare in the Certificate card first: the HTTP check cannot reach Nook there. Or set ORBIT_MAIL_TLS_CERT and ORBIT_MAIL_TLS_KEY.',
       relay))
   } else if (!cert.covers_hostname) {
     steps.push(step('certificate', 'Get a certificate', certHelp, 'problem', `Names ${cert.names.join(', ')}`, `Get a certificate for ${hostname}.`, relay))
   } else if (cert.expires_soon) {
-    steps.push(step('certificate', 'Get a certificate', certHelp, 'todo', 'Expires soon', 'Renew it. Orbit loads the new certificate within a minute, without a restart.', relay))
+    steps.push(step('certificate', 'Get a certificate', certHelp, 'todo', 'Expires soon', 'Renew it. Nook loads the new certificate within a minute, without a restart.', relay))
   } else {
     steps.push(step('certificate', 'Get a certificate', certHelp, 'done', `Covers ${hostname}`, undefined, relay))
   }
@@ -87,11 +87,11 @@ function testStep(admin: MailAdmin): ServerStep {
   if (!admin.enabled) return step('test', title, help, 'todo', 'Not yet', 'Use the Test message card below.')
   if (listener.bridge_peers > 0) {
     return step('test', title, help, 'problem', 'Client address lost',
-      `${listener.bridge_peers} ${listener.bridge_peers === 1 ? 'connection' : 'connections'} came from a Docker bridge address. Tests sent from this server always show this: ignore them. For real senders, turn on IPv6 on Orbit's Docker network. Behind a load balancer, use PROXY protocol v2 and ORBIT_MAIL_PROXY_CIDRS.`)
+      `${listener.bridge_peers} ${listener.bridge_peers === 1 ? 'connection' : 'connections'} came from a Docker bridge address. Tests sent from this server always show this: ignore them. For real senders, turn on IPv6 on Nook's Docker network. Behind a load balancer, use PROXY protocol v2 and ORBIT_MAIL_PROXY_CIDRS.`)
   }
   if (listener.loopback_peers > 0) {
     return step('test', title, help, 'problem', 'Client address lost',
-      `${listener.loopback_peers} ${listener.loopback_peers === 1 ? 'connection' : 'connections'} came from 127.0.0.1 or ::1 without a PROXY header. A proxy on this host hides the sender, so SPF checks the wrong address. Make the proxy send PROXY protocol v2 and set ORBIT_MAIL_PROXY_CIDRS=127.0.0.1/32,::1/128, or publish port 25 to Orbit directly.`)
+      `${listener.loopback_peers} ${listener.loopback_peers === 1 ? 'connection' : 'connections'} came from 127.0.0.1 or ::1 without a PROXY header. A proxy on this host hides the sender, so SPF checks the wrong address. Make the proxy send PROXY protocol v2 and set ORBIT_MAIL_PROXY_CIDRS=127.0.0.1/32,::1/128, or publish port 25 to Nook directly.`)
   }
   if (listener.last_peer_ip) return step('test', title, help, 'done', `Last client ${listener.last_peer_ip}`)
   return step('test', title, help, 'todo', 'No mail yet', 'Use the Test message card below.')

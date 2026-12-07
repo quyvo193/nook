@@ -49,7 +49,7 @@ interface DocumentBlock {
 /** One block's fetch of `GET /databases/{id}` (with `?link=` for a linked view). */
 export interface DatabaseFetch {
   data: DatabaseDetail | undefined
-  /** The failure, with the `status` and `code` of an Orbit problem when there is one. */
+  /** The failure, with the `status` and `code` of an Nook problem when there is one. */
   error: unknown
 }
 

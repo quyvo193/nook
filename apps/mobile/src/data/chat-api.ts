@@ -322,7 +322,7 @@ export async function customEmoji(client: OrbitClient, workspaceId: string): Pro
 }
 
 /**
- * The emojibase files the web picker loads, from the Orbit server's own copy. The path carries the version the web
+ * The emojibase files the web picker loads, from the Nook server's own copy. The path carries the version the web
  * build bundles; when it moves, the load fails and the picker falls back to its built-in set.
  */
 export const EMOJIBASE_PATH = '/assets/emojibase-17.0.0/en'

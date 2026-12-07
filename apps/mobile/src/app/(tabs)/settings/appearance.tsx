@@ -58,7 +58,7 @@ const TEXT_SIZE_OPTIONS: readonly { value: TextSize; label: string; sample: stri
   { value: 'extra-large', label: 'Extra large', sample: 'text-[20px]' },
 ]
 
-/** The web's Profile → Appearance: how Orbit looks on this device. Navigation style (Floating) is desktop-only. */
+/** The web's Profile → Appearance: how Nook looks on this device. Navigation style (Floating) is desktop-only. */
 export default function AppearanceScreen() {
   const schemePreference = useSchemePreference()
   const buttonStyle = useButtonStyle()
@@ -123,7 +123,7 @@ export default function AppearanceScreen() {
       </SettingsCard>
 
       {appLooks ? (
-        <SettingsCard title="Per app colors" description="Pick the colors of each part of Orbit. Orbit uses your Light, System or Dark theme, as set above.">
+        <SettingsCard title="Per app colors" description="Pick the colors of each part of Nook. Nook uses your Light, System or Dark theme, as set above.">
           <View className="gap-3">
             {APP_SECTIONS.map((section) => (
               <AppearanceOption key={section} label={SECTION_LABELS[section]} description={themeName(appLooks[section])} onPress={() => setEditing(section)}>
@@ -197,7 +197,7 @@ export default function AppearanceScreen() {
           key={section}
           visible={editing === section}
           title={`${SECTION_LABELS[section]} colours`}
-          description={`Colours of ${SECTION_LABELS[section].toLowerCase()} screens. Orbit uses your Light, System or Dark theme. Only you see them.`}
+          description={`Colours of ${SECTION_LABELS[section].toLowerCase()} screens. Nook uses your Light, System or Dark theme. Only you see them.`}
           value={appLooks?.[section] ?? null}
           onSave={(theme) => setAppLook(section, theme)}
           onClose={() => setEditing(null)}

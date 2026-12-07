@@ -329,7 +329,7 @@ func parseDomainKey(record []byte) (*domainKey, error) {
 	return key, nil
 }
 
-// parseAtps parses an ATPS record (RFC 6541); Orbit only needs to know that one exists.
+// parseAtps parses an ATPS record (RFC 6541); Nook only needs to know that one exists.
 func parseAtps(record []byte) error {
 	it := &tagIter{b: record}
 	hasVersion := false
@@ -566,7 +566,7 @@ type bodyHashKey struct {
 	l    uint64
 }
 
-// authMessage is mail-auth's `AuthenticatedMessage` with the parts Orbit uses.
+// authMessage is mail-auth's `AuthenticatedMessage` with the parts Nook uses.
 type authMessage struct {
 	headers    []rawHeader
 	from       []string

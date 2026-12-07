@@ -1,6 +1,6 @@
 package smtp
 
-// Parity with golden files made by Orbit 0.5.1 (tag v0.5.1): the inputs in ../testdata/smtp/*.input.json were run
+// Parity with golden files made by Nook 0.5.1 (tag v0.5.1): the inputs in ../testdata/smtp/*.input.json were run
 // through that server once (goldens checked in) and run through the Go code here. Do not regenerate the goldens
 // from Go output.
 //

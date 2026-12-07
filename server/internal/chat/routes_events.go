@@ -88,7 +88,7 @@ func mentionsBot(text, name string) bool {
 }
 
 // eventPayload is the Slack Events API body for one message, and its event type: app_mention when it names the
-// integration, message otherwise. Ids are Orbit ids: ts is the message id, thread_ts its thread's root.
+// integration, message otherwise. Ids are Nook ids: ts is the message id, thread_ts its thread's root.
 func eventPayload(workspaceID id.ID, target *EventTarget, message *MessageRecord, userName *string) (string,
 	map[string]any) {
 	kind := "message"

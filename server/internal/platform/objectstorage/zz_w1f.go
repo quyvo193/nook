@@ -12,7 +12,7 @@ import (
 
 // CheckEnvironmentBucket is EnvironmentSettings::check_bucket, run at startup before the settings are applied. It
 // refuses a bucket that would lose files: an ORBIT_S3_* bucket that a workspace uses, or another bucket than the
-// one that may still hold the attachment files. When the recorded bucket is the one saved in Admin, Orbit looks
+// one that may still hold the attachment files. When the recorded bucket is the one saved in Admin, Nook looks
 // into it, and forgets it when it is empty.
 func CheckEnvironmentBucket(ctx context.Context, database *db.Database, environment *config.InstanceConfig,
 	appKey *config.AppKey) error {
@@ -58,13 +58,13 @@ func CheckEnvironmentBucket(ctx context.Context, database *db.Database, environm
 		usedText = locationOf(used).String()
 	}
 	refuse := func(reason string) error {
-		return fmt.Errorf("the attachment files may still be in the %s, and Orbit would use %s now (%s). Start "+
-			"Orbit with that bucket and ORBIT_S3_ATTACHMENTS=false (or S3 for attachments turned off in Admin → "+
+		return fmt.Errorf("the attachment files may still be in the %s, and Nook would use %s now (%s). Start "+
+			"Nook with that bucket and ORBIT_S3_ATTACHMENTS=false (or S3 for attachments turned off in Admin → "+
 			"Storage), and wait until Admin → Storage shows no files left to move. If the files in that bucket are "+
-			"no longer needed, stop Orbit and run `orbit attachments forget-bucket --yes`", recorded, usedText, reason)
+			"no longer needed, stop Nook and run `orbit attachments forget-bucket --yes`", recorded, usedText, reason)
 	}
 	if saved.S3 == nil || locationOf(saved.S3) != *recorded {
-		return refuse("Orbit has no credentials to check that bucket")
+		return refuse("Nook has no credentials to check that bucket")
 	}
 	bucket, err := SavedBucket(saved.S3, appKey, OwnerInstallation)
 	if err != nil {

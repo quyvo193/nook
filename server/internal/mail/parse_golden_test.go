@@ -1,7 +1,7 @@
 package mail
 
 // Golden parity tests for Parse, PartBytes, ParseDsn, the bounce tokens, NormalizeSubject, Snippet and SniffImage
-// against golden files made by Orbit 0.5.1 (tag v0.5.1). Inputs and goldens live in testdata/parse. The goldens
+// against golden files made by Nook 0.5.1 (tag v0.5.1). Inputs and goldens live in testdata/parse. The goldens
 // must not be regenerated from Go output. To make new inputs:
 //
 //	go run server/internal/mail/testdata/parse/gen_corpus.go   # inputs

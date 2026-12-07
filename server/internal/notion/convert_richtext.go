@@ -75,7 +75,7 @@ func richTextToInline(items []any, ctx *ConvertContext) []any {
 	return out
 }
 
-// memberMention turns a Notion user mention whose email belongs to an Orbit member into an Orbit `mention`.
+// memberMention turns a Notion user mention whose email belongs to an Nook member into an Nook `mention`.
 func memberMention(item any, ctx *ConvertContext) (map[string]any, bool) {
 	if kind, _ := StrAt(item, "type"); kind != "mention" {
 		return nil, false

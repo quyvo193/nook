@@ -388,4 +388,4 @@ export const icons = {
 
 export type IconName = keyof typeof icons
 
-export const logo = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 11 11\" shape-rendering=\"crispEdges\"><path fill=\"#742f4d\" d=\"M1 3h2v6H1zM3 1h6v2H3zM9 3h2v6H9zM3 9h6v2H3z\"/><path fill=\"#f2458f\" d=\"M0 2h2v6H0zM2 0h6v2H2zM8 2h2v6H8zM2 8h6v2H2z\"/></svg>"
+export const logo = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 11 11\" shape-rendering=\"crispEdges\"><path fill=\"#742f4d\" d=\"M1 3h2v8H1zM3 1h6v2H3zM9 3h2v8H9zM5 6h2v2H5z\"/><path fill=\"#f2458f\" d=\"M0 2h2v8H0zM2 0h6v2H2zM8 2h2v8H8zM4 5h2v2H4z\"/></svg>"

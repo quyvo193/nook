@@ -537,7 +537,7 @@ func (s *ObsidianImportService) shouldStop(ctx context.Context, importID, worksp
 	return status == nil || *status != string(StatusImporting), nil
 }
 
-// ensureWritable: on Orbit Cloud, a read-only workspace (past its trial, no subscription) takes no imported pages.
+// ensureWritable: on Nook Cloud, a read-only workspace (past its trial, no subscription) takes no imported pages.
 func (s *ObsidianImportService) ensureWritable(ctx context.Context, workspaceID id.ID) error {
 	readOnly, err := hooks.WorkspaceReadOnly(ctx, workspaceID)
 	if err != nil {

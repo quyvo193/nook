@@ -14,7 +14,7 @@ import { Button, Input, Text } from '../../../../ui'
 const PROVIDERS: { provider: Provider; title: string; variable: string; description: string }[] = [
   { provider: 'google', title: 'Google', variable: 'ORBIT_GOOGLE_*', description: 'Create a client of type "Web application" in Google Cloud Console (APIs & Services → Credentials) and add the callback URL as an authorized redirect URI.' },
   { provider: 'github', title: 'GitHub', variable: 'ORBIT_GITHUB_*', description: 'Register an app in GitHub (Settings → Developer settings → OAuth Apps) with the callback URL as its authorization callback URL.' },
-  { provider: 'oidc', title: 'OpenID Connect', variable: 'ORBIT_OIDC_*', description: 'Sign in with your own identity provider (Authentik, Keycloak, Authelia, Zitadel, Pocket ID…). Register Orbit as a confidential client with the callback URL as its redirect URI, and the scopes openid, email and profile.' },
+  { provider: 'oidc', title: 'OpenID Connect', variable: 'ORBIT_OIDC_*', description: 'Sign in with your own identity provider (Authentik, Keycloak, Authelia, Zitadel, Pocket ID…). Register Nook as a confidential client with the callback URL as its redirect URI, and the scopes openid, email and profile.' },
 ]
 
 /** The server reports the callback URL of saved providers only; before that it is the server's own. */
@@ -23,7 +23,7 @@ function useCallbackUrl(provider: Provider, saved: SignInProviderView | null) {
   return saved?.callback_url ?? `${session.server.replace(/\/+$/, '')}/api/v1/auth/providers/${provider}/callback`
 }
 
-/** The web's Admin → Sign-in providers: the client that Google and GitHub issued to this Orbit, and the OpenID Connect values. */
+/** The web's Admin → Sign-in providers: the client that Google and GitHub issued to this Nook, and the OpenID Connect values. */
 export default function AdminSignInProvidersScreen() {
   const settings = useInstanceSettings()
   return (
@@ -86,7 +86,7 @@ function ProviderCard({ provider, title, description, saved, lockedBy, children 
           <Input
             label="Issuer"
             required
-            help="The issuer URL of the provider, for example https://auth.example.com/application/o/orbit/. Orbit reads {issuer}/.well-known/openid-configuration. If you change it later, people connect their accounts again."
+            help="The issuer URL of the provider, for example https://auth.example.com/application/o/orbit/. Nook reads {issuer}/.well-known/openid-configuration. If you change it later, people connect their accounts again."
             keyboardType="url"
             editable={!locked}
             value={issuer}
@@ -154,7 +154,7 @@ function ProvisionSwitch({ on, locked }: { on: boolean; locked: boolean }) {
   const setProvision = useSetOidcProvision()
   return (
     <View className="flex-row items-center gap-3">
-      <OptionText title="Create accounts at first sign-in" help="On: anyone who can sign in at your identity provider gets an Orbit account at their first sign-in, also when open registration is off. Email sign-up does not change. Off: a first sign-in creates an account only when registration is open.">
+      <OptionText title="Create accounts at first sign-in" help="On: anyone who can sign in at your identity provider gets an Nook account at their first sign-in, also when open registration is off. Email sign-up does not change. Off: a first sign-in creates an account only when registration is open.">
         {locked ? <SetByEnvironment variable="ORBIT_OIDC_PROVISION" /> : null}
         {setProvision.isError ? <OptionHint error>{errorMessage(setProvision.error)}</OptionHint> : null}
       </OptionText>

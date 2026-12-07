@@ -30,7 +30,7 @@ export default function MyMailScreen() {
         </>
       ) : (
         <SettingsCard title="Mail preferences">
-          <Note>Mail is off on this Orbit server.</Note>
+          <Note>Mail is off on this Nook server.</Note>
         </SettingsCard>
       )}
     </SettingsShell>

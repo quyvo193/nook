@@ -80,8 +80,8 @@ func ExpectedRecords(domain *mailstore.Domain, hostname string) []ExpectedRecord
 }
 
 // ExpectedSpf is the SPF record the domain publishes for its send route. The domain's own MX hosts always stay
-// allowed. Direct sending adds Orbit's host; a provider adds its include. routeSpf is the route's spf setting for
-// a relay Orbit knows no include of: a mechanism list such as include:relay.example (or a whole v=spf1 record,
+// allowed. Direct sending adds Nook's host; a provider adds its include. routeSpf is the route's spf setting for
+// a relay Nook knows no include of: a mechanism list such as include:relay.example (or a whole v=spf1 record,
 // used as it is). hostname "" is none.
 func ExpectedSpf(route *mailstore.SendRouteKind, hostname string, routeSpf *string) string {
 	known := ""
@@ -220,7 +220,7 @@ func mxStatus(hostname string, mode config.MailMode, providerHosts []string, has
 		}
 		return mxFound(records)
 	}
-	// Direct mode: senders must reach Orbit itself. Relay mode: the MX names the relay, which Orbit does not know.
+	// Direct mode: senders must reach Nook itself. Relay mode: the MX names the relay, which Nook does not know.
 	if mode == config.MailModeDirect && hostname != "" {
 		want := host(hostname)
 		for _, record := range records {

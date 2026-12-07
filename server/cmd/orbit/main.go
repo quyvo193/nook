@@ -1,4 +1,4 @@
-// Command orbit is the Orbit server and operations CLI.
+// Command orbit is the Nook server and operations CLI.
 package main
 
 import (
@@ -37,7 +37,7 @@ var commands = map[string][]string{
 	"version":       nil,
 }
 
-const usage = `Orbit server and operations CLI
+const usage = `Nook server and operations CLI
 
 Usage: orbit [OPTIONS] <COMMAND>
 
@@ -274,6 +274,6 @@ func migrate(ctx context.Context, c *cli, status bool) (string, error) {
 }
 
 func failureMessage(err string) string {
-	return "orbit: " + err + "\nRecovery: stop any serving Orbit process, verify the configured paths, and retry; " +
+	return "orbit: " + err + "\nRecovery: stop any serving Nook process, verify the configured paths, and retry; " +
 		"no automatic repair was attempted."
 }

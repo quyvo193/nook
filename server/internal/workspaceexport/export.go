@@ -9,7 +9,7 @@
 // installation bucket, or the server's disk under the backups directory). Retention deletes it with its row
 // ExportTTLMillis after it is ready; a member keeps at most maxReady ready exports per mode.
 //
-// The Orbit import (D9a) and the public API (D8a) use this package's types (ExportMode, WorkspaceExportStatus,
+// The Nook import (D9a) and the public API (D8a) use this package's types (ExportMode, WorkspaceExportStatus,
 // WorkspaceExport) and Service methods (Start, Get, Download); the archive layout is README.
 package workspaceexport
 
@@ -727,7 +727,7 @@ func (s *Service) deleteStored(ctx context.Context, workspace, key string, where
 		}
 		return nil
 	}
-	// A bucket removed from the settings: its objects are out of Orbit's reach.
+	// A bucket removed from the settings: its objects are out of Nook's reach.
 	if bucket := s.bucket(workspace, where); bucket != nil {
 		if err := bucket.Delete(ctx, key); err != nil {
 			return storageError(err)

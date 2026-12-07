@@ -7,7 +7,7 @@ import { Button, Text, LabelTip } from '../../ui'
 import { TextInput } from '../../ui/scaled'
 import { Dialog } from './Dialog'
 
-/** The colours the fields start from when the user edits the Orbit default. */
+/** The colours the fields start from when the user edits the Nook default. */
 const CUSTOM_BASE: CustomTheme = { sidebar: '#1f1f23', selected: '#34343b', accent: '#f2458f', chat: '#26262b' }
 
 const COLOR_FIELDS: readonly { key: keyof CustomTheme; label: string; hint: string }[] = [
@@ -19,7 +19,7 @@ const COLOR_FIELDS: readonly { key: keyof CustomTheme; label: string; hint: stri
 
 /**
  * The web's `CustomThemeDialog`: presets, four colours and a code to share. Saved on this device. It edits the colours
- * of the whole app (Custom) or of one part of it (Per app): `value` is the saved theme, `null` for the Orbit default.
+ * of the whole app (Custom) or of one part of it (Per app): `value` is the saved theme, `null` for the Nook default.
  */
 export function CustomThemeSheet({
   visible,
@@ -64,7 +64,7 @@ function CustomThemeForm({ saved, onSave, onDone }: { saved: CustomTheme | null;
       <View className="gap-2">
         <Text className="font-noto-medium text-[12px] text-muted-foreground">Presets</Text>
         <View accessibilityRole="radiogroup" accessibilityLabel="Presets" className="flex-row flex-wrap gap-y-2.5 -mx-1">
-          <PresetButton name="Orbit" theme={null} pressed={theme === null} onSelect={() => replace(null)} />
+          <PresetButton name="Nook" theme={null} pressed={theme === null} onSelect={() => replace(null)} />
           {CUSTOM_THEME_PRESETS.map((preset) => (
             <PresetButton
               key={preset.name}
@@ -155,7 +155,7 @@ function CustomThemeForm({ saved, onSave, onDone }: { saved: CustomTheme | null;
   )
 }
 
-/** A preset as a thumbnail of chat in its colours, with its name below. "Orbit" (`theme` null) is the default look. */
+/** A preset as a thumbnail of chat in its colours, with its name below. "Nook" (`theme` null) is the default look. */
 function PresetButton({ name, theme, pressed, onSelect }: { name: string; theme: CustomTheme | null; pressed: boolean; onSelect: () => void }) {
   return (
     <Pressable
@@ -173,9 +173,9 @@ function PresetButton({ name, theme, pressed, onSelect }: { name: string; theme:
   )
 }
 
-/** A thumbnail of chat in the theme's colours. `null` is the Orbit default (the app's own colours). */
+/** A thumbnail of chat in the theme's colours. `null` is the Nook default (the app's own colours). */
 export function CustomThemeSwatch({ theme, className = '' }: { theme: CustomTheme | null; className?: string }) {
-  // "Orbit" shows Orbit's own colours in the chosen Light or Dark, not the custom theme that may colour the screen now
+  // "Nook" shows Nook's own colours in the chosen Light or Dark, not the custom theme that may colour the screen now
   const orbit = palettes[useOrbitScheme()]
   const colors = theme ?? { sidebar: orbit.sidebar, selected: orbit.sidebarAccent, accent: orbit.primary, chat: orbit.background }
   const sidebarText = theme ? readableOn(theme.sidebar) : orbit.sidebarForeground

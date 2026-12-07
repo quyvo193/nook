@@ -14,7 +14,7 @@ export interface SettingsNavItem {
   icon: IconName
   /** Shown only to roles that hold this permission. */
   permission?: Permission
-  /** Shown only in Orbit Cloud (billing on), and never on iOS: App Store guideline 3.1.1 refuses links to purchases outside the app. */
+  /** Shown only in Nook Cloud (billing on), and never on iOS: App Store guideline 3.1.1 refuses links to purchases outside the app. */
   cloud?: boolean
   /** Shown only while Mail is on for the server (Admin → Mail). */
   mail?: boolean
@@ -51,7 +51,7 @@ export const WORKSPACE_NAV: readonly SettingsNavItem[] = [
 ]
 
 /**
- * The links of `nav` this person may open: by permission, the cloud-only ones only in Orbit Cloud off iOS, the Mail
+ * The links of `nav` this person may open: by permission, the cloud-only ones only in Nook Cloud off iOS, the Mail
  * ones only while Mail is on, and for a guest only its own settings (`guestMayOpen`).
  */
 export function allowedNav<T extends SettingsNavItem>(nav: readonly T[], permissions: readonly Permission[], cloud: boolean, mail: boolean, guest = false): T[] {
@@ -134,7 +134,7 @@ export function AdminShell({ children, onRefresh }: { children: ReactNode; onRef
   const { user } = useOrbit()
   return (
     <SettingsShell title="Admin" nav={ADMIN_NAV} onRefresh={onRefresh}>
-      {user.installation_admin ? children : <Note>Only the instance admins of this Orbit server see the Admin area.</Note>}
+      {user.installation_admin ? children : <Note>Only the instance admins of this Nook server see the Admin area.</Note>}
     </SettingsShell>
   )
 }
@@ -330,7 +330,7 @@ export function Segmented<T extends string>({ value, options, onChange, label, d
 export function SetByEnvironment({ variable }: { variable: string }) {
   return (
     <OptionHint>
-      Set by <Text className="font-mono text-[12px] leading-[17px] text-muted-foreground">{variable}</Text> on the server. Change the environment variable and restart Orbit.
+      Set by <Text className="font-mono text-[12px] leading-[17px] text-muted-foreground">{variable}</Text> on the server. Change the environment variable and restart Nook.
     </OptionHint>
   )
 }

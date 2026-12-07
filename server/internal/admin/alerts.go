@@ -19,7 +19,7 @@ const (
 	CertificateRenewalFailed AlertKind = "certificate_renewal_failed"
 	// The mail certificate expires within 14 days.
 	CertificateExpiring AlertKind = "certificate_expiring"
-	// Orbit could not delete its DNS-01 TXT record at Cloudflare. Only an admin can end it (dismiss).
+	// Nook could not delete its DNS-01 TXT record at Cloudflare. Only an admin can end it (dismiss).
 	DnsRecordLeft AlertKind = "dns_record_left"
 	// A scheduled backup failed. Emailed.
 	BackupFailed AlertKind = "backup_failed"
@@ -41,9 +41,9 @@ func ParseAlertKind(value string) (AlertKind, bool) {
 func (k AlertKind) emailSubject() string {
 	switch k {
 	case CertificateRenewalFailed:
-		return "Orbit could not renew the mail certificate"
+		return "Nook could not renew the mail certificate"
 	case BackupFailed:
-		return "An Orbit backup failed"
+		return "An Nook backup failed"
 	}
 	return ""
 }

@@ -477,9 +477,9 @@ function BackRow({ label, onPress }: { label: string; onPress: () => void }) {
  * The web `SidebarNavItem`: a 36px row with a 30px icon tile; the current row's tile turns pink. The Flat style has no
  * tile: an 18px icon on a 32px row, and the current row is filled.
  */
-/** Installation admins of a self-hosted server only: a newer Orbit release is out. Opens its GitHub release page. */
+/** Installation admins of a self-hosted server only: a newer Nook release is out. Opens its GitHub release page. */
 function UpdateRow() {
-  // Orbit Cloud does not check for updates: ask only a self-hosted server
+  // Nook Cloud does not check for updates: ask only a self-hosted server
   const options = useAuthOptions().data
   const update = useUpdateStatus(options !== undefined && !options.billing_enabled).data
   if (!update?.latest_version || !update.release_url) return null
@@ -487,7 +487,7 @@ function UpdateRow() {
   return <NavRow accent link={{ label: `Update to v${update.latest_version}`, icon: 'download', href: url as Href, active: false }} onPress={() => void WebBrowser.openBrowserAsync(url).catch(() => undefined)} />
 }
 
-/** Installation admins only, on Orbit Cloud too: `N alerts` while an instance problem is open. Opens Admin → Alerts. */
+/** Installation admins only, on Nook Cloud too: `N alerts` while an instance problem is open. Opens Admin → Alerts. */
 function AlertsRow({ go }: { go: (href: Href) => void }) {
   const count = useAdminAlerts().data?.length ?? 0
   if (count === 0) return null
@@ -495,7 +495,7 @@ function AlertsRow({ go }: { go: (href: Href) => void }) {
 }
 
 /**
- * `accent`: a pink row with the pink tile, for something the user must notice (an Orbit update). `warning`: an amber
+ * `accent`: a pink row with the pink tile, for something the user must notice (an Nook update). `warning`: an amber
  * row with an amber icon, for an instance problem (open admin alerts).
  */
 function NavRow({ link, onPress, onLongPress, tone = 'brand', accent = false, warning = false }: { link: NavLink; onPress?: () => void; onLongPress?: () => void; tone?: TileTone; accent?: boolean; warning?: boolean }) {

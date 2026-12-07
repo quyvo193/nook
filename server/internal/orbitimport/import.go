@@ -1,4 +1,4 @@
-// Package orbitimport is the import from another Orbit instance. A member
+// Package orbitimport is the import from another Nook instance. A member
 // pastes the other instance's URL and an export API token (or uploads an export ZIP), an orbit.fetch job starts
 // the remote export, waits for it, downloads the archive and reads its manifest and tree, the member picks what to
 // import, and an orbit.import job creates the teamspaces, projects, tasks, pages, channels and messages in this
@@ -137,7 +137,7 @@ var (
 	ErrURLInvalid        = errors.New("the instance URL is invalid")
 	ErrTokenInvalid      = errors.New("the API token is invalid")
 	ErrScopeMissing      = errors.New("the API token has no export scope")
-	ErrUnreachable       = errors.New("the other Orbit instance is unreachable")
+	ErrUnreachable       = errors.New("the other Nook instance is unreachable")
 	ErrExportTooLarge    = errors.New("the archive is too large")
 	ErrFormatUnsupported = errors.New("the archive is not a supported workspace export")
 	ErrInProgress        = errors.New("another import is in progress")
@@ -363,7 +363,7 @@ type Report struct {
 	Created Created `json:"created"`
 	// SkippedExisting is the records an earlier import of the same source workspace had already created.
 	SkippedExisting uint64 `json:"skipped_existing"`
-	// UnmatchedUsers are source members without an Orbit member of the same email here; their tasks are unassigned
+	// UnmatchedUsers are source members without an Nook member of the same email here; their tasks are unassigned
 	// and their comments and messages are written by the importer with a header.
 	UnmatchedUsers []UnmatchedUser `json:"unmatched_users"`
 	// Failures are the first 200 items that could not be imported.
@@ -394,7 +394,7 @@ func decodeStoredReport(text *string) storedReport {
 	return report
 }
 
-// OrbitImport is an Orbit import. It never contains the token.
+// OrbitImport is an Nook import. It never contains the token.
 type OrbitImport struct {
 	ID id.ID `json:"id"`
 	// Mode is known from the token's scope (URL) or the manifest (upload, once read).
@@ -441,7 +441,7 @@ func (s *Service) exec(ctx context.Context, query string, args ...any) (int64, e
 
 // Create validates the token with the other instance (GET /me), reads the export mode from its scope, checks
 // that the member may run an import of that mode here, stores the token encrypted and queues the fetch. A member
-// has at most one active Orbit import.
+// has at most one active Nook import.
 func (s *Service) Create(ctx context.Context, workspaceID, userID id.ID, rawURL, token string) (OrbitImport, error) {
 	if err := s.requireImporter(ctx, workspaceID, userID, nil); err != nil {
 		return OrbitImport{}, err
@@ -472,10 +472,10 @@ func (s *Service) Create(ctx context.Context, workspaceID, userID id.ID, rawURL,
 	case isClientError(err, clientTokenInvalid):
 		return OrbitImport{}, ErrTokenInvalid
 	case isClientError(err, clientUnreachable):
-		slog.Warn("Orbit import token validation failed", "error", err)
+		slog.Warn("Nook import token validation failed", "error", err)
 		return OrbitImport{}, ErrUnreachable
 	default:
-		slog.Warn("Orbit import token validation refused", "error", err)
+		slog.Warn("Nook import token validation refused", "error", err)
 		return OrbitImport{}, ErrTokenInvalid
 	}
 	mode, ok := me.ExportMode()
@@ -870,7 +870,7 @@ func (s *Service) releaseFinalArchives(ctx context.Context) error {
 			continue
 		}
 		if err := s.archives.Delete(ctx, workspaceID, importID, location); err != nil {
-			slog.Warn("Orbit import archive could not be deleted", "error", err, "import_id", f.id)
+			slog.Warn("Nook import archive could not be deleted", "error", err, "import_id", f.id)
 			continue
 		}
 		if _, err := s.db.Pool().ExecContext(ctx, "UPDATE orbit_imports SET archive_location = NULL WHERE id = $1",

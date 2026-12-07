@@ -73,7 +73,7 @@ func bounced(hard bool, diagnostic string) events.ProviderEvent {
 
 const postshibaSecret = "postshiba-endpoint-secret"
 
-// postshibaBounce is the bounce of the docs' example shape, with Orbit's correlation in unique_args.
+// postshibaBounce is the bounce of the docs' example shape, with Nook's correlation in unique_args.
 var postshibaBounce = `[{"event":"bounce","email":"you@example.com","timestamp":` + strconv.Itoa(now-30) +
 	`,"sg_event_id":"capsule-45","sg_message_id":"abc@capsule.test","smtp-id":"<abc@capsule.test>",` +
 	`"response":"550 5.1.1 The email account that you tried to reach does not exist",` +
@@ -146,7 +146,7 @@ func TestOldTimestampRejected(t *testing.T) {
 
 const mailgunKey = "key-mailgun-webhook-signing"
 
-// mailgunFailed is the docs' "Permanent Failed Event", with Orbit's user-variables.
+// mailgunFailed is the docs' "Permanent Failed Event", with Nook's user-variables.
 func mailgunFailed() map[string]any {
 	return map[string]any{
 		"event": "failed", "id": "2kFItcrLQuKTdp-Ia2Xr7w", "timestamp": json.Number("1793091170.5923693"),
@@ -187,7 +187,7 @@ func TestMailgunValidSignatureParses(t *testing.T) {
 	if list[0].Event.Kind != events.Deferred || list[0].Correlation != nil {
 		t.Fatalf("event %+v", list[0])
 	}
-	// a complaint; an open is not an event Orbit uses
+	// a complaint; an open is not an event Nook uses
 	for kind, expected := range map[string]int{"complained": 1, "opened": 0} {
 		data := mailgunFailed()
 		data["event"] = kind
@@ -241,7 +241,7 @@ func TestResendValidSignatureParses(t *testing.T) {
 		ProviderMessageID: s("56761188-7520-42d8-8898-ff6fc54ce618"), MessageID: s("0190d0c4.abc@one.test"),
 		Recipient: "delivered@resend.dev", AtMs: ms(1_793_091_132_126), Event: bounced(true, "550 5.1.1 user unknown"),
 	}})
-	// a complaint, a delay, and an event Orbit does not use
+	// a complaint, a delay, and an event Nook does not use
 	for kind, expected := range map[string]*events.ProviderEvent{
 		"email.complained":       {Kind: events.Complained},
 		"email.delivery_delayed": {Kind: events.Deferred},

@@ -18,7 +18,7 @@ import { mailProblem, since } from './mailSettingsLib'
 
 const REASON_LABELS: Record<string, string> = { hard_bounce: 'Bounced', complaint: 'Complained', manual: 'Added by hand' }
 
-/** Settings → Mail → Suppressions: addresses Orbit no longer sends to, with search, **Add** and **Remove**. */
+/** Settings → Mail → Suppressions: addresses Nook no longer sends to, with search, **Add** and **Remove**. */
 export function MailSuppressionsPage() {
   if (!useCan('mail.manage')) return <MailManagersOnly title="Suppressions" />
   return <Suppressions />
@@ -33,7 +33,7 @@ function Suppressions() {
   return (
     <SettingsCard
       title="Suppressions"
-      description="Addresses that bounced hard, marked your mail as spam or that you added. Orbit does not send to them, so your domains keep a good reputation. Remove an address only when you know it works again."
+      description="Addresses that bounced hard, marked your mail as spam or that you added. Nook does not send to them, so your domains keep a good reputation. Remove an address only when you know it works again."
       actions={
         <Input
           type="search"
@@ -129,7 +129,7 @@ function SuppressionRow({ row }: { row: MailSuppression }) {
   async function removeRow() {
     const confirmed = await confirmAction({
       title: `Send to ${row.address} again?`,
-      description: 'Orbit sends to it again. If it bounces or complains again, it comes back on the list.',
+      description: 'Nook sends to it again. If it bounces or complains again, it comes back on the list.',
       confirmLabel: 'Remove',
     })
     if (!confirmed) return

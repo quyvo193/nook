@@ -39,7 +39,7 @@ const (
 	LinkKindEmbed
 )
 
-// LinkTarget is what a link or embed target of an Obsidian note points to in Orbit: a
+// LinkTarget is what a link or embed target of an Obsidian note points to in Nook: a
 // LinkTargetPage, LinkTargetImage or LinkTargetFile.
 type LinkTarget interface{ isLinkTarget() }
 

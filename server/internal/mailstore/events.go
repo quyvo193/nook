@@ -2,7 +2,7 @@ package mailstore
 
 // Provider events (spec §5.7), what a send route's provider reports after it took a message.
 //
-//   - Matching. An event names a recipient by the provider's message ID, else by the correlation value Orbit put on
+//   - Matching. An event names a recipient by the provider's message ID, else by the correlation value Nook put on
 //     the message (the outbound recipient's ID, {outbound}:{recipient}, or the outbound's ID with the address), else
 //     by the sent message's Message-ID header with the address. The recipient must have gone through the route in
 //     the event's URL (the route of its last attempt, mail_outbound_recipients.route_id, else the message's
@@ -14,7 +14,7 @@ package mailstore
 //     when the diagnostic has no code; `gave_up` otherwise (never suppressed). The thread goes back to the Inbox,
 //     unread. A bounce of a recipient still `sending` asks the provider to send the event again (EventBusy). A
 //     complaint suppresses the address (reason `complaint`) and leaves the recipient as it is. A temporary failure
-//     makes a `delivered` recipient `deferred` with no next attempt: the provider retries, Orbit does not. A
+//     makes a `delivered` recipient `deferred` with no next attempt: the provider retries, Nook does not. A
 //     delivery makes a recipient that is not final (`queued`, `sending`, `deferred`) `delivered`, whatever its time.
 //     A deferral counts only when it is newer than the row's last change (updated_at); one without a time is
 //     ignored. A provider-deferred row with no last word ProviderDeferGiveUpMs after it went bounces as given up
@@ -70,7 +70,7 @@ const (
 const eventRecipientColumns = "r.id, r.outbound_id, r.workspace_id, r.address, r.status, r.retried_at, r.updated_at"
 
 // ProviderDeferGiveUpMs is how long a recipient that a provider deferred may wait for the provider's last word,
-// from when it went (released_at): then it bounces as given up, like Orbit's own retries.
+// from when it went (released_at): then it bounces as given up, like Nook's own retries.
 const ProviderDeferGiveUpMs int64 = 5 * 24 * 3_600_000
 
 type eventRecipient struct {
@@ -318,7 +318,7 @@ func (s *Store) ApplyProviderEvent(ctx context.Context, routeID id.ID, event *ev
 			outcome = EventApplied
 		}
 	case events.Delivered:
-		// delivery wins over any deferral, whatever its time: a row Orbit deferred or is sending is not sent
+		// delivery wins over any deferral, whatever its time: a row Nook deferred or is sending is not sent
 		// again; the late result of an attempt in flight changes nothing (RecordOutcomes needs `sending`)
 		changedStatus, err = execChanged(ctx, tx, "UPDATE mail_outbound_recipients SET status = 'delivered', "+
 			"next_attempt_at = NULL, attempt_id = NULL, last_response = NULL, updated_at = $1 "+

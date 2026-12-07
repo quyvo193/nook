@@ -7,7 +7,7 @@ import { personName, senderColor } from '@/features/mail/mailLib'
 
 /**
  * The avatar of a mail person: a colour of the address; with `trusted`, the member with that account address (photo
- * and colour). Trusted means Orbit sent the message or DMARC confirmed the sender's domain: a forged From must not
+ * and colour). Trusted means Nook sent the message or DMARC confirmed the sender's domain: a forged From must not
  * get a member's photo.
  */
 export type AvatarOf = (person: MailPerson | null | undefined, name?: string, trusted?: boolean) => AvatarPerson

@@ -63,7 +63,7 @@ func newHarness(t *testing.T, database *db.Database) *harness {
 
 	h := &harness{t: t, database: database, service: service, fake: fake, router: router}
 	ownerID := person(t, database, "owner@example.com", "Owner")
-	h.workspaceID = testdb.Workspace(t, database, ownerID, "Orbit")
+	h.workspaceID = testdb.Workspace(t, database, ownerID, "Nook")
 	h.owner = testdb.Session(t, database, ownerID)
 	h.memberID = person(t, database, "member@example.com", "Member")
 	testdb.Member(t, database, h.workspaceID, h.memberID, "member")

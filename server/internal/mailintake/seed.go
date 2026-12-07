@@ -135,11 +135,11 @@ func SeedMail(ctx context.Context, database *db.Database, store *mailstore.Store
 		}
 		return seedMailbox{addressID: *addressID, localPart: localPart}, nil
 	}
-	dev, err := mailbox(mailstore.MailboxKindPersonal, "Orbit Developer", "dev", &developerMembership, nil)
+	dev, err := mailbox(mailstore.MailboxKindPersonal, "Nook Developer", "dev", &developerMembership, nil)
 	if err != nil {
 		return err
 	}
-	memberBox, err := mailbox(mailstore.MailboxKindPersonal, "Orbit Member", "member", &memberMembership, nil)
+	memberBox, err := mailbox(mailstore.MailboxKindPersonal, "Nook Member", "member", &memberMembership, nil)
 	if err != nil {
 		return err
 	}
@@ -253,7 +253,7 @@ type seedMessage struct{ from, raw string }
 
 // Oldest first.
 var developerMessages = []seedMessage{
-	{"news@updates.example", `From: Orbit Weekly <news@updates.example>
+	{"news@updates.example", `From: Nook Weekly <news@updates.example>
 To: {rcpt}
 Subject: This week: keyboard shortcuts everywhere
 Date: Mon, 16 Nov 2026 08:00:00 +0000
@@ -291,7 +291,7 @@ JVBERi0xLjQKJcTl8uXrp/Og0MTGCjEgMCBvYmoKPDwgL1R5cGUgL0NhdGFsb2cgPj4KZW5kb2JqCnRy
 `},
 	{"dana@acme.example", `From: Dana Whitfield <dana@acme.example>
 To: {rcpt}
-Cc: Lee Park <lee@acme.example>, Orbit Member <member@orbit.test>
+Cc: Lee Park <lee@acme.example>, Nook Member <member@orbit.test>
 Subject: Quarterly report draft
 Date: Thu, 19 Nov 2026 09:30:00 +0000
 Message-ID: <report-1@acme.example>
@@ -306,7 +306,7 @@ Dana
 `},
 	{"lee@acme.example", `From: Lee Park <lee@acme.example>
 To: Dana Whitfield <dana@acme.example>, {rcpt}
-Cc: Orbit Member <member@orbit.test>
+Cc: Nook Member <member@orbit.test>
 Subject: Re: Quarterly report draft
 Date: Thu, 19 Nov 2026 11:05:00 +0000
 Message-ID: <report-2@acme.example>

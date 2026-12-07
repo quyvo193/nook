@@ -6,7 +6,7 @@ import (
 	"encoding/base64"
 )
 
-// AppRedirect is the Orbit app's redirect URI for provider and passkey sign-in.
+// AppRedirect is the Nook app's redirect URI for provider and passkey sign-in.
 const AppRedirect = "orbit://auth/callback"
 
 // pkceChallenge is base64url(sha256(verifier)) (RFC 7636 S256).

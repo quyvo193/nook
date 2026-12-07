@@ -38,8 +38,8 @@ type ExpirationValue = typeof EXPIRATION_OPTIONS[number]['value']
 /** An export scope stands alone on a personal token, so it is a kind of token, not an access level. */
 const TOKEN_KINDS = [
   { value: 'access', label: 'Tasks, docs, chat and mail', description: 'For scripts, bots and AI clients.' },
-  { value: 'workspace:export', label: 'Workspace export', description: 'Lets another Orbit instance import this workspace as you see it: tasks, docs, chat and files.' },
-  { value: 'workspace:export:personal', label: 'Personal export', description: 'Lets another Orbit instance import only your private docs, your private channels and your DMs.' },
+  { value: 'workspace:export', label: 'Workspace export', description: 'Lets another Nook instance import this workspace as you see it: tasks, docs, chat and files.' },
+  { value: 'workspace:export:personal', label: 'Personal export', description: 'Lets another Nook instance import only your private docs, your private channels and your DMs.' },
 ] as const
 
 type TokenKind = typeof TOKEN_KINDS[number]['value']
@@ -82,7 +82,7 @@ function ApiTokens() {
 
   if (!canManage && !canExportPersonal) return <SettingsCard title="API tokens"><p className="m-0 text-muted-foreground">Only workspace owners and administrators can manage API tokens.</p></SettingsCard>
 
-  return <SettingsCard title="API tokens" description={canManage ? 'Personal tokens, and tokens of non-login service accounts for integrations. A secret is shown only once.' : 'Personal export tokens let another Orbit instance import your private docs, private channels and DMs. A secret is shown only once.'} actions={<Button type="button" onClick={() => setCreating(true)}>Create token</Button>} flush>
+  return <SettingsCard title="API tokens" description={canManage ? 'Personal tokens, and tokens of non-login service accounts for integrations. A secret is shown only once.' : 'Personal export tokens let another Nook instance import your private docs, private channels and DMs. A secret is shown only once.'} actions={<Button type="button" onClick={() => setCreating(true)}>Create token</Button>} flush>
     {issuedToken ? <div className="m-4 grid gap-2.5 rounded-lg border border-primary bg-primary/10 p-3 text-xs" role="status"><strong>Copy this token now. You cannot see it again.</strong><div className="flex items-center gap-2"><code className="min-w-0 flex-1 [overflow-wrap:anywhere] select-all">{issuedToken}</code><Button variant="outline" type="button" onClick={() => { void writeClipboard(issuedToken).then(() => { setCopied(true); toast('Token copied') }, () => toast.error('Could not copy the token.')) }}><Copy className="size-4" /> {copied ? 'Copied' : 'Copy'}</Button></div></div> : null}
     <div className={issuedToken ? 'flex flex-col divide-y border-t' : 'flex flex-col divide-y'}>
       {tokens.isPending ? <SettingsRow><LoadingText>Loading API tokens…</LoadingText></SettingsRow> : null}
@@ -150,7 +150,7 @@ function CreateTokenDialog({ canManage, projects, projectsLoading, onClose, onCr
       </DialogHeader>
       <form id="api-token-form" onSubmit={(event) => void submit(event).catch(() => undefined)}>
         <FieldGrid>
-        <Field><FieldLabel htmlFor="api-token-name">Name <RequiredMark /></FieldLabel><Input id="api-token-name" autoFocus value={name} maxLength={100} onChange={(event) => setName(event.target.value)} placeholder={access ? 'Discord bot' : 'Orbit import'} /></Field>
+        <Field><FieldLabel htmlFor="api-token-name">Name <RequiredMark /></FieldLabel><Input id="api-token-name" autoFocus value={name} maxLength={100} onChange={(event) => setName(event.target.value)} placeholder={access ? 'Discord bot' : 'Nook import'} /></Field>
         <Field>
           <FieldLabel htmlFor="api-token-expiration">Expiration</FieldLabel>
           {/* `items` lets Select.Value render the option label instead of the raw value. */}

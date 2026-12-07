@@ -152,7 +152,7 @@ function StepIcon({ state, index }: { state: StepState; index: number }) {
 
 /**
  * One setup step: a header that opens and closes it, then its records. `extra` goes above the records (the route
- * select, a note); `blocked` replaces them when Orbit cannot say what to publish.
+ * select, a note); `blocked` replaces them when Nook cannot say what to publish.
  */
 export function SetupStepRow({ step, index, open, onToggle, zone, checked, extra, blocked, first }: { step: Omit<SetupStep, 'key'>; index: number; open: boolean; onToggle: () => void; zone: string; checked: boolean; extra?: ReactNode; blocked?: ReactNode; first: boolean }) {
   const { colors, scheme } = useTheme()

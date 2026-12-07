@@ -97,7 +97,7 @@ func allows(policy config.FramePolicy, origin string) bool {
 }
 
 // framedOrigin is the origin of a page URL as frame-src writes it, when the policy lets the app frame it. Never
-// Orbit's own origin: a sandbox with scripts and the same origin is no sandbox.
+// Nook's own origin: a sandbox with scripts and the same origin is no sandbox.
 func framedOrigin(policy config.FramePolicy, url, publicOrigin string) (string, bool) {
 	serialized, _, ok := parseHTTPS(url)
 	if !ok {

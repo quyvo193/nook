@@ -18,12 +18,12 @@ import (
 	"github.com/coollabsio/orbit/server/internal/testdb"
 )
 
-// rustPasswordHash is a hash of "password" that Orbit 0.5.1 made (dev seed).
+// rustPasswordHash is a hash of "password" that Nook 0.5.1 made (dev seed).
 const rustPasswordHash = "$argon2id$v=19$m=19456,t=2,p=1$WUH9bzy7j6QyIqQ+iO+WUA$E+J7gy74Md7ZnwnccCH7oMqGdoj/u2SDc5QLvOzKMpA"
 
 var testAppKey = [32]byte{1, 2, 3, 4, 5, 6, 7, 8, 9}
 
-// server is one Orbit server's auth routes on the test database; two of them share the database like two
+// server is one Nook server's auth routes on the test database; two of them share the database like two
 // servers behind a load balancer.
 func server(database *db.Database) *httpx.Router {
 	router := httpx.NewRouter()
@@ -96,7 +96,7 @@ func makeRoot(t *testing.T, database *db.Database, userID id.ID) {
 
 const login = `{"email":"ada@example.com","password":"password"}`
 
-// A browser signs in with a hash that Orbit 0.5.1 made, gets a cookie, and signing out ends that session.
+// A browser signs in with a hash that Nook 0.5.1 made, gets a cookie, and signing out ends that session.
 func TestBrowserSignInAndSignOut(t *testing.T) {
 	testdb.EachBackendNamed(t, "go_d1_id_", func(t *testing.T, database *db.Database) {
 		passwordUser(t, database, "ada@example.com")
@@ -174,7 +174,7 @@ func TestTwoFactorSignIn(t *testing.T) {
 			t.Fatalf("setup: %d %v", status, setup)
 		}
 		secret, err := base32NoPad.DecodeString(setup["secret"].(string))
-		if err != nil || len(secret) != 20 || !strings.HasPrefix(setup["otpauth_url"].(string), "otpauth://totp/Orbit:ada%40example.com?secret=") {
+		if err != nil || len(secret) != 20 || !strings.HasPrefix(setup["otpauth_url"].(string), "otpauth://totp/Nook:ada%40example.com?secret=") {
 			t.Fatalf("secret %v: %v", setup, err)
 		}
 		code := func() string { return totpCode(secret, uint64(time.Now().Unix())/30) }

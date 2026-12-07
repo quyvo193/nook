@@ -102,7 +102,7 @@ const entries = [...Object.entries(all).map(([name, component]) => [name, compon
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([name, component, weight]) => `  /** reicon ${component}${weight === 'F' ? ' (Filled)' : ''} */\n  ${name}: ${JSON.stringify(outline(component, weight))},`)
 
-/** The pixel "O" of the web's sign-in card, as the web serves it. */
+/** The pixel arch of the web's sign-in card, as the web serves it. */
 const logo = readFileSync(resolve(import.meta.dir, '../../web/public/logo.svg'), 'utf8').trim()
 
 writeFileSync(

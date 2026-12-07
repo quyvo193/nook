@@ -29,9 +29,9 @@ test('a top-level task shows only its own identifier', () => {
 
 test('the trail starts with the project, which opens its task list', () => {
   const opened: string[] = []
-  const project = { id: 'project-1', key: 'ORB', name: 'Orbit', color: '#f2458f' } as Project
+  const project = { id: 'project-1', key: 'ORB', name: 'Nook', color: '#f2458f' } as Project
   const view = render(<TaskBreadcrumb project={project} ancestors={[ref(1)]} identifier="ORB-0031" onOpen={() => {}} onOpenProject={(id) => opened.push(id)} />)
-  expect(view.getByRole('navigation', { name: 'breadcrumb' }).textContent!.startsWith('Orbit')).toBe(true)
-  fireEvent.click(view.getByRole('button', { name: 'Orbit' }))
+  expect(view.getByRole('navigation', { name: 'breadcrumb' }).textContent!.startsWith('Nook')).toBe(true)
+  fireEvent.click(view.getByRole('button', { name: 'Nook' }))
   expect(opened).toEqual(['project-1'])
 })

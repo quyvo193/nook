@@ -1,6 +1,6 @@
 package orbitimport
 
-// The Orbit import API under /api/v1/workspaces/{workspace_id}/imports/orbit. Mirrors the
+// The Nook import API under /api/v1/workspaces/{workspace_id}/imports/orbit. Mirrors the
 // Linear import API: an import is visible only to the member who created it; everyone else (admins included) gets
 // 404. A full import needs an owner or admin of this workspace, a personal one any member but a guest.
 
@@ -43,7 +43,7 @@ func Register(r *httpx.Router, auth *session.Authenticator, service *Service) {
 }
 
 type createBody struct {
-	// URL is the other Orbit instance, https://orbit.example.com.
+	// URL is the other Nook instance, https://orbit.example.com.
 	URL string `json:"url"`
 	// Token is an export API token of the source workspace (workspace:export for a full import,
 	// workspace:export:personal for a personal one). Stored encrypted and deleted once the archive is downloaded.
@@ -180,7 +180,7 @@ func receive(r *http.Request, upload Upload, maxBytes uint64) (uint64, error) {
 	}
 }
 
-// list is the caller's 20 most recent Orbit imports in this workspace (without trees).
+// list is the caller's 20 most recent Nook imports in this workspace (without trees).
 func (h *routes) list(c *httpx.Ctx) error {
 	workspaceID, userID, err := h.scope(c)
 	if err != nil {
@@ -193,7 +193,7 @@ func (h *routes) list(c *httpx.Ctx) error {
 	return c.OK(importList{Imports: imports})
 }
 
-// get is one of the caller's Orbit imports: status, phase, progress and report. The tree (once ready) only with
+// get is one of the caller's Nook imports: status, phase, progress and report. The tree (once ready) only with
 // ?include=tree.
 func (h *routes) get(c *httpx.Ctx) error {
 	var query detailQuery
@@ -260,26 +260,26 @@ func problem(err error) error {
 		return httpx.Validation(invalid.Field)
 	case errors.Is(err, ErrAppKeyMissing):
 		return httpx.NewError(http.StatusConflict, "app_key_missing", "App key missing",
-			"The server app key (ORBIT_APP_KEY) must be configured before importing from another Orbit.")
+			"The server app key (ORBIT_APP_KEY) must be configured before importing from another Nook.")
 	case errors.Is(err, ErrURLInvalid):
 		return httpx.NewError(http.StatusUnprocessableEntity, "orbit_url_invalid", "Instance URL invalid",
-			"Enter the other Orbit's address as https://orbit.example.com.")
+			"Enter the other Nook's address as https://orbit.example.com.")
 	case errors.Is(err, ErrTokenInvalid):
 		return httpx.NewError(http.StatusUnprocessableEntity, "orbit_token_invalid", "API token invalid",
-			"The other Orbit rejected the API token. Paste a valid export token.")
+			"The other Nook rejected the API token. Paste a valid export token.")
 	case errors.Is(err, ErrScopeMissing):
 		return httpx.NewError(http.StatusUnprocessableEntity, "orbit_scope_missing", "Export scope missing",
 			"The API token is not an export token. Create one with the workspace:export or "+
 				"workspace:export:personal scope.")
 	case errors.Is(err, ErrUnreachable):
-		return httpx.NewError(http.StatusBadGateway, "orbit_unreachable", "Orbit instance unreachable",
-			"The other Orbit could not be reached. Check the address and try again in a moment.")
+		return httpx.NewError(http.StatusBadGateway, "orbit_unreachable", "Nook instance unreachable",
+			"The other Nook could not be reached. Check the address and try again in a moment.")
 	case errors.Is(err, ErrExportTooLarge):
 		return httpx.NewError(http.StatusRequestEntityTooLarge, "orbit_export_too_large", "Export too large",
 			"The archive is larger than the server's import limit.")
 	case errors.Is(err, ErrFormatUnsupported):
-		return httpx.NewError(http.StatusUnprocessableEntity, "orbit_format_unsupported", "Not an Orbit export",
-			"Upload the ZIP archive of an Orbit workspace export.")
+		return httpx.NewError(http.StatusUnprocessableEntity, "orbit_format_unsupported", "Not an Nook export",
+			"Upload the ZIP archive of an Nook workspace export.")
 	case errors.Is(err, ErrInProgress):
 		return httpx.NewError(http.StatusConflict, "import_in_progress", "Import in progress",
 			"You already have an import running. Wait for it to finish or cancel it.")
@@ -290,6 +290,6 @@ func problem(err error) error {
 		return httpx.NewError(http.StatusForbidden, "forbidden", "Forbidden",
 			"A full import needs a workspace owner or administrator.")
 	}
-	slog.Error("Orbit import storage failed", "error", err)
+	slog.Error("Nook import storage failed", "error", err)
 	return httpx.Internal(err)
 }

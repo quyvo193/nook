@@ -147,7 +147,7 @@ func TestSerdeParse(t *testing.T) {
 	}
 }
 
-// TestSerdeAgainstRust compares serdeParse with a running Orbit 0.5.1 server (the last Rust release):
+// TestSerdeAgainstRust compares serdeParse with a running Nook 0.5.1 server (the last Rust release):
 //
 //	MCP_SERDE_PROBE_URL=http://127.0.0.1:24222/mcp MCP_SERDE_PROBE_TOKENS=tok1,tok2 go test -run TestSerdeAgainstRust
 //

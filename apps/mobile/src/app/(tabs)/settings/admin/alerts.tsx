@@ -10,7 +10,7 @@ import { Button, Text } from '../../../../ui'
 
 /**
  * The web's Admin → Alerts: the instance problems that need an admin (a failed mail certificate renewal, a certificate
- * that expires soon, a Cloudflare TXT record Orbit could not delete, a failed scheduled backup). Open takes the admin to
+ * that expires soon, a Cloudflare TXT record Nook could not delete, a failed scheduled backup). Open takes the admin to
  * the screen that fixes it; Dismiss ends the alert now.
  */
 export default function AdminAlertsScreen() {
@@ -22,7 +22,7 @@ export default function AdminAlertsScreen() {
     <AdminShell onRefresh={() => alerts.refetch()}>
       <SettingsCard
         title="Alerts"
-        description="Orbit opens an alert when something needs an admin. An alert ends by itself when the problem ends. When System email is set, admins also get an email when a certificate renewal or a backup fails."
+        description="Nook opens an alert when something needs an admin. An alert ends by itself when the problem ends. When System email is set, admins also get an email when a certificate renewal or a backup fails."
         flush
       >
         {notice ? (

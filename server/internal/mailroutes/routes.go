@@ -163,7 +163,7 @@ func detail(code string) string {
 
 var details = map[string]string{
 	"mail_forbidden":       "Only workspace owners and admins can manage mail.",
-	"mail_disabled":        "Mail is off on this Orbit server. An instance admin can turn it on.",
+	"mail_disabled":        "Mail is off on this Nook server. An instance admin can turn it on.",
 	"domain_claimed":       "This domain, a parent domain or a subdomain of it belongs to another workspace.",
 	"domain_exists":        "This workspace has this domain already.",
 	"domain_has_mailboxes": "Remove the addresses on this domain first.",
@@ -176,12 +176,12 @@ var details = map[string]string{
 	"label_exists":        "A label with this name exists already.",
 	"receipt_not_failed":  "Only a failed message, or one that has waited for over an hour, can be retried.",
 	"domain_not_verified": "A test message needs a verified domain.",
-	"workspace_providers_disabled": "This Orbit server does not let workspaces add their own mail providers. An " +
+	"workspace_providers_disabled": "This Nook server does not let workspaces add their own mail providers. An " +
 		"instance admin can turn it on.",
 	"rotation_pending":     "A new DKIM key waits for its DNS record. Publish it, or wait for the check, first.",
 	"route_is_default":     "Choose another default route, or clear it, first.",
 	"route_in_use":         "Use another route on the domains that use this one first.",
-	"direct_not_available": "Orbit Cloud does not send mail directly. Use an SMTP relay or an email API route.",
+	"direct_not_available": "Nook Cloud does not send mail directly. Use an SMTP relay or an email API route.",
 	"hostname_required":    "Sending directly needs the mail server's host name. Set it in Admin → Mail.",
 	"private_host_refused": "This host is on a private network or is not a public address. A workspace route can " +
 		"only use a public mail server.",
@@ -204,7 +204,7 @@ var details = map[string]string{
 	"recipient_not_failed": "Only a recipient that was not delivered can be retried.",
 	"link_forwarded":       "A forwarded file cannot be sent as a link. Remove it or attach it.",
 	"link_inline":          "An image in the message body cannot be sent as a link.",
-	"link_origin_missing": "File links need a public address for this Orbit server (ORBIT_PUBLIC_ORIGIN or " +
+	"link_origin_missing": "File links need a public address for this Nook server (ORBIT_PUBLIC_ORIGIN or " +
 		"ORBIT_MAIL_CONTENT_ORIGIN).",
 	"inline_not_image": "Only a PNG, JPEG, GIF or WebP image can go in the message body.",
 	"reserved_address": "This address is reserved for bounces. Choose another one.",

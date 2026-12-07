@@ -173,7 +173,7 @@ func TestSettingsRules(t *testing.T) {
 		if err := self.SetRegistrationOpen(ctx, a.root, true, "r", now); !errors.Is(err, ErrEmailNotConfigured) {
 			t.Fatalf("open without a mail server: %v", err)
 		}
-		// Self-hosted, a sign-in provider confirms new emails; Orbit Cloud needs the mail server.
+		// Self-hosted, a sign-in provider confirms new emails; Nook Cloud needs the mail server.
 		exec(t, database, "INSERT INTO sign_in_providers (provider, client_id, client_secret, created_at, updated_at) "+
 			"VALUES ('github', 'id', $1, $2, $2)", []byte{1}, now)
 		if err := cloud.SetRegistrationOpen(ctx, a.root, true, "r", now); !errors.Is(err, ErrEmailNotConfigured) {

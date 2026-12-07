@@ -145,7 +145,7 @@ func Build(ctx context.Context, cfg config.Config, options Options) (*App, error
 	}
 	uploads := files.NewUploadService(database, blobStore, backups.AttachmentMutations(), uploadLimits)
 	if _, err := uploads.Reconcile(ctx, time.Now().UnixMilli()); err != nil {
-		// An unreachable bucket must not keep Orbit from starting; the reconcile service retries.
+		// An unreachable bucket must not keep Nook from starting; the reconcile service retries.
 		var s3Error *files.S3Error
 		if !errors.As(err, &s3Error) {
 			return fail(fmt.Errorf("writable storage readiness failed before listener bind: %w", err))

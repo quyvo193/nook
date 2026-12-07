@@ -71,7 +71,7 @@ func (e *ProxyError) Error() string {
 
 func (e *ProxyError) Unwrap() error { return e.Err }
 
-// ioErrorText is the text that Orbit 0.5.1 gave for a short stream; other errors keep Go's text.
+// ioErrorText is the text that Nook 0.5.1 gave for a short stream; other errors keep Go's text.
 func ioErrorText(err error) string {
 	if errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) {
 		return "early eof"
@@ -183,7 +183,7 @@ func checkTlvs(fixed, body []byte, addressLen int) error {
 	return nil
 }
 
-// crc32cUpdate is CRC-32C (Castagnoli, reflected polynomial 0x82F63B78), bitwise like the code of Orbit 0.5.1.
+// crc32cUpdate is CRC-32C (Castagnoli, reflected polynomial 0x82F63B78), bitwise like the code of Nook 0.5.1.
 func crc32cUpdate(crc uint32, b []byte) uint32 {
 	for _, c := range b {
 		crc ^= uint32(c)

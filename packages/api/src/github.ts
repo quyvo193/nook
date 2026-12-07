@@ -1,4 +1,4 @@
-/** GitHub pull requests in Orbit: their URLs, Orbit paths and patches. Shared by the web and mobile apps. No React. */
+/** GitHub pull requests in Nook: their URLs, Nook paths and patches. Shared by the web and mobile apps. No React. */
 
 export type PullRef = { owner: string; repo: string; number: number }
 
@@ -17,7 +17,7 @@ export function parseGithubPullUrl(url: string): PullRef | null {
   return { owner, repo, number }
 }
 
-/** The Orbit path of a pull request; with `commentId` (a review comment's database id) it opens that thread. */
+/** The Nook path of a pull request; with `commentId` (a review comment's database id) it opens that thread. */
 export function pullPath(ref: PullRef, commentId?: number): string {
   const path = `/tasks/pulls/${encodeURIComponent(ref.owner)}/${encodeURIComponent(ref.repo)}/${ref.number}`
   return commentId === undefined ? path : `${path}?comment=${commentId}`

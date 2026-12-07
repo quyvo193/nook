@@ -117,7 +117,7 @@ export default function ActivityScreen() {
                   {item.import_id ? (
                     <Icon name="import" size={16} color={colors.mutedForeground} />
                   ) : item.kind.startsWith('github_') && item.actor_user_id === item.recipient_user_id ? (
-                    // who acted on GitHub has no Orbit account: a code glyph, not the reader's own initial
+                    // who acted on GitHub has no Nook account: a code glyph, not the reader's own initial
                     <Icon name="code" size={16} color={colors.mutedForeground} />
                   ) : (
                     <Text className="text-[14px] leading-[20px] text-muted-foreground">{(actor?.name ?? '?').charAt(0).toUpperCase()}</Text>

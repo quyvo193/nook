@@ -24,7 +24,7 @@ const SOURCE: FlowSource<'obsidian'> = {
   detail: (item) => item.file_name,
   scanning: (item) => ({ headline: `Reading “${item.file_name}”…`, text: 'Checking the archive and listing its notes. Large vaults take a minute.' }),
   cancel: {
-    before: 'Orbit deletes the uploaded file. You can start a new import at any time.',
+    before: 'Nook deletes the uploaded file. You can start a new import at any time.',
     started: 'Pages already imported stay. Empty pages the import created but did not fill yet are moved to the trash.',
   },
   importing: {

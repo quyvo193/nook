@@ -1,7 +1,7 @@
 package doc
 
 // Golden tests of MarkdownToBlocksWithSpans, ObsidianToBlocks and ObsidianLinks against the
-// oracle of the Orbit 0.5.1 server (see golden_test.go): one small input per branch of the importer. Made-up
+// oracle of the Nook 0.5.1 server (see golden_test.go): one small input per branch of the importer. Made-up
 // content only.
 
 import (

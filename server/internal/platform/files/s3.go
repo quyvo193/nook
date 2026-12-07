@@ -52,7 +52,7 @@ const (
 	readTimeout = 120 * time.Second
 )
 
-// S3Config is a bucket and the key prefix under which Orbit stores its objects.
+// S3Config is a bucket and the key prefix under which Nook stores its objects.
 type S3Config struct {
 	// `https://s3.eu-central-1.amazonaws.com`, `https://<account>.r2.cloudflarestorage.com`, `http://minio:9000`.
 	Endpoint string
@@ -198,7 +198,7 @@ func (e *S3Error) Error() string {
 
 func (e *S3Error) Unwrap() error { return e.Err }
 
-// rustDuration writes whole seconds as in the error texts of Orbit 0.5.1 (`60s`).
+// rustDuration writes whole seconds as in the error texts of Nook 0.5.1 (`60s`).
 func rustDuration(d time.Duration) string {
 	if d%time.Second == 0 {
 		return strconv.FormatInt(int64(d/time.Second), 10) + "s"

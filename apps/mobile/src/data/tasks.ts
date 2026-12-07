@@ -505,7 +505,7 @@ export interface InlineFile {
 const INLINE_FILE = /(!?)\[((?:\\.|[^\]\\])*)\]\(<?(\/api\/v1\/workspaces\/[0-9a-f-]+\/tasks\/[0-9a-f-]+\/(?:comments\/[0-9a-f-]+\/)?attachments\/[0-9a-f-]+\/download)>?\)/gi
 
 /**
- * The files a markdown body (a comment, a description) links from this Orbit, and the text without them. The app
+ * The files a markdown body (a comment, a description) links from this Nook, and the text without them. The app
  * shows them as attachments instead of their markdown.
  */
 export function splitInlineFiles(markdown: string): { text: string; files: InlineFile[] } {

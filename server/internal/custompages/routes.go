@@ -43,7 +43,7 @@ type createBody struct {
 	// 1 to 60 characters after trimming.
 	Name string  `json:"name"`
 	Icon *string `json:"icon"`
-	// An https URL that the policy allows, not on Orbit's own origin.
+	// An https URL that the policy allows, not on Nook's own origin.
 	URL        string `json:"url"`
 	AdminsOnly bool   `json:"admins_only" default:""`
 }
@@ -236,7 +236,7 @@ func (h *routes) pageURL(c *httpx.Ctx, value string) (string, error) {
 		return "", problem(err)
 	}
 	if _, ok := framedOrigin(policy, url, h.store.publicOrigin); !ok {
-		detail := "A custom page cannot show Orbit itself."
+		detail := "A custom page cannot show Nook itself."
 		switch policy.Mode {
 		case ModeOff:
 			detail = "Custom pages are off on this server."

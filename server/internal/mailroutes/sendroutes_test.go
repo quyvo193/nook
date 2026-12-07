@@ -42,7 +42,7 @@ func srSetup(t *testing.T, database *db.Database, hostname string, cloud bool) *
 	t.Helper()
 	f := &srFixture{t: t, ctx: context.Background(), database: database, tokens: map[id.ID]string{}}
 	f.owner = testdb.User(t, database, "owner@example.com")
-	f.first = testdb.Workspace(t, database, f.owner, "Orbit")
+	f.first = testdb.Workspace(t, database, f.owner, "Nook")
 	f.admin = testdb.User(t, database, "admin@example.com")
 	testdb.Member(t, database, f.first, f.admin, "admin")
 	f.member = testdb.User(t, database, "member@example.com")
@@ -415,7 +415,7 @@ func TestSendRouteFromProvider(t *testing.T) {
 			*secrets.WebhookSecret != "whsec_events" {
 			t.Fatalf("secrets: %+v %v", secrets, err)
 		}
-		// Postmark: the webhook login is Orbit's, the server token is missing
+		// Postmark: the webhook login is Nook's, the server token is missing
 		_, postmark := f.adminCall("POST", "/providers", map[string]any{"kind": "postmark", "name": "Postmark"})
 		postmarkPath := "/providers/" + postmark["id"].(string) + "/send-route"
 		if status, _ := f.adminCall("POST", postmarkPath, map[string]any{}); status != 422 {

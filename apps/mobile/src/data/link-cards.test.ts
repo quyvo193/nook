@@ -13,7 +13,7 @@ test('typed task identifiers become task URLs, not escaped ones or other words',
   expect(extractLinkUrls(linkTaskIds('ENG-12', ['ENG'], origin))).toEqual(['https://orbit.test/tasks/ENG-12'])
 })
 
-test('Orbit URLs of this server name a task, page or view; other URLs name nothing', () => {
+test('Nook URLs of this server name a task, page or view; other URLs name nothing', () => {
   const origin = 'https://orbit.test'
   expect(orbitLinkTarget('https://orbit.test/tasks/ENG-12', origin)).toEqual({ kind: 'task', id: 'ENG-12' })
   expect(orbitLinkTarget('https://orbit.test/views/v1/ENG-3', origin)).toEqual({ kind: 'task', id: 'ENG-3' })

@@ -34,14 +34,14 @@ test('a link below the page address opens that part of the page in a sandbox wit
   expect(frame.getAttribute('sandbox')?.split(' ')).not.toContain('allow-top-navigation')
   expect(frame.getAttribute('referrerpolicy')).toBe('no-referrer')
   expect(screen.getByRole('link', { name: /Open in new tab/ }).getAttribute('href')).toBe(src)
-  // the host stays visible, so the frame cannot pass for Orbit
+  // the host stays visible, so the frame cannot pass for Nook
   expect(screen.getByText('grafana.example.com')).toBeTruthy()
 })
 
 test('a page whose origin the operator removed is not framed', async () => {
   serve({ items: [page], blocked: [page.id] })
   open('/pages/deploys')
-  expect(await screen.findByText('Orbit cannot show this page here.')).toBeTruthy()
+  expect(await screen.findByText('Nook cannot show this page here.')).toBeTruthy()
   expect(screen.queryByTitle('Deploys')).toBeNull()
   expect(screen.getByRole('link', { name: /Open in new tab/ }).getAttribute('href')).toBe(page.url)
 })
@@ -58,6 +58,6 @@ test('a site that the tab CSP still blocks asks for a reload', async () => {
   await screen.findByTitle('Deploys')
   // the origin was added after this tab loaded, so its CSP blocks the frame
   act(() => { document.dispatchEvent(Object.assign(new Event('securitypolicyviolation'), { effectiveDirective: 'frame-src', blockedURI: page.url })) })
-  expect(await screen.findByText('Reload Orbit to show this page.')).toBeTruthy()
+  expect(await screen.findByText('Reload Nook to show this page.')).toBeTruthy()
   expect(screen.queryByTitle('Deploys')).toBeNull()
 })

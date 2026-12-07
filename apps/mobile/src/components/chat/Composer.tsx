@@ -199,7 +199,7 @@ export function Composer({ state, placeholder, nameOf, alsoSendTo }: { state: Co
     const options: ImagePicker.ImagePickerOptions = { mediaTypes: ['images', 'videos'], allowsMultipleSelection: !camera, selectionLimit: 10, quality: 0.9 }
     if (camera) {
       const permission = await ImagePicker.requestCameraPermissionsAsync()
-      if (!permission.granted) return showError('No camera access', new Error('Allow Orbit to use the camera in Settings.'))
+      if (!permission.granted) return showError('No camera access', new Error('Allow Nook to use the camera in Settings.'))
     }
     const result = camera ? await ImagePicker.launchCameraAsync(options) : await ImagePicker.launchImageLibraryAsync(options)
     if (result.canceled) return

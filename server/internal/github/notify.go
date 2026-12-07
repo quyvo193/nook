@@ -1,7 +1,7 @@
 package github
 
-// GitHub pull request events → Orbit inbox notices (pushed by the inbox service). A GitHub account maps
-// to the Orbit member who connected it in this workspace; members without a connection get nothing, because Orbit
+// GitHub pull request events → Nook inbox notices (pushed by the inbox service). A GitHub account maps
+// to the Nook member who connected it in this workspace; members without a connection get nothing, because Nook
 // cannot know who they are. No pull request content is stored: only the repository, the number and who acted.
 
 import (
@@ -165,7 +165,7 @@ func NotifyPullEvent(ctx context.Context, database *db.Database, workspace id.ID
 	if sees == 0 {
 		return nil
 	}
-	// the actor column needs an Orbit user: the recipient stands in for a GitHub account without one
+	// the actor column needs an Nook user: the recipient stands in for a GitHub account without one
 	actorUser := *recipient
 	if actor != nil {
 		actorUser = *actor

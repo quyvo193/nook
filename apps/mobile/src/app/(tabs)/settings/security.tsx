@@ -88,7 +88,7 @@ export default function SecurityScreen() {
   const askDisconnect = (provider: Provider) =>
     setConfirm({
       title: `Disconnect ${providerLabel(provider, options.data?.oidc_name)}?`,
-      description: `You can no longer sign in to Orbit with ${providerLabel(provider, options.data?.oidc_name)}.`,
+      description: `You can no longer sign in to Nook with ${providerLabel(provider, options.data?.oidc_name)}.`,
       confirmLabel: 'Disconnect',
       danger: true,
       onConfirm: () => {
@@ -108,7 +108,7 @@ export default function SecurityScreen() {
     })
 
   const passkeyRows: { key: string; content: ReactNode }[] = [
-    ...(options.data && !passkeysOn ? [{ key: 'domain', content: <View className="flex-1"><Note>Passkeys need Orbit to be opened at a domain name.</Note></View> }] : []),
+    ...(options.data && !passkeysOn ? [{ key: 'domain', content: <View className="flex-1"><Note>Passkeys need Nook to be opened at a domain name.</Note></View> }] : []),
     ...(passkeys.isPending ? [{ key: 'loading', content: <View className="flex-1"><Note loading>Loading passkeys…</Note></View> }] : []),
     ...(passkeys.isError ? [{ key: 'error', content: <><Note error>Passkeys could not be loaded.</Note><Button label="Retry" variant="ghost" onPress={() => void passkeys.refetch()} /></> }] : []),
     ...(passkeys.isSuccess && passkeys.data.length === 0 && passkeysOn ? [{ key: 'empty', content: <View className="flex-1"><Note>No passkeys yet.</Note></View> }] : []),
@@ -123,7 +123,7 @@ export default function SecurityScreen() {
       ),
     })),
     ...(removePasskey.isError ? [{ key: 'remove-error', content: <View className="flex-1"><Note error>The passkey could not be removed. {errorMessage(removePasskey.error)}</Note></View> }] : []),
-    ...(passkeysOn ? [{ key: 'hint', content: <View className="flex-1"><Note>Adding a passkey needs a browser's passkey prompt: add one in Orbit on the web.</Note></View> }] : []),
+    ...(passkeysOn ? [{ key: 'hint', content: <View className="flex-1"><Note>Adding a passkey needs a browser's passkey prompt: add one in Nook on the web.</Note></View> }] : []),
   ]
 
   return (
@@ -166,7 +166,7 @@ export default function SecurityScreen() {
                 variant="outline"
                 loading={pending === 'two_factor'}
                 onPress={() =>
-                  confirmed('Set up an authenticator app', user.has_password ? 'Confirm your password to start.' : 'Orbit may ask you to sign in again to start.', 'Continue', async (password) =>
+                  confirmed('Set up an authenticator app', user.has_password ? 'Confirm your password to start.' : 'Nook may ask you to sign in again to start.', 'Continue', async (password) =>
                     setSetup(await writes.setup.mutateAsync(password)),
                   )
                 }
@@ -188,7 +188,7 @@ export default function SecurityScreen() {
       </SettingsCard>
 
       {rows.length > 0 ? (
-        <SettingsCard title="Connected accounts" description="Sign in to Orbit with these accounts instead of a password." flush>
+        <SettingsCard title="Connected accounts" description="Sign in to Nook with these accounts instead of a password." flush>
           {rows.map(({ provider, account }, index) => (
             <SettingsRow key={provider} first={index === 0}>
               <RowIcon icon={provider} />
@@ -246,7 +246,7 @@ function SetupDialog({ setup, onEnabled, onClose }: { setup: TotpSetup | null; o
   return (
     <Dialog
       visible={setup !== null}
-      title="Add Orbit to your authenticator app"
+      title="Add Nook to your authenticator app"
       description="Open the setup link in an authenticator app on this phone, or scan the QR code from another device, or enter the key by hand. Then enter the code the app shows."
       onClose={onClose}
       footer={
@@ -269,7 +269,7 @@ function SetupDialog({ setup, onEnabled, onClose }: { setup: TotpSetup | null; o
 }
 
 function RecoveryCodesDialog({ codes, onClose }: { codes: { title: string; codes: string[] } | null; onClose: () => void }) {
-  const text = codes ? `Orbit recovery codes\nEach code signs in once in place of an authenticator app code.\n\n${codes.codes.join('\n')}\n` : ''
+  const text = codes ? `Nook recovery codes\nEach code signs in once in place of an authenticator app code.\n\n${codes.codes.join('\n')}\n` : ''
   return (
     <Dialog
       visible={codes !== null}

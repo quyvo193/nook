@@ -160,7 +160,7 @@ func isValidHTTPOrigin(origin string) bool {
 		return true
 	}
 	digits, ok := strings.CutPrefix(port, ":")
-	digits = strings.TrimPrefix(digits, "+") // A leading + is accepted, as earlier Orbit servers did.
+	digits = strings.TrimPrefix(digits, "+") // A leading + is accepted, as earlier Nook servers did.
 	if !ok || digits == "" || len(digits) > 5 {
 		return false
 	}
@@ -204,7 +204,7 @@ func (p *originPolicy) inspectRequest(header http.Header, peer netip.Addr) (insp
 			}
 		}
 	}
-	// Proxies pass the client's X-Request-Id on unchanged, so it is untrusted input: a value Orbit cannot use
+	// Proxies pass the client's X-Request-Id on unchanged, so it is untrusted input: a value Nook cannot use
 	// gets a server-generated ID instead of failing the request (issue #52).
 	if values := header.Values("X-Request-Id"); len(values) > 0 && allEqual(values) && visibleASCII(values[0]) &&
 		validRequestID(values[0]) {

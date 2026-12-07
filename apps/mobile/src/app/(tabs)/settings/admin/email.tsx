@@ -38,7 +38,7 @@ export default function AdminEmailScreen() {
 
 function EmailCard({ smtp, locked }: { smtp: SmtpView | null; locked: boolean }) {
   const { user } = useOrbit()
-  // Orbit Cloud always needs a mail server: it can be replaced, not removed.
+  // Nook Cloud always needs a mail server: it can be replaced, not removed.
   const cloud = useAuthOptions().data?.billing_enabled ?? false
   const save = useSaveSmtp()
   const remove = useRemoveSmtp()
@@ -57,7 +57,7 @@ function EmailCard({ smtp, locked }: { smtp: SmtpView | null; locked: boolean })
   return (
     <SettingsCard
       title="System email"
-      description="The SMTP server for Orbit's own messages: invitations, sign-up links, password reset links and email changes. The Mail app uses Admin → Mail."
+      description="The SMTP server for Nook's own messages: invitations, sign-up links, password reset links and email changes. The Mail app uses Admin → Mail."
       actions={
         smtp ? (
           <>
@@ -70,7 +70,7 @@ function EmailCard({ smtp, locked }: { smtp: SmtpView | null; locked: boolean })
                 onPress={() =>
                   setConfirm({
                     title: 'Remove the mail server?',
-                    description: 'Orbit stops sending invitations and password reset links by email, and registration closes.',
+                    description: 'Nook stops sending invitations and password reset links by email, and registration closes.',
                     confirmLabel: 'Remove',
                     danger: true,
                     onConfirm: () => remove.mutate(undefined, stored),
@@ -106,7 +106,7 @@ function EmailCard({ smtp, locked }: { smtp: SmtpView | null; locked: boolean })
           onChangeText={set('password')}
         />
         <Input label="From address" required placeholder="orbit@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} editable={!locked} value={draft.from_address} onChangeText={set('from_address')} />
-        <Input label="From name" placeholder="Orbit" editable={!locked} value={draft.from_name} onChangeText={set('from_name')} />
+        <Input label="From name" placeholder="Nook" editable={!locked} value={draft.from_name} onChangeText={set('from_name')} />
         {locked ? <SetByEnvironment variable="ORBIT_SMTP_*" /> : null}
         {save.isError ? <Note error>{errorMessage(save.error)}</Note> : null}
         {remove.isError ? <Note error>{errorMessage(remove.error)}</Note> : null}
@@ -114,7 +114,7 @@ function EmailCard({ smtp, locked }: { smtp: SmtpView | null; locked: boolean })
         {test.isSuccess ? <Note>Test email sent to {user.email}.</Note> : null}
         {save.isSuccess ? <Note>Mail settings saved.</Note> : null}
         <View className="flex-row items-center justify-end gap-3">
-          {cloud && smtp && !locked ? <Text className="flex-1 text-[12px] leading-[16px] text-muted-foreground">Orbit Cloud needs a mail server. Save a different one instead.</Text> : null}
+          {cloud && smtp && !locked ? <Text className="flex-1 text-[12px] leading-[16px] text-muted-foreground">Nook Cloud needs a mail server. Save a different one instead.</Text> : null}
           <Button label={save.isPending ? 'Saving…' : 'Save mail settings'} disabled={locked || save.isPending || !ready} onPress={() => save.mutate(smtpBody(draft), stored)} />
         </View>
       </View>

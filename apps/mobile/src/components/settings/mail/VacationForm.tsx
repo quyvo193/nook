@@ -100,7 +100,7 @@ function VacationFields({ mailboxId, mailboxName, saved, onNotice }: { mailboxId
         <View className="min-w-0 flex-1 gap-0.5">
           <LabelTip
             label="Vacation reply"
-            text={`Orbit answers mail to ${mailboxName} with this reply, at most once a week for each sender. It never answers lists, bulk mail or automatic messages.`}
+            text={`Nook answers mail to ${mailboxName} with this reply, at most once a week for each sender. It never answers lists, bulk mail or automatic messages.`}
             className="font-noto-medium text-[13px] text-foreground"
           />
           {state === 'on' ? <Text className="text-[12px] text-muted-foreground">On now</Text> : null}

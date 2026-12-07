@@ -585,7 +585,7 @@ func parseRustF64(value string) (float64, bool) {
 	return number, true
 }
 
-// The names the cursor fingerprint uses for the filter's enums; cursors from Orbit 0.5.1 keep working.
+// The names the cursor fingerprint uses for the filter's enums; cursors from Nook 0.5.1 keep working.
 var (
 	showCompletedDebug = map[taskfilter.ShowCompleted]string{taskfilter.ShowCompletedAll: "All",
 		taskfilter.ShowCompletedPastWeek: "PastWeek", taskfilter.ShowCompletedPastMonth: "PastMonth",

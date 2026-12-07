@@ -127,7 +127,7 @@ export default function TrashedPageScreen() {
         {page.cover_url ? (
           <Image
             accessibilityLabel="Cover"
-            // a cover on another server loads through Orbit, which hides the reader from it
+            // a cover on another server loads through Nook, which hides the reader from it
             source={serverImage(proxiedImageUrl(page.cover_url, new URL(session.server).origin))}
             className="h-35 w-full bg-muted"
             resizeMode="cover"

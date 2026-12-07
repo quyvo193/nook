@@ -38,7 +38,7 @@ type createBody struct {
 }
 
 type startBody struct {
-	// BoardIDs are boards of the scan tree to import (each becomes a new Orbit project).
+	// BoardIDs are boards of the scan tree to import (each becomes a new Nook project).
 	BoardIDs []string `json:"board_ids"`
 }
 

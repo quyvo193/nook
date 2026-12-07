@@ -3,7 +3,7 @@ package mailroutes
 // Mail providers (provider intake design §5). The root user's instance
 // providers are under /api/v1/admin/mail/providers, a workspace's own under …/workspaces/{id}/mail/providers
 // (owners and admins, while the instance switch allows them). Each provider comes with what to set up at the
-// provider; secrets that Orbit makes are shown once, in the create response.
+// provider; secrets that Nook makes are shown once, in the create response.
 
 import (
 	"strings"
@@ -60,7 +60,7 @@ type mailProviderView struct {
 	DomainCount int64 `json:"domain_count"`
 	// Setup is null for an instance provider listed to a workspace.
 	Setup *mailProviderSetup `json:"setup"`
-	// GeneratedSecrets is the secrets Orbit made (Cloudflare, Postmark), only in the response that made them.
+	// GeneratedSecrets is the secrets Nook made (Cloudflare, Postmark), only in the response that made them.
 	GeneratedSecrets map[string]string `json:"generated_secrets"`
 	CreatedAt        timestamp.Millis  `json:"created_at"`
 }
@@ -84,7 +84,7 @@ func (h *handlers) listenerSummary() mailListenerSummary {
 	return mailListenerSummary{Running: h.Listener != nil && h.Listener.Running(), Hostname: h.hostnameOption()}
 }
 
-// mailProviderSecretsBody is the secrets a provider gives (PostShiba, Mailgun, Resend, SES); Orbit makes
+// mailProviderSecretsBody is the secrets a provider gives (PostShiba, Mailgun, Resend, SES); Nook makes
 // Cloudflare's and Postmark's.
 type mailProviderSecretsBody struct {
 	SigningKey      *string `json:"signing_key"`
@@ -142,7 +142,7 @@ func providerSecrets(kind mailstore.ProviderKind, body *mailProviderSecretsBody)
 	case mailstore.ProviderKindSes:
 		secrets.AccessKeyID, secrets.SecretAccessKey = value(body.AccessKeyID), value(body.SecretAccessKey)
 	default:
-		// made by Orbit
+		// made by Nook
 		return nil
 	}
 	if missing {
@@ -187,10 +187,10 @@ func providerSteps(provider *mailstore.MailProvider) []string {
 	case mailstore.ProviderKindPostshiba:
 		return []string{
 			"In PostShiba, add the domain as a sending domain, then open Inbound → Inboxes and select Issue inbox on it.",
-			"Under Where should mail land?, choose Root domain (or a subdomain, and add that subdomain to Orbit instead). Set Address to * so every address reaches Orbit.",
-			"Set Webhook URL to the webhook URL and Webhook format to PostShiba JSON. Copy the inbox's signing secret, and an API key of a team admin (Orbit reads the raw message with it), into this provider.",
+			"Under Where should mail land?, choose Root domain (or a subdomain, and add that subdomain to Nook instead). Set Address to * so every address reaches Nook.",
+			"Set Webhook URL to the webhook URL and Webhook format to PostShiba JSON. Copy the inbox's signing secret, and an API key of a team admin (Nook reads the raw message with it), into this provider.",
 			"Publish the MX record that the inbox shows (inbound.postshiba.com) and select Check MX.",
-			"In Orbit, route the domain to this provider.",
+			"In Nook, route the domain to this provider.",
 		}
 	case mailstore.ProviderKindCloudflare:
 		return []string{
@@ -198,36 +198,36 @@ func providerSteps(provider *mailstore.MailProvider) []string {
 			"In Workers & Pages, create a Worker, paste the script below and deploy it.",
 			"In the Worker's settings, add the variable ORBIT_WEBHOOK_URL with the webhook URL, and the secret ORBIT_SIGNING_SECRET with the signing secret.",
 			"In Email Routing → Routing rules, set the catch-all address to Send to a Worker, with this Worker.",
-			"In Orbit, route the domain to this provider.",
+			"In Nook, route the domain to this provider.",
 		}
 	case mailstore.ProviderKindPostmark:
 		return []string{
 			"In Postmark, open the server, then the Default Inbound Stream → Settings.",
 			"Set the inbound webhook URL to the webhook URL with its credentials, and turn on Include raw email content in JSON payload.",
 			"Add the domain as the inbound domain, and point its MX record to inbound.postmarkapp.com.",
-			"In Orbit, route the domain to this provider.",
+			"In Nook, route the domain to this provider.",
 		}
 	case mailstore.ProviderKindMailgun:
 		return []string{
 			"In Mailgun, add the domain and publish the MX records that Mailgun shows.",
 			"Create a receiving route: match the recipient .*@<domain>, forward to the webhook URL (it ends in /mime), and stop.",
 			"Copy the HTTP webhook signing key into this provider.",
-			"In Orbit, route the domain to this provider.",
+			"In Nook, route the domain to this provider.",
 		}
 	case mailstore.ProviderKindResend:
 		return []string{
 			"In Resend, add the domain, turn on receiving, and publish the MX record that Resend shows. Enter its host here as the MX host.",
 			"Add a webhook with the webhook URL and the event email.received. Copy its signing secret (whsec_…) and an API key that can read received emails into this provider.",
-			"Resend keeps its own copy of each message; Orbit cannot delete it.",
-			"In Orbit, route the domain to this provider.",
+			"Resend keeps its own copy of each message; Nook cannot delete it.",
+			"In Nook, route the domain to this provider.",
 		}
 	case mailstore.ProviderKindSes:
 		return []string{
 			"In Amazon SES (" + region + "), verify the domain and point its MX record to inbound-smtp." + region + ".amazonaws.com.",
-			"Create an SNS topic, enter its ARN here, and add an HTTPS subscription with the webhook URL. Orbit confirms it.",
+			"Create an SNS topic, enter its ARN here, and add an HTTPS subscription with the webhook URL. Nook confirms it.",
 			"Create a receipt rule for the domain with the action Deliver to S3 bucket " + bucket + " and this SNS topic.",
-			"Create an IAM user for Orbit with s3:GetObject and s3:DeleteObject on " + bucket + ", and enter its keys here. Orbit deletes each message from the bucket once it has stored it.",
-			"In Orbit, route the domain to this provider.",
+			"Create an IAM user for Nook with s3:GetObject and s3:DeleteObject on " + bucket + ", and enter its keys here. Nook deletes each message from the bucket once it has stored it.",
+			"In Nook, route the domain to this provider.",
 		}
 	}
 	return []string{}
@@ -355,7 +355,7 @@ func (h *handlers) listInstanceMailProviders(c *httpx.Ctx) error {
 }
 
 // createInstanceMailProvider adds an instance provider (root user). Cloudflare's and Postmark's secrets are made
-// by Orbit and shown in this response only.
+// by Nook and shown in this response only.
 func (h *handlers) createInstanceMailProvider(c *httpx.Ctx) error {
 	var body createMailProviderBody
 	if err := c.DecodeJSON(&body); err != nil {

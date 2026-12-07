@@ -22,7 +22,7 @@ export default function AdminBackupsScreen() {
     <AdminShell onRefresh={() => backups.refetch()}>
       <SettingsCard
         title="Backups"
-        description="Create a verified snapshot of the database and attachments without stopping Orbit."
+        description="Create a verified snapshot of the database and attachments without stopping Nook."
         actions={<Button label={writes.create.isPending ? 'Creating backup…' : 'Create backup now'} disabled={writes.create.isPending} onPress={() => writes.create.mutate()} />}
         flush
       >
@@ -49,7 +49,7 @@ export default function AdminBackupsScreen() {
                   {backup.location === 's3' ? <Badge label="S3" tone="secondary" /> : null}
                 </View>
                 <Text className="text-[12px] leading-[16px] text-muted-foreground/70">
-                  {`${backupSize(backup.byte_size)} · ${backup.file_count} ${backup.file_count === 1 ? 'file' : 'files'} · Orbit ${backup.application_version}`}
+                  {`${backupSize(backup.byte_size)} · ${backup.file_count} ${backup.file_count === 1 ? 'file' : 'files'} · Nook ${backup.application_version}`}
                 </Text>
               </View>
               <Button label="Browse" icon="folderOpen" size="sm" variant="outline" onPress={() => router.push(`/settings/admin/backup/${backup.id}`)} />
@@ -73,7 +73,7 @@ export default function AdminBackupsScreen() {
           )
         })}
       </SettingsCard>
-      <Text className="text-[12px] text-muted-foreground">Download backups from Orbit in a browser.</Text>
+      <Text className="text-[12px] text-muted-foreground">Download backups from Nook in a browser.</Text>
       <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />
     </AdminShell>
   )

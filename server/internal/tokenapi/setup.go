@@ -202,7 +202,7 @@ func (a *Authorized) UpdateLabel(ctx context.Context, projectID, labelID id.ID, 
 	return label, labelConflict(err)
 }
 
-// validCategory: the categories a client can give a status; Orbit makes the Duplicate status itself.
+// validCategory: the categories a client can give a status; Nook makes the Duplicate status itself.
 func validCategory(category string) (string, error) {
 	switch category {
 	case "unstarted", "started", "completed", "cancelled":

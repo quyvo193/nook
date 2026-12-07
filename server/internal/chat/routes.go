@@ -31,7 +31,7 @@ type routes struct {
 
 // Services are the rest of ChatState: what the routes of integrations, links and reports use besides the store.
 type Services struct {
-	// PublicOrigin is the origin of the webhook URLs that Orbit shows (ORBIT_PUBLIC_ORIGIN).
+	// PublicOrigin is the origin of the webhook URLs that Nook shows (ORBIT_PUBLIC_ORIGIN).
 	PublicOrigin string
 	// AppKey encrypts the signing secrets of interactive webhooks; nil turns interactivity off.
 	AppKey *[32]byte

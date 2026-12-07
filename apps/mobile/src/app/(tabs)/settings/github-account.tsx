@@ -38,7 +38,7 @@ export default function GithubAccountScreen() {
                 label="Disconnect"
                 variant="ghost"
                 disabled={disconnect.isPending}
-                onPress={() => setConfirm({ title: 'Disconnect GitHub?', description: 'You can no longer review pull requests in Orbit until you connect again.', confirmLabel: 'Disconnect', danger: true, onConfirm: () => disconnect.mutate() })}
+                onPress={() => setConfirm({ title: 'Disconnect GitHub?', description: 'You can no longer review pull requests in Nook until you connect again.', confirmLabel: 'Disconnect', danger: true, onConfirm: () => disconnect.mutate() })}
               />
             ) : (
               <Button label={data.status === 'broken' ? 'Reconnect GitHub' : 'Connect GitHub'} variant="outline" loading={connect.isPending} onPress={() => connect.mutate()} />

@@ -9,7 +9,7 @@ export interface OrbitClientOptions {
   token?: () => string | null | undefined
   fetch?: (request: Request) => Promise<Response>
   onUnauthorized?: () => void
-  /** Orbit Cloud refused a write: the workspace is read-only or at a trial limit. */
+  /** Nook Cloud refused a write: the workspace is read-only or at a trial limit. */
   onPaymentRequired?: (detail: string) => void
 }
 

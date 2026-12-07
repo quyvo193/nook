@@ -82,7 +82,7 @@ function DomainsCard({ admin }: { admin: MailAdmin }) {
   return (
     <SettingsCard
       title="Mail"
-      description="Orbit receives and sends mail for the verified domains of each workspace, through its own SMTP listener or through a mail provider. Enabled: every workspace gets the Mail app and its settings. Disabled: Mail is hidden for everyone and the workspace mail API refuses. Mail for domains added before still arrives and shows again when you enable it."
+      description="Nook receives and sends mail for the verified domains of each workspace, through its own SMTP listener or through a mail provider. Enabled: every workspace gets the Mail app and its settings. Disabled: Mail is hidden for everyone and the workspace mail API refuses. Mail for domains added before still arrives and shows again when you enable it."
       actions={toggle}
       flush
     >
@@ -107,8 +107,8 @@ function DomainsCard({ admin }: { admin: MailAdmin }) {
             <span className="font-medium text-foreground">Mode</span>
             <span className="text-xs text-muted-foreground">
               {admin.mode === 'relay'
-                ? 'Relay: a trusted mail service receives the mail and sends it to Orbit, which uses its authentication results.'
-                : 'Direct: the MX record points to Orbit, which checks SPF, DKIM and DMARC itself.'}
+                ? 'Relay: a trusted mail service receives the mail and sends it to Nook, which uses its authentication results.'
+                : 'Direct: the MX record points to Nook, which checks SPF, DKIM and DMARC itself.'}
             </span>
           </div>
           <Badge variant="outline">{admin.mode === 'relay' ? 'Relay' : 'Direct'}</Badge>
@@ -120,7 +120,7 @@ function DomainsCard({ admin }: { admin: MailAdmin }) {
 
 /**
  * The steps to receive mail on this server's own MX, in task order. The first open step that is not done opens;
- * each step says what to do and, where Orbit can do it, has the button.
+ * each step says what to do and, where Nook can do it, has the button.
  */
 function ReceiveSetupCard({ admin, hasProviders, refreshing, onRefresh }: { admin: MailAdmin; hasProviders: boolean; refreshing: boolean; onRefresh: () => void }) {
   const steps = serverSteps(admin, hasProviders)
@@ -188,7 +188,7 @@ function EnableMailButton() {
   )
 }
 
-const HOSTNAME_HELP = 'The SMTP greeting, the MX target of every domain, the name the certificate must cover and, for direct sending, the name of the sending address. Without it, Orbit cannot send directly.'
+const HOSTNAME_HELP = 'The SMTP greeting, the MX target of every domain, the name the certificate must cover and, for direct sending, the name of the sending address. Without it, Nook cannot send directly.'
 
 function HostnameForm({ admin }: { admin: MailAdmin }) {
   const save = useSetMailHostname()

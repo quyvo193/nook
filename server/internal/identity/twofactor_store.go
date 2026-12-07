@@ -287,7 +287,7 @@ func totpCheck(secret []byte, code string, now uint64) (uint64, bool) {
 	return 0, false
 }
 
-// totpURL is totp-rs to_url with issuer Orbit and the account name without colons.
+// totpURL is totp-rs to_url with issuer Nook and the account name without colons.
 func totpURL(secretBase32, email string) string {
 	encode := func(s string) string {
 		var b strings.Builder
@@ -301,5 +301,5 @@ func totpURL(secretBase32, email string) string {
 		return b.String()
 	}
 	account := strings.ReplaceAll(email, ":", "")
-	return "otpauth://totp/Orbit:" + encode(account) + "?secret=" + secretBase32 + "&issuer=Orbit"
+	return "otpauth://totp/Nook:" + encode(account) + "?secret=" + secretBase32 + "&issuer=Nook"
 }

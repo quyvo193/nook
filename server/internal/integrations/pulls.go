@@ -1,6 +1,6 @@
 package integrations
 
-// Pull requests in Orbit, read with the member's own GitHub token. Orbit's own rule comes
+// Pull requests in Nook, read with the member's own GitHub token. Nook's own rule comes
 // first (the member sees a project connected to the repository); then GitHub's (the member's token can read it).
 
 import (
@@ -40,7 +40,7 @@ func pullNumber(c *httpx.Ctx) (int64, bool) {
 	return number, true
 }
 
-// access is pull_access: the member, the pull request and their token; 404 when Orbit or the names say no.
+// access is pull_access: the member, the pull request and their token; 404 when Nook or the names say no.
 func (h *routes) access(c *httpx.Ctx, number int64) (*pullAccess, error) {
 	owner, repo := c.Path("owner"), c.Path("repo")
 	if !github.ValidName(owner) || !github.ValidName(repo) || number <= 0 {
@@ -113,7 +113,7 @@ func (h *routes) getGithubPull(c *httpx.Ctx) error {
 	return c.OK(detail)
 }
 
-// linkedTasks are the Orbit tasks linked to the pull request (the webhook's label sync) that the member sees.
+// linkedTasks are the Nook tasks linked to the pull request (the webhook's label sync) that the member sees.
 func (h *routes) linkedTasks(c *httpx.Ctx, a *pullAccess) ([]github.PullTaskRef, error) {
 	rows, err := h.db.Pool().QueryContext(c.Context(), "SELECT t.id, t.title FROM tasks t WHERE t.deleted_at IS NULL "+
 		"AND t.workspace_id = $1 AND "+access.UserSeesProjectSQL("t.project_id", "$4")+" AND t.id IN ("+

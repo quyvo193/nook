@@ -29,7 +29,7 @@ export default function NotificationsScreen() {
 
   return (
     <SettingsShell title="Account settings" nav={ACCOUNT_NAV} onRefresh={() => Promise.all([prefs.refetch(), devices.refetch(), apns.refetch(), fcm.refetch(), here.refetch()])}>
-      <SettingsCard title="This device" description="Get a notification here when you are not looking at Orbit.">
+      <SettingsCard title="This device" description="Get a notification here when you are not looking at Nook.">
         <ThisDevice />
       </SettingsCard>
       <SettingsCard title="Devices" flush>
@@ -72,11 +72,11 @@ const STATE_TEXT: Record<Exclude<ThisDeviceState['state'], 'unsupported'>, strin
   on: 'Notifications are on for this device.',
   off: 'Notifications are off on this device.',
   denied: android
-    ? 'Notifications are off for Orbit in the Android settings. Turn them on there, then come back.'
-    : 'Notifications are off for Orbit in iOS Settings. Turn on Allow Notifications there, then come back.',
+    ? 'Notifications are off for Nook in the Android settings. Turn them on there, then come back.'
+    : 'Notifications are off for Nook in iOS Settings. Turn on Allow Notifications there, then come back.',
   not_configured: android
-    ? 'This server cannot send notifications to the Android app. To get them on this phone, open Orbit in Chrome and turn on notifications there.'
-    : 'For now, the app gets notifications only from Orbit Cloud. To get them on this iPhone from this server, open Orbit in Safari, add it to the Home Screen, and turn on notifications there.',
+    ? 'This server cannot send notifications to the Android app. To get them on this phone, open Nook in Chrome and turn on notifications there.'
+    : 'For now, the app gets notifications only from Nook Cloud. To get them on this iPhone from this server, open Nook in Safari, add it to the Home Screen, and turn on notifications there.',
 }
 
 /** Whether this phone gets notifications, with the button that changes it, as the web's This device. */
@@ -112,9 +112,9 @@ function ThisDevice() {
       <Text className={PARAGRAPH}>
         {state.reason === 'expo-go'
           ? android
-            ? 'Expo Go cannot get Orbit notifications. Install a build of the Orbit app to get them here.'
-            : 'Expo Go cannot get Orbit notifications. Install Orbit from TestFlight or the App Store to get them here.'
-          : 'This app gets notifications on iPhone, iPad and Android only. Turn them on in Orbit in a browser to be notified there.'}
+            ? 'Expo Go cannot get Nook notifications. Install a build of the Nook app to get them here.'
+            : 'Expo Go cannot get Nook notifications. Install Nook from TestFlight or the App Store to get them here.'
+          : 'This app gets notifications on iPhone, iPad and Android only. Turn them on in Nook in a browser to be notified there.'}
       </Text>
     )
   }

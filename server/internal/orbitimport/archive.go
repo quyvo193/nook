@@ -64,7 +64,7 @@ func bomb(name string) *ArchiveError {
 	return &ArchiveError{errBomb, "The archive looks like a zip bomb: " + firstChars(name, 200) + " expands too much."}
 }
 func unsupported() *ArchiveError {
-	return &ArchiveError{errUnsupported, "The archive is not an Orbit workspace export this server can import."}
+	return &ArchiveError{errUnsupported, "The archive is not an Nook workspace export this server can import."}
 }
 func readError(message string) *ArchiveError {
 	return &ArchiveError{errRead, "The archive could not be read: " + message}

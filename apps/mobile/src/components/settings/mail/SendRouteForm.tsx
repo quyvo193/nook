@@ -49,11 +49,11 @@ const newRouteId = () => uuidV7(Date.now(), getRandomBytes(10))
 /** The help of the Kind field for the chosen kind. */
 function kindHelp(kind: SendRouteKind): string | null {
   if (kind === 'direct') {
-    return 'Orbit delivers to each recipient’s mail server on port 25. This server must be allowed to send on port 25, and the PTR record of its address must name the mail hostname, or receivers mark the mail as spam. The reverse DNS step on Admin → Mail → Server checks it.'
+    return 'Nook delivers to each recipient’s mail server on port 25. This server must be allowed to send on port 25, and the PTR record of its address must name the mail hostname, or receivers mark the mail as spam. The reverse DNS step on Admin → Mail → Server checks it.'
   }
   const made = generatedSecrets(kind).map((name) => (SECRET_LABELS[name] ?? name).toLowerCase())
   if (made.length === 0) return null
-  return `Orbit makes the ${made.join(' and ')} and shows ${made.length > 1 ? 'them' : 'it'} once, after you add the route.`
+  return `Nook makes the ${made.join(' and ')} and shows ${made.length > 1 ? 'them' : 'it'} once, after you add the route.`
 }
 
 /** A label with the pink `*` and an info tip, above a control that is not an `Input`. */
@@ -163,7 +163,7 @@ export function SendRouteForm({
   const ready = routeFormReady(fields, { settings, secrets, maxBytes, editing: Boolean(route) })
   const hasLogin = kind === 'smtp' && (route?.secrets_set.some((secret) => secret === 'username' || secret === 'password') ?? false)
   const help = route ? null : kindHelp(kind)
-  // Orbit Cloud never sends from its own servers, so it has no Direct route.
+  // Nook Cloud never sends from its own servers, so it has no Direct route.
   const cloud = useAuthOptions().data?.billing_enabled ?? false
   const kindOptions = SEND_ROUTE_KINDS.filter((value) => value !== 'direct' || !cloud || route?.kind === 'direct').map((value) => ({
     value,
@@ -209,7 +209,7 @@ export function SendRouteForm({
     <Dialog
       visible
       title={route ? `Change ${route.name}` : 'Add an outgoing provider'}
-      description="Outgoing mail: how Orbit sends the mail of the domains that use it."
+      description="Outgoing mail: how Nook sends the mail of the domains that use it."
       onClose={() => (saving ? undefined : onClose())}
       footer={
         <>
@@ -237,7 +237,7 @@ export function SendRouteForm({
         />
         {hasLogin && route ? (
           confirmingLogout ? (
-            <Callout title={`Remove the login of ${route.name}?`} description="Orbit connects to the relay without a user name and password.">
+            <Callout title={`Remove the login of ${route.name}?`} description="Nook connects to the relay without a user name and password.">
               <View className="flex-row flex-wrap justify-end gap-2">
                 <Button label="Cancel" size="sm" variant="outline" onPress={() => setConfirmingLogout(false)} />
                 <Button label="Remove login" size="sm" variant="destructive" disabled={saving} onPress={removeLogin} />
@@ -283,7 +283,7 @@ export function ProviderSendRouteForm({ scope, provider, onClose, onCreated }: {
     <Dialog
       visible
       title={`Also send through ${provider.name}`}
-      description={`A send route with your ${ROUTE_LABELS[kind]} account. Orbit reuses what the provider already has.`}
+      description={`A send route with your ${ROUTE_LABELS[kind]} account. Nook reuses what the provider already has.`}
       onClose={() => (create.isPending ? undefined : onClose())}
       footer={
         <>
@@ -363,16 +363,16 @@ export function RouteSetup({ route }: { route: MailSendRouteView }) {
   const fromProvider = route.event_secret_from_provider
   return (
     <View className="gap-4">
-      {secrets.length > 0 ? <Callout title="Copy these now. Orbit does not show them again." description="If you lose them, remove the route and add it again." /> : null}
+      {secrets.length > 0 ? <Callout title="Copy these now. Nook does not show them again." description="If you lose them, remove the route and add it again." /> : null}
       {route.events_url ? <CopyRow label="Events URL" value={eventsUrlWithLogin(route.events_url, login)} /> : null}
       {route.events_url && missingEventSecret(route) ? (
-        <Callout title="Orbit refuses this route’s events until it has the webhook’s signing secret." description="Add the webhook with this URL, then Edit the route and paste its signing secret." />
+        <Callout title="Nook refuses this route’s events until it has the webhook’s signing secret." description="Add the webhook with this URL, then Edit the route and paste its signing secret." />
       ) : null}
       {kind === 'postmark' && !login ? (
         <Text className="text-[12px] leading-[17px] text-muted-foreground">
           {route.provider_id
             ? 'Put the user name and password of the provider’s inbound webhook in this URL (https://user:password@…).'
-            : 'Put the webhook user name and password Orbit showed when you added the route in this URL (https://user:password@…).'}
+            : 'Put the webhook user name and password Nook showed when you added the route in this URL (https://user:password@…).'}
         </Text>
       ) : null}
       {secrets.map(([name, value]) => <CopyRow key={name} label={SECRET_LABELS[name] ?? name} value={value} />)}

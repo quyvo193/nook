@@ -1,6 +1,6 @@
 // Package mimeparse parses MIME messages for the mail package: the message parser, the header field parsers, the
 // transfer and charset decoders and html_to_text. The database stores a flat part index, so the parser must split
-// a message into the same parts in the same order as the parser of Orbit 0.5.1 (mail-parser 0.11.9, Apache-2.0 OR
+// a message into the same parts in the same order as the parser of Nook 0.5.1 (mail-parser 0.11.9, Apache-2.0 OR
 // MIT), and the code follows that parser function by function.
 package mimeparse
 

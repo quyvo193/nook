@@ -1,7 +1,7 @@
 // Package mailcert keeps the SMTP listener's certificate from Admin → Mail, an ACME
 // (Let's Encrypt) certificate for the mail host name (maildns.MailHostname). HTTP-01 goes through the reverse proxy
 // (/.well-known/acme-challenge/{token}, answered from the database, so any server of a cluster answers). DNS-01
-// works without port 80: with a DNS provider (a Cloudflare API token), Orbit creates the TXT record, waits until
+// works without port 80: with a DNS provider (a Cloudflare API token), Nook creates the TXT record, waits until
 // DNS shows it and deletes it afterwards; without one, the admin adds the record and clicks Verify.
 //
 // ORBIT_MAIL_TLS_CERT / ORBIT_MAIL_TLS_KEY win: with them, nothing here runs. Otherwise each server loads the
@@ -10,7 +10,7 @@
 // a DNS provider is set, else with HTTP-01.
 //
 // No ACME or DNS call runs inside a database transaction. The ACME client is golang.org/x/crypto/acme: it signs
-// with the account key and URL that Orbit 0.5.1 saved (AccountCredentials), so an upgraded server keeps its
+// with the account key and URL that Nook 0.5.1 saved (AccountCredentials), so an upgraded server keeps its
 // account, the pending order (its URL) and the certificate.
 package mailcert
 
@@ -45,7 +45,7 @@ const (
 	// answerWithin is below the 60 s HTTP request timeout.
 	answerWithin       = 45 * time.Second
 	pendingOrderKeepMs = 24 * 60 * 60 * 1000
-	// dnsWait is how long Orbit waits for a TXT record it created to show in DNS, and dnsPoll how often it looks.
+	// dnsWait is how long Nook waits for a TXT record it created to show in DNS, and dnsPoll how often it looks.
 	dnsWait = 120 * time.Second
 	dnsPoll = 5 * time.Second
 	// providerOrderRunsMs is how long an order through the DNS provider can run on some server: the TXT wait,
@@ -58,7 +58,7 @@ const (
 	RenewJob = "mail.certificate.renew"
 )
 
-// RenewAfter is when Orbit renews a certificate (Unix seconds): after 2/3 of its lifetime, or 30 days before it
+// RenewAfter is when Nook renews a certificate (Unix seconds): after 2/3 of its lifetime, or 30 days before it
 // expires, whichever comes first, but not before half of its lifetime.
 func RenewAfter(notBefore, notAfter int64) int64 {
 	lifetime := max(notAfter-notBefore, 0)
@@ -143,7 +143,7 @@ func New(mail *mailstore.Store, cfg *config.MailConfig, hostname *maildns.MailHo
 }
 
 // WithAlerts tells the instance admins about a failed renewal, a certificate that soon expires and a TXT record
-// that Orbit could not delete. Without it, no alert is raised.
+// that Nook could not delete. Without it, no alert is raised.
 func (c *MailCertificates) WithAlerts(alerts AdminAlerts) *MailCertificates {
 	c.alerts = alerts
 	return c
@@ -417,7 +417,7 @@ func (c *MailCertificates) RenewIfDue(ctx context.Context) error {
 			when = "has expired"
 		}
 		c.alert(ctx, AlertCertificateExpiring, fmt.Sprintf(
-			"The mail certificate for %s %s, and Orbit could not renew it yet.", issued.Hostname, when))
+			"The mail certificate for %s %s, and Nook could not renew it yet.", issued.Hostname, when))
 	} else if c.alerts != nil {
 		c.alerts.Resolve(ctx, AlertCertificateExpiring)
 	}
@@ -639,7 +639,7 @@ func (c *MailCertificates) deleteLeftoverRecord(ctx context.Context, state *mail
 }
 
 // deleteLeftoverBeforeChange deletes a leftover TXT record with the stored token before the DNS provider changes.
-// Orbit forgets the record with that token, so the admins get an alert for one it cannot delete, to delete it by
+// Nook forgets the record with that token, so the admins get an alert for one it cannot delete, to delete it by
 // hand.
 func (c *MailCertificates) deleteLeftoverBeforeChange(ctx context.Context, state *mailstore.CertificateState) {
 	if state.Dns == nil || state.DnsRecordID == nil {
@@ -652,7 +652,7 @@ func (c *MailCertificates) deleteLeftoverBeforeChange(ctx context.Context, state
 			zone = *state.Dns.ZoneName
 		}
 		c.alert(ctx, AlertDnsRecordLeft, fmt.Sprintf(
-			"Orbit could not delete its _acme-challenge TXT record (ID %s) in the Cloudflare zone %s: %s "+
+			"Nook could not delete its _acme-challenge TXT record (ID %s) in the Cloudflare zone %s: %s "+
 				"Delete it there by hand, then dismiss this alert.", recordID, zone, err.Error()))
 	}
 }

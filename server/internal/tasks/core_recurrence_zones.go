@@ -1,7 +1,7 @@
 package tasks
 
 // Owner: CORE-RECUR. The time zone names that a recurrence rule accepts, in any ASCII case: the names of tzdata 2026e, as in
-// Orbit 0.5.1. Generated from the jiff-tzdb 0.1.9 crate; do not edit by hand:
+// Nook 0.5.1. Generated from the jiff-tzdb 0.1.9 crate; do not edit by hand:
 //
 //	grep -o '^    (r"[^"]*"' jiff-tzdb-0.1.9/tzname.rs | sed 's/^    (r"//;s/"$//'
 const recurrenceZoneNames = `

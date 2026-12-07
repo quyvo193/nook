@@ -95,7 +95,7 @@ test('suppressed: a recipient on the suppression list, with when and why', () =>
   })
   expect(warning?.kind).toBe('suppressed')
   expect(warning?.addresses).toEqual(['Gone@Old.com'])
-  expect(warning?.message).toBe('Gone@Old.com: bounced on Nov 3, 2026: the address does not take mail. Orbit will skip it.')
+  expect(warning?.message).toBe('Gone@Old.com: bounced on Nov 3, 2026: the address does not take mail. Nook will skip it.')
   // several
   const [many] = preSendWarnings({
     ...base,
@@ -106,7 +106,7 @@ test('suppressed: a recipient on the suppression list, with when and why', () =>
     ],
     timeZone: 'UTC',
   })
-  expect(many?.message).toBe('2 recipients are on the suppression list. Orbit will skip them.')
+  expect(many?.message).toBe('2 recipients are on the suppression list. Nook will skip them.')
   expect(many?.details).toEqual(['a@old.com: bounced on Nov 1, 2026: marked the mail as spam', 'b@old.com: bounced on Nov 2, 2026: added by an admin'])
 })
 

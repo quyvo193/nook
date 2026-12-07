@@ -21,12 +21,12 @@ import (
 	"github.com/coollabsio/orbit/server/internal/httpx"
 )
 
-// apiVersion is the REST API version Orbit is written against.
+// apiVersion is the REST API version Nook is written against.
 const apiVersion = "2026-03-10"
 
 const graphqlAccept = "application/vnd.github+json, application/vnd.github.merge-info-preview+json"
 
-// ProblemInstance is the `instance` of every problem of the GitHub and integration routes. Orbit 0.5.1 always named
+// ProblemInstance is the `instance` of every problem of the GitHub and integration routes. Nook 0.5.1 always named
 // the Discord route, and clients match it.
 const ProblemInstance = "/api/public/v1/integrations/discord/events"
 
@@ -122,7 +122,7 @@ func (e *Error) API() *httpx.Error {
 		return Problem(http.StatusConflict, "github_conflict", "GitHub conflict", says)
 	default:
 		return Problem(http.StatusBadGateway, "github_unavailable", "GitHub unavailable",
-			"Orbit could not get an answer from GitHub. Try again.")
+			"Nook could not get an answer from GitHub. Try again.")
 	}
 }
 
@@ -190,7 +190,7 @@ func (c *Client) OAuthToken(ctx context.Context, form [][2]string) (*OAuthTokens
 	}
 	request.Header.Set("Accept", "application/json")
 	request.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-	request.Header.Set("User-Agent", "Orbit")
+	request.Header.Set("User-Agent", "Nook")
 	body, err := c.do(request)
 	if err != nil {
 		return nil, err
@@ -238,7 +238,7 @@ func (c *Client) Rest(ctx context.Context, token, method, path string, body any)
 	return value, nil
 }
 
-// RestEmpty is a REST call whose answer has no body Orbit needs.
+// RestEmpty is a REST call whose answer has no body Nook needs.
 func (c *Client) RestEmpty(ctx context.Context, token, method, path string, body any) error {
 	_, err := c.send(ctx, token, method, path, body, "application/vnd.github+json")
 	return err
@@ -330,7 +330,7 @@ func (c *Client) send(ctx context.Context, token, method, path string, body any,
 	}
 	request.Header.Set("Accept", accept)
 	request.Header.Set("X-GitHub-Api-Version", apiVersion)
-	request.Header.Set("User-Agent", "Orbit")
+	request.Header.Set("User-Agent", "Nook")
 	if token != "" {
 		request.Header.Set("Authorization", "Bearer "+token)
 	}
@@ -454,7 +454,7 @@ func FormEncode(text string) string {
 	return b.String()
 }
 
-// pathSegment is a path segment as Orbit sends it to GitHub: byte_serialize with + as %20.
+// pathSegment is a path segment as Nook sends it to GitHub: byte_serialize with + as %20.
 func pathSegment(segment string) string {
 	return strings.ReplaceAll(FormEncode(segment), "+", "%20")
 }

@@ -26,7 +26,7 @@ type Store struct {
 	keys     *MailKeys
 	// Seals DKIM private keys (associated data dkimAAD).
 	appKey [32]byte
-	// Orbit Cloud (ORBIT_CLOUD=true): a workspace starts on the `new` tier.
+	// Nook Cloud (ORBIT_CLOUD=true): a workspace starts on the `new` tier.
 	cloud bool
 	// Where file links point ({origin}/mail/f/{token}): the content origin, else the public origin. Empty: a
 	// message with a link file is held (link_origin_missing).
@@ -44,7 +44,7 @@ func (s *Store) WithLinkOrigin(origin string) *Store {
 	return s
 }
 
-// WithCloud sets whether this is Orbit Cloud: a workspace without a send policy is then `new`, else `unlimited`,
+// WithCloud sets whether this is Nook Cloud: a workspace without a send policy is then `new`, else `unlimited`,
 // and no route sends directly from the server.
 func (s *Store) WithCloud(cloud bool) *Store {
 	s.cloud = cloud
@@ -154,7 +154,7 @@ func Forbidden(code string) *Error { return &Error{Kind: KindForbidden, Code: co
 func Conflict(code string) *Error  { return &Error{Kind: KindConflict, Code: code} }
 func Invalid(field string) *Error  { return &Error{Kind: KindInvalid, Field: field} }
 
-// Unprocessable is valid input that Orbit refuses, with a stable code (a 422).
+// Unprocessable is valid input that Nook refuses, with a stable code (a 422).
 func Unprocessable(code string) *Error { return &Error{Kind: KindUnprocessable, Code: code} }
 
 // MessageTooLarge is a message over the send route's size limit (a 422 message_too_large).

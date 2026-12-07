@@ -28,7 +28,7 @@ type Direction = 'incoming' | 'outgoing'
 
 /**
  * One card for the providers of `scope` (Admin → Mail → Providers for `instance`): incoming providers receive a domain's mail and
- * pass it to Orbit, outgoing routes send it. **Add provider** asks which one. `hostname` fills the SPF of a direct route.
+ * pass it to Nook, outgoing routes send it. **Add provider** asks which one. `hostname` fills the SPF of a direct route.
  */
 export function MailConnections({ scope, hostname }: { scope: ProviderScope; hostname?: string | null }) {
   const providers = useMailProviders(scope)
@@ -49,7 +49,7 @@ export function MailConnections({ scope, hostname }: { scope: ProviderScope; hos
         title="Providers"
         description={
           scope === 'instance'
-            ? 'Shared with all workspaces: every workspace sees these providers and can pick them for its domains, but cannot change them. Incoming providers receive mail for the domains and pass it to Orbit: use one when this server cannot receive on port 25. Outgoing providers send mail: directly from this server, through an SMTP relay or through a provider. Domains without an outgoing provider send through the default one; without a default, they cannot send.'
+            ? 'Shared with all workspaces: every workspace sees these providers and can pick them for its domains, but cannot change them. Incoming providers receive mail for the domains and pass it to Nook: use one when this server cannot receive on port 25. Outgoing providers send mail: directly from this server, through an SMTP relay or through a provider. Domains without an outgoing provider send through the default one; without a default, they cannot send.'
             : 'Incoming providers receive mail for your domains through your own account, when this server cannot receive on port 25. Outgoing providers send it. Pick them for each domain on its card in Domains; without an outgoing one, a domain uses the server’s default.'
         }
         actions={
@@ -80,11 +80,11 @@ function SectionHeading({ children }: { children: string }) {
   return <h3 className="m-0 bg-muted/40 px-4 py-2 text-xs font-medium text-muted-foreground">{children}</h3>
 }
 
-/** The incoming providers of `scope`. Each own provider shows what to set up at the provider; secrets Orbit makes show once. */
+/** The incoming providers of `scope`. Each own provider shows what to set up at the provider; secrets Nook makes show once. */
 function IncomingProviders({ scope, adding, onAddClose }: { scope: ProviderScope; adding: boolean; onAddClose: () => void }) {
   const providers = useMailProviders(scope)
   const [editing, setEditing] = useState<MailProviderView | null>(null)
-  // a provider with secrets that Orbit just made: shown once
+  // a provider with secrets that Nook just made: shown once
   const [shown, setShown] = useState<{ provider: MailProviderView; title: string } | null>(null)
 
   return (
@@ -150,7 +150,7 @@ function ProviderRow({
 }) {
   const remove = useDeleteProvider(scope)
   const update = useUpdateProvider(scope)
-  // Orbit makes these secrets, so Orbit can replace them
+  // Nook makes these secrets, so Nook can replace them
   const madeByOrbit = provider.kind === 'cloudflare' || provider.kind === 'postmark'
   const [open, setOpen] = useState(false)
   const own = provider.setup !== null && provider.setup !== undefined
@@ -158,7 +158,7 @@ function ProviderRow({
   async function removeProvider() {
     const confirmed = await confirmAction({
       title: `Remove ${provider.name}?`,
-      description: 'Orbit stops accepting mail from it. Remove it at the provider too.',
+      description: 'Nook stops accepting mail from it. Remove it at the provider too.',
       confirmLabel: 'Remove',
       danger: true,
     })

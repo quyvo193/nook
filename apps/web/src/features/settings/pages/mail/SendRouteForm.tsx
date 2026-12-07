@@ -48,11 +48,11 @@ import {
 function kindHelp(kind: SendRouteKind): string | null {
   switch (kind) {
     case 'direct':
-      return 'Orbit delivers to each recipient’s mail server on port 25. This server must be allowed to send on port 25, and the PTR record of its address must name the mail hostname, or receivers mark the mail as spam. The reverse DNS step on Admin → Mail → Server checks it.'
+      return 'Nook delivers to each recipient’s mail server on port 25. This server must be allowed to send on port 25, and the PTR record of its address must name the mail hostname, or receivers mark the mail as spam. The reverse DNS step on Admin → Mail → Server checks it.'
     default: {
       const made = generatedSecrets(kind).map((name) => (SECRET_LABELS[name] ?? name).toLowerCase())
       if (made.length === 0) return null
-      return `Orbit makes the ${made.join(' and ')} and shows ${made.length > 1 ? 'them' : 'it'} once, after you add the route.`
+      return `Nook makes the ${made.join(' and ')} and shows ${made.length > 1 ? 'them' : 'it'} once, after you add the route.`
     }
   }
 }
@@ -186,7 +186,7 @@ export function SendRouteForm({
   const ready = routeFormReady(fields, { settings, secrets, maxBytes, editing: Boolean(route) })
   const hasLogin = kind === 'smtp' && (route?.secrets_set.some((name) => name === 'username' || name === 'password') ?? false)
   const help = kindHelp(kind)
-  // Orbit Cloud never sends from its own servers, so it has no Direct route.
+  // Nook Cloud never sends from its own servers, so it has no Direct route.
   const cloud = useBillingEnabled()
   const kindOptions = SEND_ROUTE_KINDS.filter((value) => value !== 'direct' || !cloud || route?.kind === 'direct').map((value) => ({
     value,
@@ -219,7 +219,7 @@ export function SendRouteForm({
     if (!route) return
     const confirmed = await confirmAction({
       title: `Remove the login of ${route.name}?`,
-      description: 'Orbit connects to the relay without a user name and password.',
+      description: 'Nook connects to the relay without a user name and password.',
       confirmLabel: 'Remove login',
       danger: true,
     })
@@ -233,7 +233,7 @@ export function SendRouteForm({
   return (
     <Modal
       title={route ? `Change ${route.name}` : 'Add an outgoing provider'}
-      description="Outgoing mail: how Orbit sends the mail of the domains that use it."
+      description="Outgoing mail: how Nook sends the mail of the domains that use it."
       onClose={onClose}
       dismissible={!saving}
     >
@@ -319,7 +319,7 @@ export function ProviderSendRouteForm({
   return (
     <Modal
       title={`Also send through ${provider.name}`}
-      description={`A send route with your ${ROUTE_LABELS[kind]} account. Orbit reuses what the provider already has.`}
+      description={`A send route with your ${ROUTE_LABELS[kind]} account. Nook reuses what the provider already has.`}
       onClose={onClose}
       dismissible={!create.isPending}
     >
@@ -374,7 +374,7 @@ export function RouteSetup({ route }: { route: MailSendRouteView }) {
       {secrets.length > 0 ? (
         <Alert>
           <Danger />
-          <AlertTitle>Copy these now. Orbit does not show them again.</AlertTitle>
+          <AlertTitle>Copy these now. Nook does not show them again.</AlertTitle>
           <AlertDescription>If you lose them, remove the route and add it again.</AlertDescription>
         </Alert>
       ) : null}
@@ -382,7 +382,7 @@ export function RouteSetup({ route }: { route: MailSendRouteView }) {
       {route.events_url && missingEventSecret(route) ? (
         <Alert>
           <Danger />
-          <AlertTitle>Orbit refuses this route’s events until it has the webhook’s signing secret.</AlertTitle>
+          <AlertTitle>Nook refuses this route’s events until it has the webhook’s signing secret.</AlertTitle>
           <AlertDescription>Add the webhook with this URL, then Edit the route and paste its signing secret.</AlertDescription>
         </Alert>
       ) : null}
@@ -390,7 +390,7 @@ export function RouteSetup({ route }: { route: MailSendRouteView }) {
         <p className="m-0 text-xs text-muted-foreground">
           {route.provider_id
             ? 'Put the user name and password of the provider’s inbound webhook in this URL (https://user:password@…).'
-            : 'Put the webhook user name and password Orbit showed when you added the route in this URL (https://user:password@…).'}
+            : 'Put the webhook user name and password Nook showed when you added the route in this URL (https://user:password@…).'}
         </p>
       ) : null}
       {secrets.map(([name, value]) => <CopyRow key={name} label={SECRET_LABELS[name] ?? name} value={value} />)}

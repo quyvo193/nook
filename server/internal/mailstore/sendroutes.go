@@ -1,6 +1,6 @@
 package mailstore
 
-// Send routes (spec §5.5, §6.3), the ways Orbit sends mail out. An instance route (no
+// Send routes (spec §5.5, §6.3), the ways Nook sends mail out. An instance route (no
 // workspace) belongs to the root user and every workspace may pick it; a workspace route belongs to one
 // workspace. Secrets are sealed with the app key (associated data mail-route:<id>) and never leave the store
 // except to the sender.
@@ -36,7 +36,7 @@ const (
 	resolveTimeout             = 5 * time.Second
 )
 
-// SendRouteKind is how a route sends: from Orbit itself, through an SMTP relay or through a provider's API.
+// SendRouteKind is how a route sends: from Nook itself, through an SMTP relay or through a provider's API.
 type SendRouteKind string
 
 const (

@@ -1,7 +1,7 @@
 package trello
 
 // A member pastes a Trello API key and token, a trello.scan job lists the boards they can see, the
-// member picks boards, and a trello.import job copies each board into a new Orbit project.
+// member picks boards, and a trello.import job copies each board into a new Nook project.
 //
 // State machine (trello_imports.status), as for Asana and Linear imports: scanning → ready → queued → importing →
 // completed; any active state can become failed or cancelled, and a ready import that is not started within 24
@@ -10,16 +10,16 @@ package trello
 //
 // Jobs carry only the import id. Progress lives in trello_import_items, so a restarted job continues where it
 // stopped, and every step converges on a second run:
-//   - Phase A, per selected board: create the Orbit project (its id recorded first), map the open lists to
+//   - Phase A, per selected board: create the Nook project (its id recorded first), map the open lists to
 //     statuses (same name reuses), and list the open cards of open lists, with their checklists and comments, as
 //     items. Archived lists and cards are counted, not copied.
-//   - Phase B, per card: create the Orbit task (its id recorded first) silently, without notifications.
+//   - Phase B, per card: create the Nook task (its id recorded first) silently, without notifications.
 //   - Phase C, per card: uploaded files (downloaded with the credentials, attached, and their URLs in the
 //     description rewritten), then comments (skipping as many as the importer already wrote).
 //
 // A card that fails is recorded and the import continues; revoked credentials fail the import. What was imported
 // before a failure or cancellation stays. A later import of the same board reuses what a finished earlier import
-// in the workspace made: its Orbit project and its tasks, while they exist.
+// in the workspace made: its Nook project and its tasks, while they exist.
 //
 // Database writes of a run use a context without the job's cancellation (the job's cancellation does not cancel
 // them); the job's ctx stops the Trello requests and tells shutdown apart.
@@ -218,7 +218,7 @@ type Report struct {
 	LinksAdded uint32 `json:"links_added"`
 	// ChecklistsAdded is the checklists written into the descriptions.
 	ChecklistsAdded uint32 `json:"checklists_added"`
-	// UnmatchedMembers is the card members with no single Orbit member of the same full name.
+	// UnmatchedMembers is the card members with no single Nook member of the same full name.
 	UnmatchedMembers uint32 `json:"unmatched_members"`
 	// ArchivedListsSkipped is the archived lists, left out with their cards.
 	ArchivedListsSkipped uint32 `json:"archived_lists_skipped"`
@@ -270,7 +270,7 @@ type Import struct {
 	Tree *Tree `json:"tree"`
 	// Report is set once the import was started.
 	Report *Report `json:"report"`
-	// ProjectIDs are the Orbit projects the import created that still exist, in selection order.
+	// ProjectIDs are the Nook projects the import created that still exist, in selection order.
 	ProjectIDs []id.ID          `json:"project_ids"`
 	CreatedAt  timestamp.Millis `json:"created_at"`
 	UpdatedAt  timestamp.Millis `json:"updated_at"`
@@ -379,14 +379,14 @@ type listStatus struct {
 	category string
 }
 
-// boardContext is the Orbit side of one imported board, built from its item.
+// boardContext is the Nook side of one imported board, built from its item.
 type boardContext struct {
 	projectID id.ID
 	// lists maps list id → status.
 	lists map[string]listStatus
 	// trelloLabels maps label id → (name, Trello color).
 	trelloLabels map[string]storedLabel
-	// labels maps lowercase name → Orbit label id.
+	// labels maps lowercase name → Nook label id.
 	labels map[string]id.ID
 	// members maps member id → full name.
 	members map[string]string
@@ -410,7 +410,7 @@ type run struct {
 	boards map[string]*boardContext
 }
 
-// memberNamed is the Orbit member with exactly this full name (case and surrounding spaces ignored).
+// memberNamed is the Nook member with exactly this full name (case and surrounding spaces ignored).
 func (r *run) memberNamed(name string) *id.ID {
 	if members := r.members[strings.ToLower(taskimport.TrimSpace(name))]; len(members) == 1 {
 		return &members[0]
@@ -1007,7 +1007,7 @@ func totalKey(f float64) int64 {
 	return bits ^ int64(uint64(bits>>63)>>1)
 }
 
-// prepareBoard is phase A for one board: the Orbit project, a status per open list, the board's labels, members
+// prepareBoard is phase A for one board: the Nook project, a status per open list, the board's labels, members
 // and custom fields, and the card items.
 func (s *Service) prepareBoard(r *run, board item, index int) error {
 	projectID := id.New()
@@ -1357,7 +1357,7 @@ func decodeCard(it item) *Card {
 	return &card
 }
 
-// createTask is phase B for one card: its Orbit task, created silently under the recorded id.
+// createTask is phase B for one card: its Nook task, created silently under the recorded id.
 func (s *Service) createTask(r *run, it *item) error {
 	if _, ok := r.boards[it.boardID]; !ok {
 		return noBoard()
@@ -1408,8 +1408,8 @@ func (s *Service) createTask(r *run, it *item) error {
 	return s.touch(r.db, r.importID)
 }
 
-// taskInput is the Orbit task for a Trello card: status from its list, labels, assignees by full name, start and
-// due dates, and a description with checklists and what Orbit has no field for.
+// taskInput is the Nook task for a Trello card: status from its list, labels, assignees by full name, start and
+// due dates, and a description with checklists and what Nook has no field for.
 func (s *Service) taskInput(r *run, boardID string, card Card) (tasks.CreateTask, error) {
 	board, ok := r.boards[boardID]
 	if !ok {
@@ -1615,7 +1615,7 @@ func (s *Service) fillTask(r *run, it item) error {
 }
 
 // attachUploads downloads and attaches the uploads (a file already attached, by content, is reused) and returns
-// each Trello URL with the Orbit URL that replaces it.
+// each Trello URL with the Nook URL that replaces it.
 func (s *Service) attachUploads(r *run, taskID id.ID, uploads []upload) ([]taskimport.FileURL, error) {
 	if len(uploads) == 0 {
 		return nil, nil
@@ -1948,7 +1948,7 @@ type cardTextResult struct {
 	assignees []id.ID
 	// unmatchedMembers is the members named in the description instead.
 	unmatchedMembers uint32
-	// people is the card members no Orbit member has the full name of: mapped in Settings → Import, or named in
+	// people is the card members no Nook member has the full name of: mapped in Settings → Import, or named in
 	// the description.
 	people []string
 	links  uint32
@@ -2073,7 +2073,7 @@ func customFieldLines(board *boardContext, card Card) []taskimport.FieldValue {
 
 var lineBreaks = strings.NewReplacer("\r", " ", "\n", " ")
 
-// withChecklists appends each checklist as a bold name over a task list (- [x] item), which Orbit turns into
+// withChecklists appends each checklist as a bold name over a task list (- [x] item), which Nook turns into
 // checklist blocks.
 func withChecklists(body string, checklists []Checklist) string {
 	var markdown strings.Builder

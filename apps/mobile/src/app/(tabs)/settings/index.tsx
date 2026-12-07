@@ -29,7 +29,7 @@ function General() {
     <SettingsShell title="Settings" nav={WORKSPACE_NAV}>
       {workspace.permissions.includes('workspace.update') ? <WorkspaceName key={workspace.id} /> : null}
       <LeaveWorkspace key={`leave-${workspace.id}`} />
-      {version ? <Text className="text-center text-[12px] leading-[16px] text-muted-foreground">Orbit v{version}</Text> : null}
+      {version ? <Text className="text-center text-[12px] leading-[16px] text-muted-foreground">Nook v{version}</Text> : null}
     </SettingsShell>
   )
 }
@@ -69,7 +69,7 @@ function LeaveWorkspace() {
   const { leave } = useMemberWrites()
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null)
   const membership = members.data?.find((member) => member.user_id === user.id)
-  // Orbit Cloud refuses ownership transfer.
+  // Nook Cloud refuses ownership transfer.
   const billing = useAuthOptions().data?.billing_enabled ?? false
 
   if (membership && !membership.can_remove) {
@@ -77,7 +77,7 @@ function LeaveWorkspace() {
       <SettingsCard title="Leave workspace">
         {billing ? (
           <Note>
-            The owner cannot leave. Ownership transfer is not available on Orbit Cloud yet. To remove the workspace, delete it in{' '}
+            The owner cannot leave. Ownership transfer is not available on Nook Cloud yet. To remove the workspace, delete it in{' '}
             <InlineLink label="Danger zone" href="/settings/danger-zone" />.
           </Note>
         ) : (

@@ -14,7 +14,7 @@ import { Button, Input, Spinner, Text, LabelTip } from '../../../ui'
 
 const TITLE = 'Own bucket'
 const DESCRIPTION =
-  "Keep this workspace's files in your own S3-compatible bucket (AWS S3, Cloudflare R2, …) instead of Orbit's storage. After you save, new files go to the bucket and existing files move there in the background. Orbit writes, reads and deletes a test file before it saves. The endpoint must be an https URL on the public internet."
+  "Keep this workspace's files in your own S3-compatible bucket (AWS S3, Cloudflare R2, …) instead of Nook's storage. After you save, new files go to the bucket and existing files move there in the background. Nook writes, reads and deletes a test file before it saves. The endpoint must be an https URL on the public internet."
 
 /** The web's File storage page: the workspace's storage use, and its own S3 bucket for attachments. */
 export default function FileStorageScreen() {
@@ -85,16 +85,16 @@ function BucketCard({ view }: { view: WorkspaceBucketView }) {
   return (
     <SettingsCard title={TITLE} description={DESCRIPTION}>
       <View className="gap-4">
-        {view.removing ? <Note>Removing: files move back to Orbit's storage.</Note> : null}
+        {view.removing ? <Note>Removing: files move back to Nook's storage.</Note> : null}
         {moving ? (
           <View accessibilityRole="text" className="flex-row items-center gap-1.5">
-            {/* the spinner stops when moving failed; Orbit only tries again later */}
+            {/* the spinner stops when moving failed; Nook only tries again later */}
             {view.move_error ? null : <Spinner />}
             <OptionHint>{moving}</OptionHint>
           </View>
         ) : null}
         {moved ? <OptionHint>{moved}</OptionHint> : null}
-        {view.move_error ? <OptionHint error>Moving files stopped: {view.move_error} Orbit tries again every ten minutes.</OptionHint> : null}
+        {view.move_error ? <OptionHint error>Moving files stopped: {view.move_error} Nook tries again every ten minutes.</OptionHint> : null}
         <Input label="Endpoint" required placeholder="https://s3.eu-central-1.amazonaws.com" keyboardType="url" {...plain} value={draft.endpoint} onChangeText={set('endpoint')} />
         <Input label="Region" placeholder="us-east-1" {...plain} value={draft.region} onChangeText={set('region')} />
         <Input label="Bucket" required placeholder="orbit-files" {...plain} value={draft.bucket} onChangeText={set('bucket')} />
@@ -130,7 +130,7 @@ function BucketCard({ view }: { view: WorkspaceBucketView }) {
               onPress={() =>
                 setConfirm({
                   title: 'Remove the bucket?',
-                  description: "New files go to Orbit's storage. Files in the bucket move back and are deleted from it.",
+                  description: "New files go to Nook's storage. Files in the bucket move back and are deleted from it.",
                   confirmLabel: 'Remove',
                   danger: true,
                   onConfirm: () => remove.mutate(undefined, startedBy('remove')),

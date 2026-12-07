@@ -24,7 +24,7 @@ var updatePending = flag.Bool("update-pending", false, "rewrite "+pendingFile+" 
 // operation in it is a Go route or listed as pending.
 func TestRoutesMatchOpenAPI(t *testing.T) {
 	cfg := testConfig(t)
-	// Orbit Cloud also mounts the billing routes, which the document lists (D1b).
+	// Nook Cloud also mounts the billing routes, which the document lists (D1b).
 	cfg.Billing = &config.BillingConfig{SecretKey: "sk_test", WebhookSecret: "whsec_test",
 		Plans: []config.Plan{{Key: "team", PriceID: "price_test"}}, APIBase: config.StripeAPIBase, Trial: config.DefaultTrial()}
 	server, err := Build(context.Background(), cfg, Options{Version: "0.0.0-test", Frontend: fstest.MapFS{}})

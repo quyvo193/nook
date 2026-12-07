@@ -57,9 +57,9 @@ export const DEFAULT_APP_LOOKS: AppLooks = { docs: NOTION.theme, chat: SLACK.the
 /** The saved choice: colours for the whole app, colours per part of the app, or `null` for Light, System or Dark. */
 export type CustomThemeChoice = CustomTheme | { apps: AppLooks } | null
 
-/** A theme's preset name, `Your colors` when it is not a preset, or `Orbit` for the Light, System or Dark theme. */
+/** A theme's preset name, `Your colors` when it is not a preset, or `Nook` for the Light, System or Dark theme. */
 export function themeName(theme: CustomTheme | null): string {
-  if (!theme) return 'Orbit'
+  if (!theme) return 'Nook'
   const code = serializeCustomTheme(theme)
   return CUSTOM_THEME_PRESETS.find((preset) => serializeCustomTheme(preset.theme) === code)?.name ?? 'Your colors'
 }

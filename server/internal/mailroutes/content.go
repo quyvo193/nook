@@ -3,7 +3,7 @@ package mailroutes
 // Mail content (spec §6.5, §7 Content, §10): the view URL, the sandboxed HTML document,
 // inline parts, the image proxy, attachment and .eml downloads, file links and the per-sender image choice.
 //
-// The reading pane frames the document in a sandboxed iframe (opaque origin), so the frame sends no Orbit cookie.
+// The reading pane frames the document in a sandboxed iframe (opaque origin), so the frame sends no Nook cookie.
 // Its URLs carry a token instead: HMAC-SHA256 under ViewKey (HKDF-SHA256 of the app key, label mail-view) over the
 // session, workspace, message, the load-images choice and the expiry. Every use checks that the session is still
 // live and that its user still reads the message. A bad, expired or foreign token is mail_not_found, like a
@@ -400,7 +400,7 @@ func (h *handlers) createMailViewURL(c *httpx.Ctx) error {
 }
 
 // getMailContent is the sanitized view document of a message (spec §6.5): served with a sandbox CSP, a nonce for
-// Orbit's height script only, no-referrer and no-store.
+// Nook's height script only, no-referrer and no-store.
 func (h *handlers) getMailContent(c *httpx.Ctx) error {
 	const instance = "/api/v1/mail/content"
 	if !h.ServesContent(c.R) {
@@ -515,7 +515,7 @@ func (h *handlers) getMailPart(c *httpx.Ctx) error {
 	return bytesResponse(c, content.Bytes, contentType, "inline")
 }
 
-// getMailImage is a remote image of a message through Orbit (after Load images): signed by the view document,
+// getMailImage is a remote image of a message through Nook (after Load images): signed by the view document,
 // bound to the session; private targets are refused on every hop; image types only.
 func (h *handlers) getMailImage(c *httpx.Ctx) error {
 	var query mailImageQuery

@@ -210,13 +210,13 @@ func ctPropsFor(t *testing.T, kind string) (required, optional []string) {
 	case "database":
 		return []string{"databaseId", "linkId"}, nil
 	}
-	t.Fatalf("block type %s is not in Orbit's editor schema", kind)
+	t.Fatalf("block type %s is not in Nook's editor schema", kind)
 	return nil, nil
 }
 
 var ctColors = []string{"default", "gray", "brown", "red", "orange", "yellow", "green", "blue", "purple", "pink"}
 
-// ctAssertBlockNoteSchema checks every block against Orbit's editor schema (BlockNote 0.55 defaults + page +
+// ctAssertBlockNoteSchema checks every block against Nook's editor schema (BlockNote 0.55 defaults + page +
 // database + callout).
 func ctAssertBlockNoteSchema(t *testing.T, blocks []any) {
 	t.Helper()
@@ -826,12 +826,12 @@ func TestConvertUserMentionsWithAMemberEmailBecomeOrbitMentions(t *testing.T) {
 	}
 	resolver := ctResolver()
 	resolver.Members["ada@example.com"] = ResolvedMember{
-		UserID: "01900000-0000-7000-8000-0000000000aa", Name: "Ada Orbit",
+		UserID: "01900000-0000-7000-8000-0000000000aa", Name: "Ada Nook",
 	}
 	converted := ConvertPage(&page, []BlockNode{block}, NewConvertContext(resolver))
 	ctEqual(t, ctAt(any(converted.Content), 0, "content"), `[
 		{"type": "text", "text": "Ask ", "styles": {}},
-		{"type": "mention", "props": {"userId": "01900000-0000-7000-8000-0000000000aa", "name": "Ada Orbit"}},
+		{"type": "mention", "props": {"userId": "01900000-0000-7000-8000-0000000000aa", "name": "Ada Nook"}},
 		{"type": "text", "text": "@Grace", "styles": {}},
 		{"type": "text", "text": "@Bot", "styles": {}}
 	]`)
@@ -903,7 +903,7 @@ func TestConvertRowPropertiesTableShowsPlainValuesAndCanBeLeftOut(t *testing.T) 
 	options.RowProperties = false
 	converted := ConvertPage(&page, blocks, NewConvertContext(resolver).WithOptions(options))
 	if len(converted.Content) > 0 && ctAt(converted.Content[0], "type") == "table" {
-		t.Error("a row imported into an Orbit database keeps its values there")
+		t.Error("a row imported into an Nook database keeps its values there")
 	}
 }
 

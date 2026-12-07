@@ -22,7 +22,7 @@ test('refuses everything that is not a GitHub pull request', () => {
   ]) expect(parseGithubPullUrl(url)).toBeNull()
 })
 
-test('builds the Orbit path of a pull request', () => {
+test('builds the Nook path of a pull request', () => {
   expect(pullPath({ owner: 'acme', repo: 'repo', number: 12 })).toBe('/tasks/pulls/acme/repo/12')
   expect(pullPath({ owner: 'acme', repo: 'repo', number: 12 }, 55)).toBe('/tasks/pulls/acme/repo/12?comment=55')
 })

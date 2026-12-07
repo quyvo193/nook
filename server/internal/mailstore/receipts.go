@@ -52,7 +52,7 @@ type FailedReceipts struct {
 	// Count is all of them; Receipts holds the newest 100.
 	Count    int64
 	Receipts []FailedReceipt
-	// Rejected is mail a provider accepted that Orbit could not deliver, newest 100 (no body was kept).
+	// Rejected is mail a provider accepted that Nook could not deliver, newest 100 (no body was kept).
 	Rejected []RejectedDelivery
 }
 

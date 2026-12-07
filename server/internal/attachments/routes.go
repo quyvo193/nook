@@ -314,7 +314,7 @@ func requestTooLarge() *httpx.Error {
 
 // StorageQuotaDetail is the detail of 413 storage_quota_exceeded.
 const StorageQuotaDetail = "This file does not fit in the workspace's storage quota. Delete files you no " +
-	"longer need (files in the trash count until the trash is emptied), or ask the administrator of this Orbit for a " +
+	"longer need (files in the trash count until the trash is emptied), or ask the administrator of this Nook for a " +
 	"higher quota."
 
 // StorageQuotaExceeded is 413 storage_quota_exceeded: the file would take the workspace over its storage quota.

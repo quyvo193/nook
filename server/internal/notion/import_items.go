@@ -63,7 +63,7 @@ type databaseCache struct {
 	loaded map[string]bool
 	// rows are the rows of the fetched data sources by Notion id, until their row is created.
 	rows map[string]NotionPage
-	// properties are the properties of the Orbit databases, as stored.
+	// properties are the properties of the Nook databases, as stored.
 	properties map[id.ID][]databases.Property
 	// aliases maps a Notion database id to the item id, for databases whose item is one of their data sources.
 	aliases map[string]string
@@ -317,7 +317,7 @@ func (s *NotionImportService) importRun(ctx context.Context, importID id.ID, run
 			resolver.Pages[it.notionID] = it.pageID.String()
 		}
 	}
-	// A database with several data sources became one Orbit database per data source; links to the Notion
+	// A database with several data sources became one Nook database per data source; links to the Notion
 	// database open the first one.
 	for databaseID, itemID := range cache.aliases {
 		if page, ok := resolver.Pages[itemID]; ok {
@@ -524,7 +524,7 @@ func clampIcon(icon *string) *string {
 	return ptr(Clamp(*icon, maxIconChars, 256))
 }
 
-// createRow creates a row of the Orbit database `database` with the values of its Notion page, through the same
+// createRow creates a row of the Nook database `database` with the values of its Notion page, through the same
 // rules as POST …/rows (row cap, trial limit, value checks).
 func (s *NotionImportService) createRow(ic *itemContext, it *item, pageID, database id.ID, databaseItem string,
 	cache *databaseCache, report *storedReport) error {
@@ -579,7 +579,7 @@ func (s *NotionImportService) createRow(ic *itemContext, it *item, pageID, datab
 		if err := s.saveProgress(ic.db, ic.importID, report, 0, 0); err != nil {
 			return err
 		}
-		return pageFailure("The database already holds 5,000 rows, the most Orbit allows.")
+		return pageFailure("The database already holds 5,000 rows, the most Nook allows.")
 	}
 	return rowFailure(err)
 }
@@ -812,7 +812,7 @@ func (s *NotionImportService) shouldStop(ctx context.Context, importID, workspac
 	return status == nil || *status != string(StatusImporting), nil
 }
 
-// ensureWritable: on Orbit Cloud, a read-only workspace (past its trial, no subscription) takes no imported pages.
+// ensureWritable: on Nook Cloud, a read-only workspace (past its trial, no subscription) takes no imported pages.
 func (s *NotionImportService) ensureWritable(ctx context.Context, workspaceID id.ID) error {
 	readOnly, err := hooks.WorkspaceReadOnly(ctx, workspaceID)
 	if err != nil {

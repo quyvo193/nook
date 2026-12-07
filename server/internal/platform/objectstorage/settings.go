@@ -114,7 +114,7 @@ func readFilesBucket(ctx context.Context, database *db.Database) (*BucketLocatio
 	return &BucketLocation{Endpoint: endpoint.String, Bucket: bucket.String, Prefix: prefix.String}, nil
 }
 
-// keepFilesBucket is InstanceSettingsRepository::keep_files_bucket: attachments use the bucket at location, Orbit
+// keepFilesBucket is InstanceSettingsRepository::keep_files_bucket: attachments use the bucket at location, Nook
 // keeps it until the mover empties it.
 func keepFilesBucket(ctx context.Context, database *db.Database, location BucketLocation) error {
 	tx, err := database.ImmediateTransaction(ctx)

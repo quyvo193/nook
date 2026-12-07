@@ -40,7 +40,7 @@ func (s WorkspaceSubscription) TrialEndsAt(trial config.TrialConfig) int64 {
 	return saturatingAdd(s.TrialStartedAt, TrialMillis(trial))
 }
 
-// subscriptionSnapshot is a subscription as Stripe reports it, mapped to Orbit's names.
+// subscriptionSnapshot is a subscription as Stripe reports it, mapped to Nook's names.
 type subscriptionSnapshot struct {
 	customerID, subscriptionID string
 	plan                       *string

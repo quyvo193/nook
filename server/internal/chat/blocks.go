@@ -2,7 +2,7 @@ package chat
 
 // Layout blocks of an integration's message: a header, sections with fields,
 // context lines, images, dividers, Markdown and rich text, shown as a card. The shape is a subset of Slack's
-// Block Kit, so a Slack payload with these blocks posts as it is. `mrkdwn` text is Orbit Markdown, not Slack's
+// Block Kit, so a Slack payload with these blocks posts as it is. `mrkdwn` text is Nook Markdown, not Slack's
 // mrkdwn.
 //
 // The types fix the nesting (rich text is at most block > list > section > inline element), so reading
@@ -10,7 +10,7 @@ package chat
 // form.
 //
 // The error text of a refused payload is the `detail` of the 422, and clients match it. decodeMessageBlock and
-// the decode helpers below keep the decoding rules of the old server (Orbit 0.5.1), so that the same payload is
+// the decode helpers below keep the decoding rules of the old server (Nook 0.5.1), so that the same payload is
 // accepted, refused or normalized the same way, with the same text.
 
 import (
@@ -91,7 +91,7 @@ type BroadcastRange string
 const (
 	BroadcastHere    BroadcastRange = "here"
 	BroadcastChannel BroadcastRange = "channel"
-	// BroadcastEveryone is Slack's workspace-wide broadcast; Orbit treats it as `channel`.
+	// BroadcastEveryone is Slack's workspace-wide broadcast; Nook treats it as `channel`.
 	BroadcastEveryone BroadcastRange = "everyone"
 )
 
@@ -154,7 +154,7 @@ type SectionBlock struct {
 	Fields []BlockText
 	// Accessory is a button on the right of the section.
 	Accessory *ButtonElement
-	// BlockID names the block in a click payload. Orbit makes one (`b0`, `b1`, …) when it is missing.
+	// BlockID names the block in a click payload. Nook makes one (`b0`, `b1`, …) when it is missing.
 	BlockID *string
 }
 
@@ -176,13 +176,13 @@ type ImageBlock struct {
 
 type DividerBlock struct{}
 
-// MarkdownBlock is Orbit Markdown (Slack's standard Markdown block).
+// MarkdownBlock is Nook Markdown (Slack's standard Markdown block).
 type MarkdownBlock struct{ Text string }
 
 // RichTextBlock is styled text: paragraphs, lists, quotes and code blocks.
 type RichTextBlock struct{ Elements []RichElement }
 
-// AttachmentBlock is a Slack legacy attachment, cleaned: a box with a colored bar. Texts are Orbit Markdown,
+// AttachmentBlock is a Slack legacy attachment, cleaned: a box with a colored bar. Texts are Nook Markdown,
 // links http(s) and images https. It is made from a payload's `attachments` only; a payload cannot post it in
 // `blocks`.
 type AttachmentBlock struct {
@@ -352,12 +352,12 @@ type InlineEmoji struct {
 	Name string `json:"name"`
 }
 
-// InlineUser is an Orbit user id.
+// InlineUser is an Nook user id.
 type InlineUser struct {
 	UserID string `json:"user_id"`
 }
 
-// InlineChannel is an Orbit channel id.
+// InlineChannel is an Nook channel id.
 type InlineChannel struct {
 	ChannelID string `json:"channel_id"`
 }
@@ -748,7 +748,7 @@ func checkInline(elements []RichInline, at string) error {
 	return nil
 }
 
-// inlineText is the plain text of rich text runs, with Orbit's mention tokens, so a fallback body mentions the
+// inlineText is the plain text of rich text runs, with Nook's mention tokens, so a fallback body mentions the
 // same people.
 func inlineText(elements []RichInline, out *strings.Builder) {
 	for _, element := range elements {
@@ -803,7 +803,7 @@ func valueType(value any) (string, bool) {
 	return kind, ok
 }
 
-// postable leaves out what Orbit cannot show, as Slack clients do with what they do not know: block types, rich
+// postable leaves out what Nook cannot show, as Slack clients do with what they do not know: block types, rich
 // text runs and context elements of other types. A `date` run becomes its `fallback` text. It returns false for
 // a block of another type. item is not changed.
 func postable(item any) (map[string]any, bool) {
@@ -913,7 +913,7 @@ func cloneValue(value any) any {
 	return value
 }
 
-// toMarkdown turns Slack mrkdwn in text objects into Orbit Markdown. It changes block, which is freshly decoded.
+// toMarkdown turns Slack mrkdwn in text objects into Nook Markdown. It changes block, which is freshly decoded.
 func toMarkdown(block MessageBlock) {
 	convert := func(text *BlockText) {
 		if text.Kind == TextMrkdwn {
@@ -938,8 +938,8 @@ func toMarkdown(block MessageBlock) {
 	}
 }
 
-// ParseBlocks reads the `blocks` of a posted payload: checked, without the parts Orbit cannot show (postable).
-// Fields Orbit does not use (`emoji`, …) are dropped. A block of a known type that breaks its rules is refused,
+// ParseBlocks reads the `blocks` of a posted payload: checked, without the parts Nook cannot show (postable).
+// Fields Nook does not use (`emoji`, …) are dropped. A block of a known type that breaks its rules is refused,
 // as Slack refuses it, with a *BlocksError.
 //
 // value is the payload's `blocks` as jsonx.Decode reads it (map[string]any, []any, string, json.Number, bool,
@@ -1165,12 +1165,12 @@ func webURL(url string) (string, bool) {
 	return url, charCount(url) <= urlMaxChars && urlSchemeIs(url, "https", "http")
 }
 
-// angleToken is one `<…>` token of Slack mrkdwn as Orbit Markdown: mentions keep Orbit's token form, links
+// angleToken is one `<…>` token of Slack mrkdwn as Nook Markdown: mentions keep Nook's token form, links
 // become Markdown links, and special commands (`!subteam^…`, `!date^…`) show their label.
 func angleToken(inner string) string {
 	target, rawLabel, hasLabel := strings.Cut(inner, "|")
 	label := unescapePlain(rawLabel)
-	// Orbit ids stay mention tokens. A Slack id (`U024BE7LH`) names nobody here: its label, or the id itself,
+	// Nook ids stay mention tokens. A Slack id (`U024BE7LH`) names nobody here: its label, or the id itself,
 	// shows as text.
 	for _, mention := range []struct{ sigil, token string }{{"@", "<@"}, {"#", "<#"}} {
 		if ref, ok := strings.CutPrefix(target, mention.sigil); ok {
@@ -1349,7 +1349,7 @@ func restoreTokens(text string, tokens []string) string {
 	return out.String()
 }
 
-// MrkdwnToMarkdown is Slack mrkdwn as Orbit Markdown: `*bold*`, `~strike~`, `<url|label>`, `<@user>`,
+// MrkdwnToMarkdown is Slack mrkdwn as Nook Markdown: `*bold*`, `~strike~`, `<url|label>`, `<@user>`,
 // `<!here>` and `&amp;`/`&lt;`/`&gt;`. Code (“ ` “ and “ ``` “) keeps its text. With format off (Slack's
 // `"mrkdwn": false`) the text shows as it is, links and mentions still work. Markdown that is not Slack syntax
 // (`**bold**`, `[label](url)`) stays as it is.

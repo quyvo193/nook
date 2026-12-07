@@ -1,9 +1,9 @@
 package orbitimport
 
-// The Orbit import API tests (polling_expires_only_the_members_own_stale_imports) and the end-to-end runs: archives are uploaded through the routes or fetched from a fake
-// remote Orbit, and imported by a jobs.Worker with the real handlers, on SQLite and Postgres.
+// The Nook import API tests (polling_expires_only_the_members_own_stale_imports) and the end-to-end runs: archives are uploaded through the routes or fetched from a fake
+// remote Nook, and imported by a jobs.Worker with the real handlers, on SQLite and Postgres.
 //
-// testdata/full-export.zip and personal-export.zip were written by Orbit 0.5.1 from a fresh SQLite database: workspace "Fixture" of ann@example.com with member bob@example.com, filled
+// testdata/full-export.zip and personal-export.zip were written by Nook 0.5.1 from a fresh SQLite database: workspace "Fixture" of ann@example.com with member bob@example.com, filled
 // through the API (project Rocket Launch with fields, label, milestone, a task with an attachment, comment and time
 // entry and a done sub-task; teamspace Docs Team with two pages, an image and a comment thread; a private page;
 // public, private and DM conversations; a custom page), then exported with POST /exports (full) and the public
@@ -86,7 +86,7 @@ func newHarness(t *testing.T, database *db.Database, allowLocal bool) *harness {
 			AllowLocal: allowLocal, Version: "test"})
 	owner := testdb.User(t, database, "ann@example.com")
 	bob := testdb.User(t, database, "bob@example.com")
-	workspaceID := testdb.Workspace(t, database, owner, "Orbit")
+	workspaceID := testdb.Workspace(t, database, owner, "Nook")
 	testdb.Member(t, database, workspaceID, bob, "member")
 	tx, err := database.ImmediateTransaction(ctx)
 	if err != nil {
@@ -458,7 +458,7 @@ func TestPersonalImportNeverWritesIntoAFullImportsRecords(t *testing.T) {
 	})
 }
 
-// fakeOrbit is the other Orbit instance of a URL import: GET /me, POST /exports, GET /exports/{id} and its
+// fakeOrbit is the other Nook instance of a URL import: GET /me, POST /exports, GET /exports/{id} and its
 // download, on the fixed test port.
 func fakeOrbit(t *testing.T, archive []byte) string {
 	t.Helper()

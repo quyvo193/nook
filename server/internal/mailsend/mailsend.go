@@ -52,7 +52,7 @@ const (
 
 // RecipientOutcome is what became of one recipient. The kind of a failure is data set by the code that decides
 // it, never read from a response's text: a remote server's text cannot make itself a route error or one of
-// Orbit's own refusals.
+// Nook's own refusals.
 type RecipientOutcome struct {
 	Kind OutcomeKind
 	// Accepted.
@@ -61,7 +61,7 @@ type RecipientOutcome struct {
 	Response string
 	// Deferred: the route is at fault (its credentials, settings, host or account), not the recipient.
 	RouteError bool
-	// Bounced: Orbit refused the message itself (bounce_kind = 'rejected'), not the address (hard).
+	// Bounced: Nook refused the message itself (bounce_kind = 'rejected'), not the address (hard).
 	Rejected bool
 }
 
@@ -85,7 +85,7 @@ func Bounce(response string) RecipientOutcome {
 	return RecipientOutcome{Kind: Bounced, Response: clip(response)}
 }
 
-// Reject is a permanent refusal of the message by Orbit itself.
+// Reject is a permanent refusal of the message by Nook itself.
 func Reject(response string) RecipientOutcome {
 	return RecipientOutcome{Kind: Bounced, Response: clip(response), Rejected: true}
 }

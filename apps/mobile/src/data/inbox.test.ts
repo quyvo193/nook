@@ -52,7 +52,7 @@ test('GitHub notices open the pull request and use the web wording', () => {
   expect(isMention(github)).toBe(false)
 })
 
-test('the second line names the Orbit actor, except for imports and GitHub notices', () => {
+test('the second line names the Nook actor, except for imports and GitHub notices', () => {
   expect(notificationLine(notification({}), 'Body', 'Ada')).toBe('Ada · Body')
   expect(notificationLine(notification({ kind: 'github_review' }), 'acme/repo#12', 'Bob')).toBe('acme/repo#12')
   expect(notificationLine(notification({ kind: 'import_finished', import_id: 'i1' }), 'Done', 'Ada')).toBe('Done')

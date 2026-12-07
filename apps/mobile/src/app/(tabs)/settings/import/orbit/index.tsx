@@ -19,13 +19,13 @@ const HOME = '/settings/import/orbit'
 
 const SOURCE: FlowSource<'orbit'> = {
   kind: 'orbit',
-  title: 'Import from Orbit',
+  title: 'Import from Nook',
   chooseTitle: 'Choose what to import',
   home: HOME,
   detail: orbitImportName,
   scanning: orbitImportPhaseText,
   cancel: {
-    before: 'Orbit deletes the token and the export. You can start a new import at any time.',
+    before: 'Nook deletes the token and the export. You can start a new import at any time.',
     started: 'What was already imported stays. The import stops before the next item.',
   },
   importing: {
@@ -36,7 +36,7 @@ const SOURCE: FlowSource<'orbit'> = {
   treeMissing: 'The export contents are not available.',
 }
 
-/** The web's Orbit import (`/settings/import/orbit/:importId?`): connect or upload, choose, follow the import. */
+/** The web's Nook import (`/settings/import/orbit/:importId?`): connect or upload, choose, follow the import. */
 export default function OrbitImportScreen() {
   const { importId } = useLocalSearchParams<{ importId?: string }>()
   return <ImportFlow source={SOURCE} importId={importId} connect={<ConnectStep />} chooser={(item, tree) => <Chooser item={item} tree={tree} />} result={(item) => <Result item={item} />} />
@@ -86,11 +86,11 @@ function ConnectStep() {
     <ImportScreen title={SOURCE.title}>
       <ImportBody>
         <ConnectSection
-          title="Connect another Orbit"
-          help="Copy projects, pages and chats from another Orbit instance into this workspace. Nobody is notified."
+          title="Connect another Nook"
+          help="Copy projects, pages and chats from another Nook instance into this workspace. Nobody is notified."
           intro={
             <Paragraph>
-              On the other instance, open <Strong>Settings → API tokens</Strong> and create a token with <Strong>Workspace export</Strong> (owners and administrators: the whole workspace) or <Strong>Personal export</Strong> (any member: your private pages, channels and direct messages). Orbit keeps the token encrypted only until the export is downloaded.
+              On the other instance, open <Strong>Settings → API tokens</Strong> and create a token with <Strong>Workspace export</Strong> (owners and administrators: the whole workspace) or <Strong>Personal export</Strong> (any member: your private pages, channels and direct messages). Nook keeps the token encrypted only until the export is downloaded.
             </Paragraph>
           }
         >

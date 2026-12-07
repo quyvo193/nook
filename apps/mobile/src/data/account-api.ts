@@ -376,12 +376,12 @@ export async function workspaceBucket(client: OrbitClient, workspaceId: string):
   return (await getWorkspaceBucket({ client, path: { workspace_id: workspaceId }, throwOnError: true })).data
 }
 
-/** Orbit tests the bucket before it saves; an empty secret key keeps the saved one. */
+/** Nook tests the bucket before it saves; an empty secret key keeps the saved one. */
 export async function saveBucket(client: OrbitClient, workspaceId: string, body: S3Body): Promise<WorkspaceBucketView> {
   return (await saveWorkspaceBucket({ client, path: { workspace_id: workspaceId }, body, throwOnError: true })).data
 }
 
-/** The bucket's files move back to Orbit's storage; the bucket goes away when none are left. */
+/** The bucket's files move back to Nook's storage; the bucket goes away when none are left. */
 export async function removeBucket(client: OrbitClient, workspaceId: string): Promise<WorkspaceBucketView> {
   return (await removeWorkspaceBucket({ client, path: { workspace_id: workspaceId }, throwOnError: true })).data
 }
@@ -396,14 +396,14 @@ export function bucketPollInterval(view: WorkspaceBucketView | undefined): numbe
 export function bucketMovingText(view: Pick<WorkspaceBucketView, 'checking' | 'files_to_move' | 'removing'>): string | null {
   if (view.checking) return 'Checking which files to move…'
   if (view.files_to_move <= 0) return null
-  return `${view.files_to_move} ${view.files_to_move === 1 ? 'file' : 'files'} left to move ${view.removing ? "back to Orbit's storage" : 'to your bucket'}.`
+  return `${view.files_to_move} ${view.files_to_move === 1 ? 'file' : 'files'} left to move ${view.removing ? "back to Nook's storage" : 'to your bucket'}.`
 }
 
 /** The line shown once a move the admin started (by a save or a removal) is done, or `null` while it runs or
     after it failed. */
 export function bucketMovedText(view: Pick<WorkspaceBucketView, 'checking' | 'files_to_move' | 'removing' | 'move_error'>, started: 'save' | 'remove' | null): string | null {
   if (!started || bucketMovingText(view) || view.removing || view.move_error) return null
-  return started === 'remove' ? "Done. All files are back in Orbit's storage." : 'Done. All files are in your bucket.'
+  return started === 'remove' ? "Done. All files are back in Nook's storage." : 'Done. All files are in your bucket.'
 }
 
 /** The web's `formatBytes`: `512 B`, `12 KB`, `1.5 MB`, `2 GB`. */
@@ -543,7 +543,7 @@ export const PERMISSION_LABELS: Record<ProjectPermission, { label: string; help:
   'time.manage': { label: 'Manage time entries', help: 'Log time for other members, and edit or delete the time they logged.' },
   'chat.manage': { label: 'Manage chat', help: "Manage chat categories and channel order, edit and archive other members' channels, delete their messages, and manage emoji and stickers." },
   'mail.manage': { label: 'Manage mail', help: "Manage the workspace's mail domains, mailboxes and their addresses and members, labels and failed receipts." },
-  'billing.manage': { label: 'Manage billing', help: "Subscribe to and manage the workspace's Orbit Cloud plan." },
+  'billing.manage': { label: 'Manage billing', help: "Subscribe to and manage the workspace's Nook Cloud plan." },
   'storage.manage': { label: 'Manage file storage', help: "Connect the workspace's own S3 bucket for its files." },
   'workspace.export': { label: 'Export the workspace', help: 'Export the whole workspace as a ZIP archive and download its exports.' },
   'workspace.export_personal': { label: 'Export personal data', help: 'Export your own private docs, private channels and direct messages, and create a personal export token.' },

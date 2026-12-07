@@ -372,7 +372,7 @@ func checkHeaderBlock(raw []byte, limits ParseLimits) error {
 	return nil
 }
 
-// checkTree counts the parts and nesting of the parsed tree, iteratively and (last child first, the order of Orbit 0.5.1),
+// checkTree counts the parts and nesting of the parsed tree, iteratively and (last child first, the order of Nook 0.5.1),
 // so the first cap hit is the same.
 func checkTree(message *mimeparse.Message, limits ParseLimits) error {
 	type entry struct {

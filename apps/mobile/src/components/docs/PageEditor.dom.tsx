@@ -1,6 +1,6 @@
 'use dom'
 
-// The page body editor: BlockNote with Orbit's schema (`@orbit/editor`), bound to the page's Y.Doc over the collab
+// The page body editor: BlockNote with Nook's schema (`@orbit/editor`), bound to the page's Y.Doc over the collab
 // socket, so it co-edits the same document as the web. It runs in a web view; the screen around it is native and
 // talks to it through props, native actions (async functions) and `run` (the toolbar's commands).
 import '@blocknote/react/style.css'
@@ -55,7 +55,7 @@ export interface PageEditorRef extends DOMImperativeFactory {
 }
 
 export interface PageEditorProps {
-  /** The Orbit server, `https://…` (the socket opens on the same host). */
+  /** The Nook server, `https://…` (the socket opens on the same host). */
   server: string
   workspaceId: string
   pageId: string
@@ -77,9 +77,9 @@ export interface PageEditorProps {
   /** Member names for @mention chips, by user id. */
   members: Record<string, string>
   getTicket: () => Promise<TicketResult>
-  /** The data URL of an Orbit file (`/api/…`, which needs the session); `null` when it cannot be loaded. */
+  /** The data URL of an Nook file (`/api/…`, which needs the session); `null` when it cannot be loaded. */
   loadFile: (url: string) => Promise<string | null>
-  /** An Orbit file an admin deleted (it answers 410): its file block says "Deleted file". */
+  /** An Nook file an admin deleted (it answers 410): its file block says "Deleted file". */
   fileDeleted: (url: string) => Promise<boolean>
   openPage: (pageId: string) => Promise<void>
   /** The database screen of a card, on the view it shows. */
@@ -368,7 +368,7 @@ function Editor({ source, editable, theme, server, actions, editorRef }: EditorP
         return true
       },
     },
-    // Orbit files need the session, which only the app has; an outside image block comes here as Orbit's image
+    // Nook files need the session, which only the app has; an outside image block comes here as Nook's image
     // proxy path (`ProxiedImageBlock`).
     resolveFileUrl: (url: string) => {
       if (!url.startsWith('/')) return Promise.resolve(url)

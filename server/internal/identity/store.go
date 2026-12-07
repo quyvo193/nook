@@ -1,4 +1,4 @@
-// Package identity is the account side of Orbit: sign-up, sign-in, sessions, recovery, profile, two-factor,
+// Package identity is the account side of Nook: sign-up, sign-in, sessions, recovery, profile, two-factor,
 // passkeys and sign-in providers.
 package identity
 

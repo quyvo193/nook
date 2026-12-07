@@ -1,6 +1,6 @@
 package smtp
 
-// The PEM reader of rustls-pki-types 1.15 (with its base64 decoder), which the TLS loader of Orbit 0.5.1
+// The PEM reader of rustls-pki-types 1.15 (with its base64 decoder), which the TLS loader of Nook 0.5.1
 // used. Go's encoding/pem skips a broken block without a word; this reader reports it the way rustls does, so a
 // broken certificate gets the same TlsError as before.
 

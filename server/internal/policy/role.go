@@ -1,4 +1,4 @@
-// Package policy is Orbit's workspace access rules: roles,
+// Package policy is Nook's workspace access rules: roles,
 // permissions, custom-role grants and the Actor that every rule hangs off.
 package policy
 

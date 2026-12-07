@@ -1,7 +1,7 @@
 package asana
 
 // A member pastes an Asana personal access token, an asana.scan job lists the workspaces and projects it
-// can see, the member picks projects, and an asana.import job copies them into Orbit Tasks.
+// can see, the member picks projects, and an asana.import job copies them into Nook Tasks.
 //
 // State machine (asana_imports.status), as for Notion imports: scanning → ready → queued → importing → completed;
 // any active state can become failed or cancelled, and a ready import that is not started within 24 hours becomes
@@ -10,10 +10,10 @@ package asana
 //
 // Jobs carry only the import id. Progress lives in asana_import_items, so a restarted job continues where it
 // stopped, and every step converges on a second run:
-//   - Phase A, per selected project: create the Orbit project (its id recorded first), map the sections to
+//   - Phase A, per selected project: create the Nook project (its id recorded first), map the sections to
 //     statuses by name, and list its tasks and subtasks as items (a task already listed under another project is
 //     skipped).
-//   - Phase B, per task, parents first: create the Orbit task (its id recorded first) silently, without
+//   - Phase B, per task, parents first: create the Nook task (its id recorded first) silently, without
 //     notifications.
 //   - Phase C, per task: comments (skipping as many as the importer already wrote on the task), time tracking
 //     entries (skipping ones already imported, by Asana gid), Asana-hosted files (skipping ones already
@@ -21,7 +21,7 @@ package asana
 //
 // A task that fails is recorded and the import continues; a revoked token fails the import. What was imported
 // before a failure or cancellation stays. A later import of the same project reuses what a finished earlier
-// import in the workspace made: its Orbit project and its tasks, while they exist.
+// import in the workspace made: its Nook project and its tasks, while they exist.
 //
 // Database writes of a run use a context without the job's cancellation (the job's cancellation does not cancel
 // them); the job's ctx stops the Asana requests and tells shutdown apart.
@@ -181,13 +181,13 @@ type Report struct {
 	LinksAdded uint32 `json:"links_added"`
 	// DependenciesLinked is the "blocked by" relations between imported tasks.
 	DependenciesLinked uint32 `json:"dependencies_linked"`
-	// UnmatchedAssignees is the tasks whose Asana assignee has no Orbit member with the same email.
+	// UnmatchedAssignees is the tasks whose Asana assignee has no Nook member with the same email.
 	UnmatchedAssignees uint32 `json:"unmatched_assignees"`
 	// SkippedSubtasks is the subtasks deeper than five levels, not imported.
 	SkippedSubtasks uint32 `json:"skipped_subtasks"`
 	// TimeEntriesImported is the Asana time tracking entries added to the tasks.
 	TimeEntriesImported uint32 `json:"time_entries_imported"`
-	// SkippedTimeEntries is the time tracking entries Orbit cannot hold (0 or more than 1,440 minutes, no valid day).
+	// SkippedTimeEntries is the time tracking entries Nook cannot hold (0 or more than 1,440 minutes, no valid day).
 	SkippedTimeEntries uint32 `json:"skipped_time_entries"`
 	// Failures are the first 200 failures.
 	Failures []FailureItem `json:"failures"`
@@ -230,7 +230,7 @@ type Import struct {
 	Tree *Tree `json:"tree"`
 	// Report is set once the import was started.
 	Report *Report `json:"report"`
-	// ProjectIDs are the Orbit projects the import created that still exist, in selection order.
+	// ProjectIDs are the Nook projects the import created that still exist, in selection order.
 	ProjectIDs []id.ID          `json:"project_ids"`
 	CreatedAt  timestamp.Millis `json:"created_at"`
 	UpdatedAt  timestamp.Millis `json:"updated_at"`
@@ -294,7 +294,7 @@ func isItem(err error) (string, bool) {
 	return "", false
 }
 
-// projectContext is the Orbit side of one imported project, built from its item.
+// projectContext is the Nook side of one imported project, built from its item.
 type projectContext struct {
 	projectID id.ID
 	// sections maps section gid → status id.
@@ -917,7 +917,7 @@ func (s *Service) importRun(ctx context.Context, importID id.ID) error {
 	return err
 }
 
-// prepareProject is phase A for one project: the Orbit project, a status per section, and the task items.
+// prepareProject is phase A for one project: the Nook project, a status per section, and the task items.
 func (s *Service) prepareProject(r *run, it item, index int) error {
 	projectID, err := s.ensureProject(r, it, index)
 	if err != nil {
@@ -961,7 +961,7 @@ func (s *Service) prepareProject(r *run, it item, index int) error {
 	return s.touch(r.db, r.importID)
 }
 
-// ensureProject creates the Orbit project of it unless an earlier attempt did; returns its id.
+// ensureProject creates the Nook project of it unless an earlier attempt did; returns its id.
 func (s *Service) ensureProject(r *run, it item, index int) (id.ID, error) {
 	projectID := id.New()
 	if it.orbitID != nil {
@@ -1212,7 +1212,7 @@ func decodeTask(data *string) (Task, bool) {
 	return task, true
 }
 
-// createTask is phase B for one task: its Orbit task, created silently under the recorded id.
+// createTask is phase B for one task: its Nook task, created silently under the recorded id.
 func (s *Service) createTask(r *run, it *item, parent *id.ID) error {
 	if _, ok := r.projects[it.projectGID]; !ok {
 		return noProject()
@@ -1285,8 +1285,8 @@ func (s *Service) createTask(r *run, it *item, parent *id.ID) error {
 	return s.touch(r.db, r.importID)
 }
 
-// taskInput is the Orbit task for an Asana task: status from its section, priority, assignee by email, labels
-// from tags, dates, and a description with what Orbit has no field for.
+// taskInput is the Nook task for an Asana task: status from its section, priority, assignee by email, labels
+// from tags, dates, and a description with what Nook has no field for.
 func (s *Service) taskInput(r *run, projectGID string, task Task, parent *id.ID) (tasks.CreateTask, error) {
 	labels := []id.ID{}
 	for _, tag := range task.Tags {
@@ -1639,7 +1639,7 @@ type timeEntryRow struct {
 	createdAt  int64
 }
 
-// importTimeEntries imports the task's Asana time tracking entries, in Asana order, and returns the number Orbit
+// importTimeEntries imports the task's Asana time tracking entries, in Asana order, and returns the number Nook
 // cannot hold. Each entry keeps its Asana gid (external_id), so a retry, or a later import that reuses the task,
 // skips the entries already written. Each batch is one transaction. A domain without time tracking (402) has
 // none.
@@ -2005,7 +2005,7 @@ func isPriorityField(name *string) bool {
 	return name != nil && asciiEqualFold(taskimport.TrimSpace(*name), "priority")
 }
 
-// priority is the Orbit priority from a custom field named "Priority".
+// priority is the Nook priority from a custom field named "Priority".
 func priority(task Task) string {
 	var value *string
 	for _, field := range task.CustomFields {

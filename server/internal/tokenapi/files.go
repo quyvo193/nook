@@ -29,7 +29,7 @@ const publicBasePath = "/api/public/v1"
 const (
 	serviceAccountFiles   = "A service-account token cannot upload or delete files: they are stored as a person's. Use a personal API token."
 	commentFilesForbidden = "Only the comment's author (or a workspace owner or admin) may change its attachments"
-	quotaDetail           = "This file does not fit in the workspace's storage quota. Delete files you no longer need (files in the trash count until the trash is emptied), or ask the administrator of this Orbit for a higher quota."
+	quotaDetail           = "This file does not fit in the workspace's storage quota. Delete files you no longer need (files in the trash count until the trash is emptied), or ask the administrator of this Nook for a higher quota."
 )
 
 // TokenFile is an attachment as the public API shows it (schema PublicAttachment).
@@ -406,5 +406,5 @@ func UploadError(err error) error {
 
 // TooLarge is too_large: the upload limit.
 func TooLarge() error {
-	return &TooLargeError{Code: "upload_too_large", Detail: "The file is larger than this Orbit's upload limit"}
+	return &TooLargeError{Code: "upload_too_large", Detail: "The file is larger than this Nook's upload limit"}
 }

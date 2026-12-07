@@ -129,7 +129,7 @@ func membershipDenied(err error) error {
 // Store is the workspace repository.
 type Store struct {
 	db *db.Database
-	// billing: this server runs Orbit Cloud billing (repositories::billing::enabled).
+	// billing: this server runs Nook Cloud billing (repositories::billing::enabled).
 	billing bool
 }
 

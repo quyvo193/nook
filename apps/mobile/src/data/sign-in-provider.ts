@@ -81,7 +81,7 @@ export interface ProviderDevice {
   openAuthSession: (url: string, redirect: string) => Promise<AuthSessionResult>
 }
 
-/** The provider account matches an existing Orbit account by email: its password connects them, once. */
+/** The provider account matches an existing Nook account by email: its password connects them, once. */
 export type PasswordStep = { kind: 'password'; token: string; provider: Provider; email: string }
 
 export type ProviderOutcome = SignIn | PasswordStep | { kind: 'connected' } | { kind: 'confirmed' } | { kind: 'cancelled' }
@@ -150,7 +150,7 @@ export async function startProviderSignIn(client: OrbitClient, provider: Provide
   return answer ? exchangeOutcome(intent, answer.status, answer.body) : { kind: 'cancelled' }
 }
 
-const PASSKEY_SERVER_TOO_OLD = 'This server runs an older Orbit version that cannot sign in to the app with a passkey. Sign in with your password, or ask the server admin to update Orbit.'
+const PASSKEY_SERVER_TOO_OLD = 'This server runs an older Nook version that cannot sign in to the app with a passkey. Sign in with your password, or ask the server admin to update Nook.'
 
 /**
  * Signs in with a passkey. A passkey belongs to the server's web address, so the server's own sign-in page asks for it
@@ -179,12 +179,12 @@ const MESSAGES: Record<string, string> = {
   provider_denied: 'The sign-in was cancelled at the provider.',
   provider_failed: 'The provider could not be reached. Try again.',
   provider_email_unverified: 'The provider has no verified email address for this account. Verify it there, then try again.',
-  registration_closed: 'No Orbit account uses this email address, and this server does not let new people sign up.',
-  account_email_unverified: 'The Orbit account with this email has not confirmed it yet. Sign in with your password, then connect this provider in Security.',
+  registration_closed: 'No Nook account uses this email address, and this server does not let new people sign up.',
+  account_email_unverified: 'The Nook account with this email has not confirmed it yet. Sign in with your password, then connect this provider in Security.',
   account_suspended: 'This account is suspended.',
   session_mismatch: 'Your session changed during the sign-in. Try again.',
-  identity_mismatch: 'Confirm with the account you connected to Orbit.',
-  identity_in_use: 'This provider account is already connected to another Orbit account.',
+  identity_mismatch: 'Confirm with the account you connected to Nook.',
+  identity_in_use: 'This provider account is already connected to another Nook account.',
   identity_conflict: 'Another account of this provider is already connected. Disconnect it first.',
   provider_already_connected: 'This provider is already connected.',
   identity_not_found: 'This provider is not connected.',

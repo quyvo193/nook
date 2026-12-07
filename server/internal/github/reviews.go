@@ -1,7 +1,7 @@
 package github
 
 // Writing to a pull request as the member: review comments, replies, threads, the review itself, merge
-// and branch delete. Pending comments use GitHub's own pending review, so a review started in Orbit continues on
+// and branch delete. Pending comments use GitHub's own pending review, so a review started in Nook continues on
 // GitHub and back.
 
 import (
@@ -29,7 +29,7 @@ const nodePullQuery = "query NodePull($id: ID!) { node(id: $id) { __typename " +
 	"... on PullRequestReviewThread { pullRequest { number repository { nameWithOwner } } } } }"
 
 // NodeInPull is node_in_pull: whether a review comment or thread (a node id from the client) belongs to this pull
-// request. Orbit checks the pull request in the URL against the member's projects, so a node of another pull
+// request. Nook checks the pull request in the URL against the member's projects, so a node of another pull
 // request must not pass.
 func NodeInPull(ctx context.Context, github *Client, token string, pull PullRef, id string) (bool, error) {
 	data, err := github.GraphQL(ctx, token, nodePullQuery, map[string]any{"id": id})
@@ -79,7 +79,7 @@ const pendingQuery = `query PendingReview($owner: String!, $repo: String!, $numb
   } }
 }`
 
-// GetPendingReview is pending_review: the member's own pending review, if they started one (in Orbit or on GitHub).
+// GetPendingReview is pending_review: the member's own pending review, if they started one (in Nook or on GitHub).
 func GetPendingReview(ctx context.Context, github *Client, token string, pull PullRef) (*PendingReview, error) {
 	data, err := github.GraphQL(ctx, token, pendingQuery, pull.variables())
 	if err != nil {

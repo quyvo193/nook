@@ -14,7 +14,7 @@ import { loadFailed } from '@/lib/connection'
 const RESULTS: Record<FinishResult, { ok: boolean; text: string }> = {
   connected: { ok: true, text: 'GitHub connected' },
   failed: { ok: false, text: 'Could not connect GitHub. Try again.' },
-  taken: { ok: false, text: 'This GitHub account is already connected to another Orbit user.' },
+  taken: { ok: false, text: 'This GitHub account is already connected to another Nook user.' },
   mismatch: { ok: false, text: 'Another member started this GitHub connection. Connect from your own Account settings.' },
 }
 
@@ -60,7 +60,7 @@ export function GithubAccountPage() {
   async function confirmDisconnect() {
     const confirmed = await confirmAction({
       title: 'Disconnect GitHub?',
-      description: 'You can no longer review pull requests in Orbit until you connect again.',
+      description: 'You can no longer review pull requests in Nook until you connect again.',
       confirmLabel: 'Disconnect',
       danger: true,
     })

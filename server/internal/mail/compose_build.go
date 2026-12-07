@@ -62,7 +62,7 @@ type Composed struct {
 
 // ComposeError is the error of BuildMessage. Field names the header that holds a line break or a
 // control character; an empty Field is the "could not be written" error, which BuildMessage never
-// returns (it writes to memory) but which keeps the error texts of Orbit 0.5.1.
+// returns (it writes to memory) but which keeps the error texts of Nook 0.5.1.
 type ComposeError struct {
 	Field string
 }
@@ -83,7 +83,7 @@ var reservedHeaders = []string{
 
 func invalid(field string) error { return &ComposeError{Field: field} }
 
-// clean refuses a value with a control character (Unicode Cc, as char::is_control of Orbit 0.5.1).
+// clean refuses a value with a control character (Unicode Cc, as char::is_control of Nook 0.5.1).
 func clean(value, field string) error {
 	for _, r := range value {
 		if r < 0x20 || r >= 0x7f && r <= 0x9f {
@@ -197,7 +197,7 @@ func filePart(file ComposedFile) (mailbuild.MimePart, error) {
 // BuildMessage builds the RFC 5322 message with CRLF line endings: multipart/alternative text and
 // HTML, wrapped in multipart/related when there are inline files and in multipart/mixed when
 // there are attachments. Without To and Cc (only Bcc recipients) the To header is the empty group
-// "undisclosed-recipients:;". The output is byte for byte the one of Orbit 0.5.1, except for
+// "undisclosed-recipients:;". The output is byte for byte the one of Nook 0.5.1, except for
 // the random multipart boundaries.
 func BuildMessage(c *Composed) ([]byte, error) {
 	return buildMessage(c, nil)

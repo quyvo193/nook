@@ -1,6 +1,6 @@
 package mail
 
-// Golden check of vacation.go against golden files made by Orbit 0.5.1; see the top of parse_golden_test.go.
+// Golden check of vacation.go against golden files made by Nook 0.5.1; see the top of parse_golden_test.go.
 
 import (
 	"encoding/json"

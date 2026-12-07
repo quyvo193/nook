@@ -53,7 +53,7 @@ func newDraftFixture(t *testing.T, database *db.Database) *draftFixture {
 		files.NewAttachmentMutationCoordinator(), files.DefaultUploadLimits())
 	f := &draftFixture{t: t, database: database, store: NewStore(database, uploads, [32]byte{31})}
 	f.ownerUser = testdb.User(t, database, "owner@example.com")
-	f.workspace = testdb.Workspace(t, database, f.ownerUser, "Orbit")
+	f.workspace = testdb.Workspace(t, database, f.ownerUser, "Nook")
 	f.annUser = testdb.User(t, database, "ann@example.com")
 	f.bobUser = testdb.User(t, database, "bob@example.com")
 	testdb.Member(t, database, f.workspace, f.annUser, "member")

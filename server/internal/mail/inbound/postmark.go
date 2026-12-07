@@ -9,7 +9,7 @@ import (
 )
 
 // Postmark inbound webhook with "Include raw email content in JSON payload" on (RawEmail). Postmark
-// does not sign its requests: the webhook URL carries HTTP basic auth credentials that Orbit made.
+// does not sign its requests: the webhook URL carries HTTP basic auth credentials that Nook made.
 // The envelope recipient is OriginalRecipient. Postmark retries until a 200 and stops on a 403.
 // https://postmarkapp.com/developer/webhooks/inbound-webhook
 

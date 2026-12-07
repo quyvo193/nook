@@ -18,7 +18,7 @@ import (
 )
 
 // maxHookBodyBytes is the largest hook body: far above the 40,000-character message ceiling and the Slack fields
-// Orbit ignores.
+// Nook ignores.
 const maxHookBodyBytes = 256 * 1024
 
 // readOnlyDetail is the detail of the error for a read-only workspace.
@@ -142,7 +142,7 @@ func hookOK(c *httpx.Ctx) error {
 	return nil
 }
 
-// incomingPayload is IncomingWebhookPayload: the payload of a Slack incoming webhook. Fields that Orbit does not
+// incomingPayload is IncomingWebhookPayload: the payload of a Slack incoming webhook. Fields that Nook does not
 // use (channel, unfurl_links) are ignored, so a Slack payload posts as it is. Blocks and attachments are kept as
 // decoded JSON values.
 type incomingPayload struct {
@@ -265,7 +265,7 @@ func headerText(header http.Header, name string) (string, bool) {
 }
 
 // buildPost is a Slack payload as an integration's post: blocks and attachments checked, mrkdwn converted, what
-// Orbit cannot show cut or left out.
+// Nook cannot show cut or left out.
 func buildPost(payload incomingPayload) (BotPost, error) {
 	invalidBlocks := func(err error) error {
 		var blocksErr *BlocksError
@@ -320,7 +320,7 @@ func buildPost(payload incomingPayload) (BotPost, error) {
 	if len(blocks) > 0 {
 		post.Blocks = blocks
 	}
-	// Slack takes any name and icon; Orbit cuts the name and leaves out what it cannot show.
+	// Slack takes any name and icon; Nook cuts the name and leaves out what it cannot show.
 	if payload.username != nil {
 		if name := cut(rustTrim(*payload.username), botNameMaxChars); name != "" {
 			post.Username = &name
@@ -337,7 +337,7 @@ func buildPost(payload incomingPayload) (BotPost, error) {
 	return post, nil
 }
 
-// requireWritable refuses writes to a read-only workspace (Orbit Cloud without a subscription).
+// requireWritable refuses writes to a read-only workspace (Nook Cloud without a subscription).
 func requireWritable(ctx context.Context, workspaceID id.ID) error {
 	readOnly, err := hooks.WorkspaceReadOnly(ctx, workspaceID)
 	if err != nil {

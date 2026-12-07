@@ -1,6 +1,6 @@
 // Package mailer sends the outgoing email of the core account flows (invitations,
 // registration links, password recovery, admin alerts). It goes through the SMTP server that the root user saves
-// in Admin (or ORBIT_SMTP_*); without one, Orbit sends nothing. Messages are plain text, built as Orbit 0.5.1
+// in Admin (or ORBIT_SMTP_*); without one, Nook sends nothing. Messages are plain text, built as Nook 0.5.1
 // built them (lettre 0.11).
 //
 // Send API for other domains:
@@ -153,7 +153,7 @@ func (m *Mailer) Send(ctx context.Context, email OutgoingEmail) error {
 			return ErrKey
 		}
 	}
-	fromName := "Orbit"
+	fromName := "Nook"
 	if settings.fromName != nil {
 		fromName = *settings.fromName
 	}

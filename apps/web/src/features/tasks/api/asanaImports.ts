@@ -16,7 +16,7 @@ export function asanaImportErrorMessage(error: unknown): string {
       case 'asana_token_invalid':
         return 'Asana rejected this token. Check that you copied the whole token and that it was not revoked.'
       case 'app_key_missing':
-        return 'Orbit is not ready to import from Asana yet. Ask the Orbit administrator to set the app key.'
+        return 'Nook is not ready to import from Asana yet. Ask the Nook administrator to set the app key.'
       case 'import_in_progress':
         return 'You already have an import running. Wait for it to finish or cancel it.'
       case 'asana_unavailable':

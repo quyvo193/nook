@@ -13,8 +13,8 @@ import (
 // Notion relations and rollups that stay live (spec P3 11.9). The plan makes every Notion
 // relation a text property of related titles and every rollup static values (database.go). While pass 1 creates
 // the databases and rows, RelationPlan keeps each relation's schema and each row's linked Notion pages; after
-// pass 1, RelationPlan.Apply turns relations whose target database came with the import into Orbit relations
-// (`dual_property` becomes a two-way pair, `single_property` one-way), and then rollups over them into Orbit
+// pass 1, RelationPlan.Apply turns relations whose target database came with the import into Nook relations
+// (`dual_property` becomes a two-way pair, `single_property` one-way), and then rollups over them into Nook
 // rollups. Links to pages outside the import stay as text in "<name> (titles)". Rows created by an earlier,
 // interrupted run of the same import keep their text.
 
@@ -134,8 +134,8 @@ func (p *RelationPlan) AddRow(database, rowID id.ID, row *NotionPage) {
 	}
 }
 
-// Apply converts what can stay live. pages: normalized Notion id → Orbit page id of every page the import created
-// (databases by data source and database id); rows: normalized Notion id of every created row → its Orbit
+// Apply converts what can stay live. pages: normalized Notion id → Nook page id of every page the import created
+// (databases by data source and database id); rows: normalized Notion id of every created row → its Nook
 // database; titles: Notion titles for links outside the import. A link is inside when it names a row of the
 // relation's target.
 func (p *RelationPlan) Apply(ctx context.Context, store *databases.Store, workspaceID, actorID id.ID,

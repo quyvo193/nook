@@ -74,7 +74,7 @@ test('bucketPollInterval polls while files move either way', () => {
 test('bucketMovingText names the direction', () => {
   expect(bucketMovingText({ removing: false, checking: false, files_to_move: 0 })).toBeNull()
   expect(bucketMovingText({ removing: false, checking: false, files_to_move: 1 })).toBe('1 file left to move to your bucket.')
-  expect(bucketMovingText({ removing: true, checking: false, files_to_move: 12 })).toBe("12 files left to move back to Orbit's storage.")
+  expect(bucketMovingText({ removing: true, checking: false, files_to_move: 12 })).toBe("12 files left to move back to Nook's storage.")
   expect(bucketMovingText({ removing: false, checking: true, files_to_move: 0 })).toBe('Checking which files to move…')
 })
 
@@ -85,7 +85,7 @@ test('bucketMovedText says done only after a move the admin started', () => {
   expect(bucketMovedText({ ...idle, removing: true }, 'remove')).toBeNull()
   expect(bucketMovedText({ ...idle, move_error: 'denied' }, 'save')).toBeNull()
   expect(bucketMovedText(idle, 'save')).toBe('Done. All files are in your bucket.')
-  expect(bucketMovedText(idle, 'remove')).toBe("Done. All files are back in Orbit's storage.")
+  expect(bucketMovedText(idle, 'remove')).toBe("Done. All files are back in Nook's storage.")
 })
 
 test('a guest only becomes a member, and nobody becomes a guest', () => {

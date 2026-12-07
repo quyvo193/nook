@@ -1,4 +1,4 @@
-// Package importpeople is the people an Asana, Linear or Trello import could not assign: the source assignee had no Orbit member with the same email (Trello: the same full
+// Package importpeople is the people an Asana, Linear or Trello import could not assign: the source assignee had no Nook member with the same email (Trello: the same full
 // name), so the task was left unassigned and names them in its description. Each such person is kept with their
 // tasks; an admin maps them to any member in Settings → Import, which assigns all their tasks in one step. A member
 // who joins with the person's email is mapped on join, and later imports assign mapped people.

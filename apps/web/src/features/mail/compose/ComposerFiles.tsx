@@ -1,4 +1,4 @@
-// The files of a draft (§5.9, U14): attachments, files sent as a secure Orbit link, uploads on their way, and the
+// The files of a draft (§5.9, U14): attachments, files sent as a secure Nook link, uploads on their way, and the
 // offer to send the largest files as links when the message is too large for its send route.
 import { useState } from 'react'
 import { Danger, DocumentText, Gallery, Link2, Xmark as X } from 'reicon-react'

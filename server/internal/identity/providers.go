@@ -1,7 +1,7 @@
 package identity
 
 // Sign in with Google, GitHub and OpenID Connect: start, the provider's callback, and
-// the exchange where Orbit decides. The callback never signs anyone in: it parks the outcome behind a one-time
+// the exchange where Nook decides. The callback never signs anyone in: it parks the outcome behind a one-time
 // handoff code bound to the client that started (the S256 challenge of a verifier only that client holds).
 
 import (
@@ -162,7 +162,7 @@ func at(err error, instance string) error {
 	return httpx.AsError(err).WithInstance(instance)
 }
 
-// validReturnTo: a path inside Orbit to open after the sign-in, never another origin.
+// validReturnTo: a path inside Nook to open after the sign-in, never another origin.
 func validReturnTo(value string) bool {
 	return len(value) <= 2048 && strings.HasPrefix(value, "/") && !strings.HasPrefix(value, "//") &&
 		!strings.Contains(value, `\`) && strings.IndexFunc(value, unicode.IsControl) < 0
@@ -221,7 +221,7 @@ func (h *routes) startProviderSignIn(c *httpx.Ctx) error {
 		redirect = providerRedirect{Kind: "native", URI: &uri}
 	}
 	if body.ReturnTo != nil && !validReturnTo(*body.ReturnTo) {
-		return providerUnprocessable("invalid_return_to", "return_to must be a path in Orbit.")
+		return providerUnprocessable("invalid_return_to", "return_to must be a path in Nook.")
 	}
 	intent := providerIntent{Kind: string(body.Intent)}
 	if body.Intent != "sign_in" {
@@ -373,13 +373,13 @@ func refusalProblem(refusal SignInRefusal) *httpx.Error {
 			"The provider has not verified the email address of this account. Verify it there, or sign in another way."
 	case RefusedRegistrationClosed:
 		status, code, title, detail = http.StatusForbidden, "registration_closed", "Registration closed",
-			"There is no Orbit account for this email, and this server does not accept new accounts."
+			"There is no Nook account for this email, and this server does not accept new accounts."
 	case RefusedIdentityConflict:
 		status, code, title, detail = http.StatusConflict, "identity_conflict", "Another account is connected",
-			"The Orbit account with this email is connected to another account at this provider."
+			"The Nook account with this email is connected to another account at this provider."
 	case RefusedAccountEmailUnverified:
 		status, code, title, detail = http.StatusForbidden, "account_email_unverified", "Email not confirmed",
-			"The Orbit account with this email has not confirmed it yet. Sign in with your password, then connect this provider in Account settings → Security."
+			"The Nook account with this email has not confirmed it yet. Sign in with your password, then connect this provider in Account settings → Security."
 	case RefusedSuspended:
 		status, code, title, detail = http.StatusForbidden, "account_suspended", "Account suspended",
 			"This account is suspended."
@@ -497,7 +497,7 @@ func (h *routes) passwordChallenge(c *httpx.Ctx, user User, profile ProviderProf
 	if identity == nil || identity.PasswordHash == nil {
 		h.recordProviderFailure(c, &user.ID, profile.Provider, "link_needs_sign_in")
 		return httpx.NewError(http.StatusForbidden, "link_needs_sign_in", "Account already exists",
-			"An Orbit account with this email already exists. Sign in to it another way, then connect this provider in Account settings → Security.").
+			"An Nook account with this email already exists. Sign in to it another way, then connect this provider in Account settings → Security.").
 			WithInstance(providerExchange)
 	}
 	token, err := h.pending.Insert(ctx, pendingProviderLink{Kind: KindProviderLink, User: user, Profile: profile})
@@ -591,13 +591,13 @@ func identityChangeProblem(err error) error {
 	switch {
 	case errors.Is(err, errIdentityInUse):
 		return httpx.NewError(http.StatusConflict, "identity_in_use", "Account in use",
-			"This provider account is connected to another Orbit account.").WithInstance(providerExchange)
+			"This provider account is connected to another Nook account.").WithInstance(providerExchange)
 	case errors.Is(err, errProviderAlreadyConnected):
 		return httpx.NewError(http.StatusConflict, "provider_already_connected", "Already connected",
 			"Another account at this provider is already connected. Disconnect it first.").WithInstance(providerExchange)
 	case errors.Is(err, errIdentityMismatch), errors.Is(err, errIdentityNotConnected):
 		return httpx.NewError(http.StatusForbidden, "identity_mismatch", "Different account",
-			"Sign in with the provider account that is connected to your Orbit account.").WithInstance(providerExchange)
+			"Sign in with the provider account that is connected to your Nook account.").WithInstance(providerExchange)
 	case errors.Is(err, errLastSignInMethod):
 		return lastSignInMethod().WithInstance(providerExchange)
 	}

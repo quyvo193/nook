@@ -35,7 +35,7 @@ export default function AdminGeneralScreen() {
 function RegistrationCard({ open, ready, locked }: { open: boolean; ready: boolean; locked: boolean }) {
   const setRegistration = useSetRegistration()
   return (
-    <SettingsCard title="Registration" description="Who can create an account on this Orbit." flush>
+    <SettingsCard title="Registration" description="Who can create an account on this Nook." flush>
       <SettingsRow first>
         <OptionText title="Open registration" help={ready ? 'On: anyone can create an account, with a link sent to their email or with a sign-in provider. Off: people join only by invitation.' : undefined}>
           {ready ? null : <OptionHint>Set up a mail server in Email or a sign-in provider first: it confirms the email of a new account.</OptionHint>}
@@ -56,7 +56,7 @@ const MODES: readonly { value: CustomPageMode; label: string }[] = [
 
 const MODE_HELP: Record<CustomPageMode, string> = {
   any: "Workspace owners and admins can add pages from any https site. Each user's browser allows only the sites of the pages that this user sees.",
-  listed: 'Pages must be on one of these origins. A page whose origin you remove stays, but Orbit does not show it.',
+  listed: 'Pages must be on one of these origins. A page whose origin you remove stays, but Nook does not show it.',
   off: 'No custom pages show, and none can be added. The pages stay for later.',
 }
 
@@ -71,7 +71,7 @@ function CustomPagesCard({ policy, locked }: { policy: CustomPagePolicy; locked:
   return (
     <SettingsCard
       title="Custom pages"
-      description="Workspace owners and admins can show web pages in their sidebar. Orbit frames them in a sandbox; each site must allow Orbit in its frame-ancestors."
+      description="Workspace owners and admins can show web pages in their sidebar. Nook frames them in a sandbox; each site must allow Nook in its frame-ancestors."
     >
       <Segmented label="Which sites" value={mode} options={MODES} disabled={busy} onChange={setMode} />
       <Note>{MODE_HELP[mode]}</Note>

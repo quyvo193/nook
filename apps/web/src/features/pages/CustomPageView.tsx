@@ -9,8 +9,8 @@ import { InfoTip } from '@/components/common/InfoTip'
 import { useWorkspace } from '@/features/workspaces/workspaceContext'
 import { useCustomPages } from './api'
 
-// Scripts, forms and popups run, in the page's own origin (never Orbit's: the server only takes other origins).
-// No allow-top-navigation: the page cannot move the Orbit tab.
+// Scripts, forms and popups run, in the page's own origin (never Nook's: the server only takes other origins).
+// No allow-top-navigation: the page cannot move the Nook tab.
 const SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads'
 
 /** `/pages/{slug}/*`: a custom page, full height, in a sandboxed iframe. */
@@ -45,16 +45,16 @@ export function CustomPageView() {
       <PaneHeader>
         {page.icon ? <span aria-hidden="true" className="text-base leading-none">{page.icon}</span> : null}
         <PaneTitle render={<h1 />} className="m-0">{page.name}</PaneTitle>
-        {/* The site's host stays visible, so a framed page cannot pass for Orbit itself (for example a fake sign-in). */}
+        {/* The site's host stays visible, so a framed page cannot pass for Nook itself (for example a fake sign-in). */}
         <span className="truncate text-xs text-muted-foreground" title={url}>{new URL(url).host}</span>
-        {framed ? <InfoTip text="Empty page? The site does not let Orbit frame it. Its frame-ancestors must allow this Orbit, or open it in a new tab." /> : null}
+        {framed ? <InfoTip text="Empty page? The site does not let Nook frame it. Its frame-ancestors must allow this Nook, or open it in a new tab." /> : null}
         <a href={url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className={buttonVariants({ variant: 'ghost', size: 'sm', className: 'ml-auto' })}>
           <ArrowUpRightSquare className="size-4" /> Open in new tab
         </a>
       </PaneHeader>
       {framed && blockedUrl === url ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center text-muted-foreground" role="status">
-          <p className="m-0 font-medium text-foreground">Reload Orbit to show this page.</p>
+          <p className="m-0 font-medium text-foreground">Reload Nook to show this page.</p>
           <p className="m-0">The page was added after this tab opened.</p>
           <Button type="button" variant="outline" onClick={() => window.location.reload()}>Reload</Button>
         </div>
@@ -63,8 +63,8 @@ export function CustomPageView() {
         <iframe key={url} title={page.name} src={url} sandbox={SANDBOX} referrerPolicy="no-referrer" allow="fullscreen; clipboard-write" className="min-h-0 w-full flex-1 border-0 bg-background" />
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center gap-1 p-6 text-center text-muted-foreground" role="status">
-          <p className="m-0 font-medium text-foreground">Orbit cannot show this page here.</p>
-          <p className="m-0">Its site is not on this Orbit's list of allowed origins (Admin → General). Open it in a new tab.</p>
+          <p className="m-0 font-medium text-foreground">Nook cannot show this page here.</p>
+          <p className="m-0">Its site is not on this Nook's list of allowed origins (Admin → General). Open it in a new tab.</p>
         </div>
       )}
     </Pane>

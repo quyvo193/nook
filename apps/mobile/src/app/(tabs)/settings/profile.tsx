@@ -157,7 +157,7 @@ function EmailField() {
         label="Email"
         value={user.email}
         editable={false}
-        description={options.data && !emailEnabled ? 'This Orbit cannot send email, so the email cannot be changed. Ask an administrator.' : undefined}
+        description={options.data && !emailEnabled ? 'This Nook cannot send email, so the email cannot be changed. Ask an administrator.' : undefined}
         accessory={emailEnabled ? <Button label="Change" variant="outline" onPress={() => setChanging(true)} /> : undefined}
       />
       <SignInMethods />
@@ -184,7 +184,7 @@ function SignInMethods() {
 }
 
 /**
- * The web's email change dialog. The link goes to the new address and opens Orbit on the web; the email changes only
+ * The web's email change dialog. The link goes to the new address and opens Nook on the web; the email changes only
  * then, so the dialog ends on "Check your inbox". An account without a password confirms with its provider when asked.
  */
 function EmailChangeDialog({ onClose }: { onClose: () => void }) {

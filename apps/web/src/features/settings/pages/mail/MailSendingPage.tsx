@@ -53,8 +53,8 @@ function SendLimitsCard() {
       title="Limits"
       description={
         cloud
-          ? 'Limits apply only to mail sent through a shared route: the server’s default route or Direct. Your own relay or email API has no Orbit limits. Recipients are counted, not messages.'
-          : 'Limits apply only to mail sent through a shared route: the server’s default route or Direct. Your own relay or email API has no Orbit limits. A workspace has no limits until your server admin sets them.'
+          ? 'Limits apply only to mail sent through a shared route: the server’s default route or Direct. Your own relay or email API has no Nook limits. Recipients are counted, not messages.'
+          : 'Limits apply only to mail sent through a shared route: the server’s default route or Direct. Your own relay or email API has no Nook limits. A workspace has no limits until your server admin sets them.'
       }
       flush
     >
@@ -159,7 +159,7 @@ function SendRouteRow({ scope, route, hostname, onEdit }: { scope: ProviderScope
   async function removeRoute() {
     const confirmed = await confirmAction({
       title: `Remove ${route.name}?`,
-      description: 'Orbit stops sending through it. A route that a domain uses, or the default route, cannot be removed.',
+      description: 'Nook stops sending through it. A route that a domain uses, or the default route, cannot be removed.',
       confirmLabel: 'Remove',
       danger: true,
     })
@@ -242,7 +242,7 @@ function SendTestModal({ scope, route, onClose }: { scope: ProviderScope; route:
   }
 
   return (
-    <Modal className="sm:max-w-lg" title={`Send a test through ${route.name}`} description="Orbit sends a short message and shows the result of each step." onClose={onClose}>
+    <Modal className="sm:max-w-lg" title={`Send a test through ${route.name}`} description="Nook sends a short message and shows the result of each step." onClose={onClose}>
       <form className="flex flex-wrap items-center gap-2" onSubmit={submit}>
         <label htmlFor={`${id}-to`} className="sr-only">Send a test message to</label>
         <Input id={`${id}-to`} type="email" className="min-w-0 flex-[1_1_12rem]" placeholder="you@example.com" autoComplete="email" autoFocus value={to} onChange={(event) => setTo(event.target.value)} />

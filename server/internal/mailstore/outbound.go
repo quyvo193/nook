@@ -582,7 +582,7 @@ const (
 	GaveUp = "Gave up after 5 days"
 	// Unreadable is the response of a recipient when the sent message could not be read (then `: <error>`).
 	Unreadable = "The message could not be read"
-	// RouteTooLarge is Orbit's own refusal of a message larger than the route allows (the adapter pre-check).
+	// RouteTooLarge is Nook's own refusal of a message larger than the route allows (the adapter pre-check).
 	RouteTooLarge = "5.3.4 The message is larger than the route allows"
 	// LocalTooLarge: this instance's intake refused a local message as too large.
 	LocalTooLarge = "552 5.3.4 The message is larger than this server accepts"
@@ -615,7 +615,7 @@ const (
 
 // AttemptResult is the result of one attempt for one recipient, as recorded. The kinds are data set by the code
 // that decided them (the adapter's flags, intake, delivery), never read from a response's text, so a remote
-// server cannot pass as Orbit or as the route.
+// server cannot pass as Nook or as the route.
 type AttemptResult struct {
 	Kind AttemptKind
 	// Delivered.
@@ -641,7 +641,7 @@ type BounceKind string
 const (
 	// A 5xx refusal of the address (SMTP, a provider's API, or an unknown user at this instance's intake).
 	BounceKindHard BounceKind = "hard"
-	// Orbit refused the message itself, not the address: larger than the route or this server allows, or the
+	// Nook refused the message itself, not the address: larger than the route or this server allows, or the
 	// local receiving domain or mailbox is unavailable.
 	BounceKindRejected BounceKind = "rejected"
 	// Still deferred after the last retry step.
@@ -752,8 +752,8 @@ type ThreadAudience struct {
 	Users       []id.ID
 }
 
-// outboundOpen: recipients Orbit still has to send: queued, sending, or deferred to a next attempt. A recipient
-// that a provider's event deferred has no next attempt (the provider retries, Orbit does not: events), so it does
+// outboundOpen: recipients Nook still has to send: queued, sending, or deferred to a next attempt. A recipient
+// that a provider's event deferred has no next attempt (the provider retries, Nook does not: events), so it does
 // not keep the message open.
 const outboundOpen = "(status IN ('queued', 'sending') " +
 	"OR (status = 'deferred' AND next_attempt_at IS NOT NULL))"

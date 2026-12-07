@@ -175,7 +175,7 @@ type updateStatus struct {
 	ReleaseURL *string `json:"release_url"`
 }
 
-// updateStatus is whether a newer Orbit release is out.
+// updateStatus is whether a newer Nook release is out.
 func (h *routes) updateStatus(c *httpx.Ctx) error {
 	if _, err := h.requireRoot(c); err != nil {
 		return err
@@ -247,7 +247,7 @@ func (h *routes) setInstanceAdmin(c *httpx.Ctx) error {
 	return c.NoContent()
 }
 
-// accountNotice is who hears about an admin action on someone else's account: on Orbit Cloud (cloud) the person
+// accountNotice is who hears about an admin action on someone else's account: on Nook Cloud (cloud) the person
 // is always emailed, so the action needs a mail server; self-hosted, only when one is saved (m nil: none).
 type accountNotice struct {
 	cloud bool
@@ -266,10 +266,10 @@ func (h *routes) accountNotice(c *httpx.Ctx, actorID id.ID) (accountNotice, erro
 		return accountNotice{}, err
 	}
 	return accountNotice{}, httpx.NewError(http.StatusConflict, "smtp_required", "Mail server required",
-		"Orbit Cloud emails the person about this change. Save a mail server in Admin → Settings first.")
+		"Nook Cloud emails the person about this change. Save a mail server in Admin → Settings first.")
 }
 
-// recoveryLink: self-hosted returns the link (201); Orbit Cloud emails it and returns where (202).
+// recoveryLink: self-hosted returns the link (201); Nook Cloud emails it and returns where (202).
 type recoveryLink struct {
 	URL       *string          `json:"url,omitempty"`
 	SentTo    *string          `json:"sent_to,omitempty"`

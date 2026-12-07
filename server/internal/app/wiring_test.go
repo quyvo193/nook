@@ -75,7 +75,7 @@ func TestEverythingIsWired(t *testing.T) {
 		}
 	}
 
-	// Every optional feature is on, so a mount that wires only when it is configured (billing: Orbit Cloud) is
+	// Every optional feature is on, so a mount that wires only when it is configured (billing: Nook Cloud) is
 	// checked too.
 	cfg := testConfig(t)
 	cfg.Billing = &config.BillingConfig{SecretKey: "sk_test", WebhookSecret: "whsec_test",

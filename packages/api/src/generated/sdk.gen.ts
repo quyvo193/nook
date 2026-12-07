@@ -2611,7 +2611,7 @@ export const clearMailDnsProvider = <ThrowOnError extends boolean = false>(optio
 });
 
 /**
- * Connects a Cloudflare API token, so the DNS method and the renewal create the TXT record by themselves. Orbit
+ * Connects a Cloudflare API token, so the DNS method and the renewal create the TXT record by themselves. Nook
  * checks the token on the zone first.
  */
 export const setMailDnsProvider = <ThrowOnError extends boolean = false>(options: Options<SetMailDnsProviderData, ThrowOnError>): RequestResult<SetMailDnsProviderResponses, SetMailDnsProviderErrors, ThrowOnError> => (options.client ?? client).put<SetMailDnsProviderResponses, SetMailDnsProviderErrors, ThrowOnError>({
@@ -2704,7 +2704,7 @@ export const listInstanceMailProviders = <ThrowOnError extends boolean = false>(
 });
 
 /**
- * Adds an instance provider (root user). Cloudflare's and Postmark's secrets are made by Orbit
+ * Adds an instance provider (root user). Cloudflare's and Postmark's secrets are made by Nook
  * and shown in this response only.
  */
 export const createInstanceMailProvider = <ThrowOnError extends boolean = false>(options: Options<CreateInstanceMailProviderData, ThrowOnError>): RequestResult<CreateInstanceMailProviderResponses, CreateInstanceMailProviderErrors, ThrowOnError> => (options.client ?? client).post<CreateInstanceMailProviderResponses, CreateInstanceMailProviderErrors, ThrowOnError>({
@@ -3122,7 +3122,7 @@ export const saveSignInProvider = <ThrowOnError extends boolean = false>(options
 });
 
 /**
- * Removes the mail server. Registration closes with it. Orbit Cloud refuses (409 `smtp_required`).
+ * Removes the mail server. Registration closes with it. Nook Cloud refuses (409 `smtp_required`).
  */
 export const removeSmtp = <ThrowOnError extends boolean = false>(options?: Options<RemoveSmtpData, ThrowOnError>): RequestResult<RemoveSmtpResponses, RemoveSmtpErrors, ThrowOnError> => (options?.client ?? client).delete<RemoveSmtpResponses, RemoveSmtpErrors, ThrowOnError>({
     security: [{
@@ -3162,7 +3162,7 @@ export const sendTestEmail = <ThrowOnError extends boolean = false>(options?: Op
 });
 
 /**
- * Where attachments and backups are stored, and how often Orbit backs up by itself. Using S3 needs a saved
+ * Where attachments and backups are stored, and how often Nook backs up by itself. Using S3 needs a saved
  * bucket (409 `storage_not_configured`). Attachments stay in S3 while other servers use the database: each
  * server has its own disk (409 `storage_shared`).
  */
@@ -3181,7 +3181,7 @@ export const saveStorageOptions = <ThrowOnError extends boolean = false>(options
 });
 
 /**
- * Whether a newer Orbit release is out. The server asks the coolLabs CDN at most once a day (once an hour after a failure).
+ * Whether a newer Nook release is out. The server asks the coolLabs CDN at most once a day (once an hour after a failure).
  */
 export const getUpdateStatus = <ThrowOnError extends boolean = false>(options?: Options<GetUpdateStatusData, ThrowOnError>): RequestResult<GetUpdateStatusResponses, GetUpdateStatusErrors, ThrowOnError> => (options?.client ?? client).get<GetUpdateStatusResponses, GetUpdateStatusErrors, ThrowOnError>({
     security: [{
@@ -3239,7 +3239,7 @@ export const setInstanceAdmin = <ThrowOnError extends boolean = false>(options: 
 /**
  * Changes an account's email at once, verified, with no confirmation email: for instances without a mail server.
  * The account is signed out everywhere (an admin who changes their own email keeps this session). With a mail
- * server, the old address gets a notice. Orbit Cloud needs one (409 `smtp_required`) and also tells the new address.
+ * server, the old address gets a notice. Nook Cloud needs one (409 `smtp_required`) and also tells the new address.
  */
 export const changeUserEmail = <ThrowOnError extends boolean = false>(options: Options<ChangeUserEmailData, ThrowOnError>): RequestResult<ChangeUserEmailResponses, ChangeUserEmailErrors, ThrowOnError> => (options.client ?? client).put<ChangeUserEmailResponses, ChangeUserEmailErrors, ThrowOnError>({
     security: [{
@@ -3257,7 +3257,7 @@ export const changeUserEmail = <ThrowOnError extends boolean = false>(options: O
 
 /**
  * A one-time password recovery link for another account. It lasts 30 minutes, the same as `orbit recovery-link`.
- * On Orbit Cloud the admin never sees it: it is emailed to the account (409 `smtp_required` without a mail server).
+ * On Nook Cloud the admin never sees it: it is emailed to the account (409 `smtp_required` without a mail server).
  */
 export const createRecoveryLink = <ThrowOnError extends boolean = false>(options: Options<CreateRecoveryLinkData, ThrowOnError>): RequestResult<CreateRecoveryLinkResponses, CreateRecoveryLinkErrors, ThrowOnError> => (options.client ?? client).post<CreateRecoveryLinkResponses, CreateRecoveryLinkErrors, ThrowOnError>({
     security: [{
@@ -3285,7 +3285,7 @@ export const setAccountSuspension = <ThrowOnError extends boolean = false>(optio
 
 /**
  * Turns another account's two-factor sign-in off, for a user who lost the authenticator app and the recovery codes.
- * Orbit Cloud emails the person a notice (409 `smtp_required` without a mail server).
+ * Nook Cloud emails the person a notice (409 `smtp_required` without a mail server).
  */
 export const resetTwoFactor = <ThrowOnError extends boolean = false>(options: Options<ResetTwoFactorData, ThrowOnError>): RequestResult<ResetTwoFactorResponses, ResetTwoFactorErrors, ThrowOnError> => (options.client ?? client).post<ResetTwoFactorResponses, ResetTwoFactorErrors, ThrowOnError>({
     security: [{
@@ -3490,7 +3490,7 @@ export const finishAppPasskeySignIn = <ThrowOnError extends boolean = false>(opt
 });
 
 /**
- * Starts a passkey sign-in for the Orbit app. A passkey belongs to the server's web origin, so the app opens the
+ * Starts a passkey sign-in for the Nook app. A passkey belongs to the server's web origin, so the app opens the
  * returned page in the system browser; the page ends at the app's redirect with a one-time handoff code, which the
  * app trades with its verifier at `/api/v1/auth/providers/exchange`.
  */
@@ -3956,7 +3956,7 @@ export const postIncomingWebhook = <ThrowOnError extends boolean = false>(option
 
 /**
  * An image on another server, for a signed-in user: the images of messages, comments, pages and link
- * cards load through Orbit, so the other server sees Orbit's address, not the reader's, and gets no
+ * cards load through Nook, so the other server sees Nook's address, not the reader's, and gets no
  * cookie and no `Referer`. Nothing is stored. The fetch rules (no private targets on any hop, 5 MB,
  * 10 s, PNG/JPEG/GIF/WebP/AVIF only) are the mail image proxy's, with at most 6 fetches at once
  * for one user.
@@ -3974,7 +3974,7 @@ export const getContentImage = <ThrowOnError extends boolean = false>(options: O
 export const githubManifestCallback = <ThrowOnError extends boolean = false>(options: Options<GithubManifestCallbackData, ThrowOnError>): RequestResult<GithubManifestCallbackResponses, GithubManifestCallbackErrors, ThrowOnError> => (options.client ?? client).get<GithubManifestCallbackResponses, GithubManifestCallbackErrors, ThrowOnError>({ url: '/api/v1/integrations/github/manifest/callback', ...options });
 
 /**
- * GitHub's callback. It connects nothing: it keeps the code and sends the browser to Orbit with a one-time token.
+ * GitHub's callback. It connects nothing: it keeps the code and sends the browser to Nook with a one-time token.
  * The signed-in member then finishes (`POST /github/me/finish`), so a link someone else started cannot connect the
  * account of whoever opens it.
  */
@@ -3991,7 +3991,7 @@ export const githubWebhook = <ThrowOnError extends boolean = false>(options: Opt
 
 /**
  * The sanitized view document of a message (spec §6.5): served with a `sandbox` CSP, a nonce
- * for Orbit's height script only, `no-referrer` and `no-store`.
+ * for Nook's height script only, `no-referrer` and `no-store`.
  */
 export const getMailContent = <ThrowOnError extends boolean = false>(options: Options<GetMailContentData, ThrowOnError>): RequestResult<GetMailContentResponses, GetMailContentErrors, ThrowOnError> => (options.client ?? client).get<GetMailContentResponses, GetMailContentErrors, ThrowOnError>({ url: '/api/v1/mail/content/{token}', ...options });
 
@@ -4008,7 +4008,7 @@ export const postMailEvents = <ThrowOnError extends boolean = false>(options: Op
 });
 
 /**
- * A remote image of a message through Orbit (after **Load images**): signed by the view
+ * A remote image of a message through Nook (after **Load images**): signed by the view
  * document, bound to the session; private targets are refused on every hop; image types only.
  */
 export const getMailImage = <ThrowOnError extends boolean = false>(options: Options<GetMailImageData, ThrowOnError>): RequestResult<GetMailImageResponses, GetMailImageErrors, ThrowOnError> => (options.client ?? client).get<GetMailImageResponses, GetMailImageErrors, ThrowOnError>({ url: '/api/v1/mail/image', ...options });
@@ -6299,7 +6299,7 @@ export const startObsidianImport = <ThrowOnError extends boolean = false>(option
 });
 
 /**
- * The caller's 20 most recent Orbit imports in this workspace (without trees).
+ * The caller's 20 most recent Nook imports in this workspace (without trees).
  */
 export const listOrbitImports = <ThrowOnError extends boolean = false>(options: Options<ListOrbitImportsData, ThrowOnError>): RequestResult<ListOrbitImportsResponses, ListOrbitImportsErrors, ThrowOnError> => (options.client ?? client).get<ListOrbitImportsResponses, ListOrbitImportsErrors, ThrowOnError>({
     security: [{
@@ -6347,7 +6347,7 @@ export const uploadOrbitImport = <ThrowOnError extends boolean = false>(options:
 });
 
 /**
- * One of the caller's Orbit imports: status, phase, progress and report. The tree (once
+ * One of the caller's Nook imports: status, phase, progress and report. The tree (once
  * ready) only with `?include=tree`.
  */
 export const getOrbitImport = <ThrowOnError extends boolean = false>(options: Options<GetOrbitImportData, ThrowOnError>): RequestResult<GetOrbitImportResponses, GetOrbitImportErrors, ThrowOnError> => (options.client ?? client).get<GetOrbitImportResponses, GetOrbitImportErrors, ThrowOnError>({
@@ -6581,7 +6581,7 @@ export const listMailDomains = <ThrowOnError extends boolean = false>(options: O
 });
 
 /**
- * Adds a domain: Orbit makes a verification token and a DKIM key, and checks the DNS every
+ * Adds a domain: Nook makes a verification token and a DKIM key, and checks the DNS every
  * 10 minutes for 72 hours, then once a day. Refused when the domain, a parent or a subdomain
  * belongs to another workspace, or when the instance does not allow mail domains.
  */
@@ -7633,7 +7633,7 @@ export const listMailSuppressions = <ThrowOnError extends boolean = false>(optio
 });
 
 /**
- * Puts an address on the suppression list by hand (owners and admins); Orbit skips it when it
+ * Puts an address on the suppression list by hand (owners and admins); Nook skips it when it
  * sends. A 409 `suppression_exists` when it is on the list already.
  */
 export const addMailSuppression = <ThrowOnError extends boolean = false>(options: Options<AddMailSuppressionData, ThrowOnError>): RequestResult<AddMailSuppressionResponses, AddMailSuppressionErrors, ThrowOnError> => (options.client ?? client).post<AddMailSuppressionResponses, AddMailSuppressionErrors, ThrowOnError>({

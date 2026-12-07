@@ -20,7 +20,7 @@ export function useAdminUsers(search: string) {
   })
 }
 
-/** The Overview card's counts: accounts and, on Orbit Cloud, ongoing and expired trials. */
+/** The Overview card's counts: accounts and, on Nook Cloud, ongoing and expired trials. */
 export function useAdminUserSummary() {
   const { client } = useOrbit()
   return useQuery({ queryKey: admin.adminKeys.userSummary, queryFn: () => admin.adminUserSummary(client) })

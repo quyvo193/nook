@@ -59,7 +59,7 @@ function ApiTokens({ canManage }: { canManage: boolean }) {
   return (
     <SettingsCard
       title="API tokens"
-      description={canManage ? 'Personal tokens, and tokens of non-login service accounts for integrations. A secret is shown only once.' : 'Personal export tokens let another Orbit instance import your private docs, private channels and DMs. A secret is shown only once.'}
+      description={canManage ? 'Personal tokens, and tokens of non-login service accounts for integrations. A secret is shown only once.' : 'Personal export tokens let another Nook instance import your private docs, private channels and DMs. A secret is shown only once.'}
       actions={<Button label="Create token" onPress={() => setCreating(true)} />}
       flush
     >
@@ -186,7 +186,7 @@ function CreateTokenDialog({ canManage, projects, projectsLoading, onClose, onCr
       }
     >
       <View className="gap-4">
-        <Input label="Name" required value={name} maxLength={100} onChangeText={setName} placeholder={access ? 'Discord bot' : 'Orbit import'} autoCorrect={false} returnKeyType="done" onSubmitEditing={submit} />
+        <Input label="Name" required value={name} maxLength={100} onChangeText={setName} placeholder={access ? 'Discord bot' : 'Nook import'} autoCorrect={false} returnKeyType="done" onSubmitEditing={submit} />
         <View className="gap-2">
           <FieldLabel>Expiration</FieldLabel>
           <Select label="Expiration" value={expiration} options={EXPIRATION_OPTIONS} onChange={setExpiration} />

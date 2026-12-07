@@ -1,7 +1,7 @@
 package mailstore
 
 // Mail providers (provider intake design §3 P2). A provider receives mail for a
-// domain and delivers it to Orbit over HTTPS. An instance provider (no workspace) belongs to the root user and
+// domain and delivers it to Nook over HTTPS. An instance provider (no workspace) belongs to the root user and
 // every workspace may pick it; a workspace provider belongs to one workspace. Secrets are sealed with the app key
 // (associated data mail-provider:<id>) and never leave the store except to the public intake route and, once, to
 // whoever created them.
@@ -89,7 +89,7 @@ func (k ProviderKind) DefaultMxHosts(region *string) []string {
 
 // ProviderSecrets is the secrets of one provider (JSON tag "kind"); only the fields of Kind are set: postshiba
 // and resend APIKey, WebhookSecret; cloudflare SigningSecret; postmark BasicUser, BasicPassword; mailgun
-// SigningKey; ses AccessKeyID, SecretAccessKey. Orbit makes the Cloudflare and Postmark ones itself.
+// SigningKey; ses AccessKeyID, SecretAccessKey. Nook makes the Cloudflare and Postmark ones itself.
 type ProviderSecrets struct {
 	Kind            ProviderKind
 	APIKey          string
@@ -171,7 +171,7 @@ func (s ProviderSecrets) NamesSet() []string {
 	return names
 }
 
-// GenerateProviderSecrets makes the secrets Orbit makes for kind (32 random bytes,
+// GenerateProviderSecrets makes the secrets Nook makes for kind (32 random bytes,
 // base64url), or nil when the provider gives them.
 func GenerateProviderSecrets(kind ProviderKind) *ProviderSecrets {
 	switch kind {
@@ -205,7 +205,7 @@ type ProviderSettings struct {
 	// Bucket and Prefix: SES, the S3 bucket of the receipt rule and its key prefix.
 	Bucket *string `json:"bucket"`
 	Prefix *string `json:"prefix"`
-	// TopicArn: SES, the SNS topic of the receipt rule. Orbit refuses notifications of any other topic.
+	// TopicArn: SES, the SNS topic of the receipt rule. Nook refuses notifications of any other topic.
 	TopicArn *string `json:"topic_arn"`
 }
 
@@ -304,7 +304,7 @@ func (s ProviderScope) Workspace() *id.ID { return s.workspace }
 func (s ProviderScope) IsInstance() bool { return s.workspace == nil }
 
 // NewProvider is a provider to make. Secrets is required for PostShiba, Mailgun, Resend and SES, and ignored for
-// Cloudflare and Postmark (Orbit makes them).
+// Cloudflare and Postmark (Nook makes them).
 type NewProvider struct {
 	Kind     ProviderKind
 	Name     string
@@ -313,7 +313,7 @@ type NewProvider struct {
 }
 
 // ProviderChange is a change of a provider. Secrets replaces the secrets (of the same kind); Regenerate makes
-// new secrets for a provider whose secrets Orbit makes.
+// new secrets for a provider whose secrets Nook makes.
 type ProviderChange struct {
 	Name       *string
 	Secrets    *ProviderSecrets
@@ -337,13 +337,13 @@ type MailProvider struct {
 	UpdatedAt   timestamp.Millis
 }
 
-// CreatedProvider is a created or changed provider, with the secrets Orbit made for it (shown once).
+// CreatedProvider is a created or changed provider, with the secrets Nook made for it (shown once).
 type CreatedProvider struct {
 	Provider  MailProvider
 	Generated *ProviderSecrets
 }
 
-// NewRejection is mail a provider accepted that Orbit could not deliver (no body is kept). WorkspaceID is the
+// NewRejection is mail a provider accepted that Nook could not deliver (no body is kept). WorkspaceID is the
 // workspace of the recipient's domain; nil when the domain is not on this instance.
 type NewRejection struct {
 	WorkspaceID *id.ID
@@ -706,7 +706,7 @@ func (s *Store) RecordProviderReceipt(ctx context.Context, providerID id.ID, now
 	return err
 }
 
-// RecordRejected keeps a delivery Orbit could not store.
+// RecordRejected keeps a delivery Nook could not store.
 func (s *Store) RecordRejected(ctx context.Context, rejection NewRejection, now timestamp.Millis) error {
 	_, err := s.database.Pool().ExecContext(ctx, "INSERT INTO mail_rejected_deliveries (id, workspace_id, "+
 		"provider_id, mail_from, recipient, reason, received_at) VALUES ($1, $2, $3, $4, $5, $6, $7)",
@@ -751,7 +751,7 @@ func (s *Store) DomainRoute(ctx context.Context, name string) (workspaceID id.ID
 }
 
 // SetDomainRoute routes the domain's mail through providerID (an instance provider or one of the workspace), or
-// through Orbit's own listener with nil.
+// through Nook's own listener with nil.
 func (s *Store) SetDomainRoute(ctx context.Context, workspaceID, actorID, domainID id.ID, providerID *id.ID,
 	requestID string) error {
 	now, err := s.databaseNow(ctx)

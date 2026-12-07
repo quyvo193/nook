@@ -470,7 +470,7 @@ func (h *routes) registrationOrigin(c *httpx.Ctx) (string, error) {
 		}
 	}
 	return "", problem(http.StatusUnprocessableEntity, "github_https_required", "HTTPS required",
-		"Open Orbit through a public HTTPS URL before you register the App.")
+		"Open Nook through a public HTTPS URL before you register the App.")
 }
 
 // httpsOrigin is the origin of an https URL with a host, no user, password, path, query or fragment
@@ -569,7 +569,7 @@ func (h *routes) startGithubManifest(c *httpx.Ctx) error {
 	return c.OK(manifestStart{
 		Action: action,
 		Manifest: map[string]any{
-			"name":            "Orbit",
+			"name":            "Nook",
 			"url":             origin,
 			"hook_attributes": map[string]any{"url": origin + "/api/v1/integrations/github/webhook", "active": true},
 			"redirect_url":    origin + "/api/v1/integrations/github/manifest/callback",
@@ -662,7 +662,7 @@ func (h *routes) saveGithubAppClient(c *httpx.Ctx) error {
 	}
 	if updated, _ := result.RowsAffected(); updated != 1 {
 		return problem(http.StatusConflict, "github_client_not_needed", "No upgrade needed",
-			"This workspace has no GitHub App from an older Orbit version.")
+			"This workspace has no GitHub App from an older Nook version.")
 	}
 	if err := recordGithubChange(c, tx, workspace, "github.app.upgraded"); err != nil {
 		return err

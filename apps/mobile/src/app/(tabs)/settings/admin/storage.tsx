@@ -68,7 +68,7 @@ function BucketCard({ s3, locked }: { s3: S3View | null; locked: boolean }) {
   return (
     <SettingsCard
       title="S3 bucket"
-      description="An S3-compatible bucket (AWS S3, Cloudflare R2, MinIO, …) for attachments and backups. Orbit writes, reads and deletes a test file before it saves."
+      description="An S3-compatible bucket (AWS S3, Cloudflare R2, MinIO, …) for attachments and backups. Nook writes, reads and deletes a test file before it saves."
     >
       <View className="gap-4">
         <Input label="Endpoint" required placeholder="https://s3.eu-central-1.amazonaws.com" keyboardType="url" {...plain} editable={!locked} value={draft.endpoint} onChangeText={set('endpoint')} />
@@ -106,7 +106,7 @@ function BucketCard({ s3, locked }: { s3: S3View | null; locked: boolean }) {
               onPress={() =>
                 setConfirm({
                   title: 'Remove the bucket?',
-                  description: 'Orbit stops using it. Backups already in the bucket stay there.',
+                  description: 'Nook stops using it. Backups already in the bucket stay there.',
                   confirmLabel: 'Remove',
                   danger: true,
                   onConfirm: () => remove.mutate(undefined, stored),
@@ -136,19 +136,19 @@ function UsageCard({ storage, environment }: { storage: StorageView; environment
     },
   })
   return (
-    <SettingsCard title="Usage" description="What Orbit keeps in the bucket, and how often it backs up by itself." flush>
+    <SettingsCard title="Usage" description="What Nook keeps in the bucket, and how often it backs up by itself." flush>
       <SettingsRow first>
         <OptionText title="Files in S3" help={ready ? 'All uploaded files: task and comment attachments, doc and chat files, custom emoji, stickers, mail attachments and profile pictures. On: new files go to the bucket and existing files move there in the background. Off: they move back to this server.' : undefined}>
           {ready ? null : <OptionHint>Save a bucket above first.</OptionHint>}
           {moving ? (
             <View accessibilityRole="text" className="flex-row items-center gap-1.5">
-              {/* the spinner stops when moving failed; Orbit only tries again later */}
+              {/* the spinner stops when moving failed; Nook only tries again later */}
               {storage.move_error ? null : <Spinner />}
               <OptionHint>{moving}</OptionHint>
             </View>
           ) : null}
           {moved ? <OptionHint>{moved}</OptionHint> : null}
-          {storage.move_error ? <OptionHint error>Moving files stopped: {storage.move_error} Orbit tries again every ten minutes.</OptionHint> : null}
+          {storage.move_error ? <OptionHint error>Moving files stopped: {storage.move_error} Nook tries again every ten minutes.</OptionHint> : null}
           {environment.attachments_in_s3 ? <SetByEnvironment variable="ORBIT_S3_ATTACHMENTS" /> : null}
         </OptionText>
         <Toggle
@@ -166,14 +166,14 @@ function UsageCard({ storage, environment }: { storage: StorageView; environment
         <Toggle label="Backups in S3" value={storage.backups_in_s3} disabled={environment.backups_in_s3 || (!ready && !storage.backups_in_s3) || save.isPending} onChange={(backups_in_s3) => change({ backups_in_s3 })} />
       </SettingsRow>
       <View className="gap-2 border-t border-border px-4 py-3">
-        <OptionText title="Automatic backups" help="Orbit keeps the newest backup of each of the last 7 days and 4 weeks.">
+        <OptionText title="Automatic backups" help="Nook keeps the newest backup of each of the last 7 days and 4 weeks.">
           {environment.backup_schedule ? <SetByEnvironment variable="ORBIT_AUTOMATIC_BACKUPS" /> : null}
         </OptionText>
         <Segmented label="Automatic backups" value={storage.backup_schedule} options={BACKUP_SCHEDULE_OPTIONS} disabled={environment.backup_schedule} onChange={(backup_schedule) => (save.isPending ? undefined : change({ backup_schedule }))} />
       </View>
       {ready ? (
         <View className="gap-2 border-t border-border px-4 py-3">
-          <OptionText title="Keep deleted files in S3" help="A deleted or replaced attachment file (for example an image original after Compress images) stays in the bucket this long, then Orbit deletes it. Backups do not contain S3 files: restoring a backup older than this can miss files. The default, 40 days, covers all kept backups.">
+          <OptionText title="Keep deleted files in S3" help="A deleted or replaced attachment file (for example an image original after Compress images) stays in the bucket this long, then Nook deletes it. Backups do not contain S3 files: restoring a backup older than this can miss files. The default, 40 days, covers all kept backups.">
             {environment.s3_keep_deleted_days ? <SetByEnvironment variable="ORBIT_S3_KEEP_DELETED_DAYS" /> : null}
           </OptionText>
           <Select
@@ -195,7 +195,7 @@ function ImagesCard({ status }: { status: CompressionStatus }) {
   const start = useStartImageCompression()
   const progress = compressionText(status)
   return (
-    <SettingsCard title="Images" description="Large images keep their original size if they were uploaded before Orbit made images smaller on upload." flush>
+    <SettingsCard title="Images" description="Large images keep their original size if they were uploaded before Nook made images smaller on upload." flush>
       <View className="gap-3 px-4 py-3">
         <OptionText title="Compress images" help="Scales JPEG, PNG and WebP images of 512 KB or more to at most 2560 px and saves them as WebP. The originals are replaced; GIFs and other files stay as they are.">
           {progress ? <OptionHint>{progress}</OptionHint> : null}

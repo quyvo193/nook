@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { deletedFileRules, fileBlockUrls } from './deletedFiles'
 
-test('finds the Orbit files of file blocks, nested ones too, once each', () => {
+test('finds the Nook files of file blocks, nested ones too, once each', () => {
   const file = (url: string) => ({ type: 'file', props: { url } })
   expect(fileBlockUrls([
     file('/api/v1/a'),

@@ -66,7 +66,7 @@ func newHarness(t *testing.T, database *db.Database) *harness {
 	router := httpx.NewRouter()
 	Register(router, session.NewAuthenticator(database, session.SecureCookies()), service)
 	owner := testdb.User(t, database, "owner@example.com")
-	workspaceID := testdb.Workspace(t, database, owner, "Orbit")
+	workspaceID := testdb.Workspace(t, database, owner, "Nook")
 	member := testdb.User(t, database, "member@example.com")
 	testdb.Member(t, database, workspaceID, member, "member")
 	return &harness{t: t, database: database, service: service, fake: fake, router: router,
@@ -368,7 +368,7 @@ func TestResumesAfterARestartWithoutDuplicates(t *testing.T) {
 			t.Fatalf("after the shutdown %v", view)
 		}
 
-		// A crash right after an Orbit row was made, before its item said so.
+		// A crash right after an Nook row was made, before its item said so.
 		h.exec("UPDATE asana_import_items SET state = 'pending' WHERE import_id = $1 AND asana_gid IN ('200', '410')",
 			importID)
 		h.exec("UPDATE asana_import_items SET state = 'created' WHERE import_id = $1 AND asana_gid = '400'", importID)

@@ -22,7 +22,7 @@ export function AdminAlertsPage() {
   return (
     <SettingsCard
       title="Alerts"
-      description="Orbit opens an alert when something on this server needs an admin. An alert ends by itself when the problem ends. When System email is set, admins also get an email for a failed certificate renewal or backup."
+      description="Nook opens an alert when something on this server needs an admin. An alert ends by itself when the problem ends. When System email is set, admins also get an email for a failed certificate renewal or backup."
       flush
     >
       <div className="flex flex-col divide-y text-[0.8125rem]">

@@ -1,7 +1,7 @@
 package chat
 
 // slack.go is what makes an incoming webhook a
-// drop-in for a Slack one. Legacy `attachments` become attachment blocks, and values Slack would accept but Orbit
+// drop-in for a Slack one. Legacy `attachments` become attachment blocks, and values Slack would accept but Nook
 // cannot show are cut or left out instead of refusing the message.
 
 import (
@@ -239,7 +239,7 @@ func attachmentBlock(a slackAttachment) AttachmentBlock {
 
 // AttachmentBlocks is Slack's legacy `attachments` as blocks: each one an attachment block, followed by the
 // blocks it holds. Images that are not https and links that are not http(s) are left out, long texts are cut:
-// Slack posts such attachments, so Orbit does too. value is read as for ParseBlocks.
+// Slack posts such attachments, so Nook does too. value is read as for ParseBlocks.
 func AttachmentBlocks(value any) ([]MessageBlock, error) {
 	items, ok := value.([]any)
 	if !ok {

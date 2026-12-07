@@ -1,5 +1,5 @@
 // Package password hashes and checks user passwords : argon2id PHC strings with
-// m=19456, t=2, p=1, a 32-byte output and a 16-byte salt, so hashes made by Orbit 0.5.1 verify here and the
+// m=19456, t=2, p=1, a 32-byte output and a 16-byte salt, so hashes made by Nook 0.5.1 verify here and the
 // other way round.
 package password
 
@@ -181,7 +181,7 @@ func parsePHC(encoded string) (phc, bool) {
 }
 
 // Verify checks password against a stored hash. Go's argon2 has argon2id and argon2i of version 0x13; another
-// variant or version is reported as invalid (Orbit only ever wrote argon2id v19).
+// variant or version is reported as invalid (Nook only ever wrote argon2id v19).
 func (s Service) Verify(password, encodedHash string) (Verification, error) {
 	h, ok := parsePHC(encodedHash)
 	if !ok || h.params.Parallelism < 1 || h.params.Parallelism > 0xFFFFFF || h.params.Time < 1 {

@@ -150,7 +150,7 @@ func attachments(ctx context.Context, cfg config.Config, path string, flags map[
 	}
 	database, err := openDatabase(ctx, cfg.Data, db.Exclusive)
 	if errors.Is(err, db.ErrOwned) {
-		return "", errors.New("Orbit is running: stop it first (to compress images while it runs, use Admin → " +
+		return "", errors.New("Nook is running: stop it first (to compress images while it runs, use Admin → " +
 			"Storage → Compress images)")
 	}
 	if err != nil {
@@ -168,7 +168,7 @@ func attachments(ctx context.Context, cfg config.Config, path string, flags map[
 		if location == nil {
 			return "no bucket of attachment files is recorded", nil
 		}
-		return fmt.Sprintf("forgot the %s: Orbit starts with another bucket, and does not read the files in this one again",
+		return fmt.Sprintf("forgot the %s: Nook starts with another bucket, and does not read the files in this one again",
 			location), nil
 	}
 	// Offline, only the local attachment directory is readable; blobs in S3 are skipped.
@@ -217,7 +217,7 @@ func resetData(ctx context.Context, cfg config.Config) error {
 		return err
 	}
 	if cfg.Data.DatabaseURL != "" {
-		// Opening takes the exclusive ownership lock, so a serving Orbit blocks the reset.
+		// Opening takes the exclusive ownership lock, so a serving Nook blocks the reset.
 		database, err := openDatabase(ctx, cfg.Data, db.Exclusive)
 		if err != nil {
 			return err
@@ -243,7 +243,7 @@ func resetSQLiteFile(path string) error {
 	}
 	lock, err := db.LockDatabaseOwnership(path)
 	if errors.Is(err, db.ErrOwned) {
-		return fmt.Errorf("database is owned by a serving Orbit process: %s", path)
+		return fmt.Errorf("database is owned by a serving Nook process: %s", path)
 	}
 	if err != nil {
 		return err

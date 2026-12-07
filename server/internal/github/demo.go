@@ -94,7 +94,7 @@ func SeedDemo(ctx context.Context, database *db.Database, key [32]byte, workspac
 		return false, err
 	}
 	if err := exec("INSERT INTO github_project_connections (project_id, workspace_id, installation_id, repository, label) "+
-		"VALUES ($1, $2, $3, $4, 'Orbit') ON CONFLICT DO NOTHING", project.String(), workspaceID, int64(demoInstallationID),
+		"VALUES ($1, $2, $3, $4, 'Nook') ON CONFLICT DO NOTHING", project.String(), workspaceID, int64(demoInstallationID),
 		DemoRepository); err != nil {
 		return false, err
 	}

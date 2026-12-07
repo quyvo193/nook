@@ -19,8 +19,8 @@ export function notificationTarget(notification: NotificationRecord): string | n
   return notification.task_id ? `/tasks/${notification.task_id}` : null
 }
 
-/** The second line of a notice (the web's `notificationLine`): the Orbit actor and the body, except for imports (the
- *  user's own) and GitHub notices (their title names the GitHub account, which may have no Orbit account). */
+/** The second line of a notice (the web's `notificationLine`): the Nook actor and the body, except for imports (the
+ *  user's own) and GitHub notices (their title names the GitHub account, which may have no Nook account). */
 export function notificationLine(notification: NotificationRecord, body: string, actorName: string | undefined): string {
   if (!actorName || notification.import_id || notification.kind.startsWith('github_')) return body
   return `${actorName} · ${body}`
@@ -43,7 +43,7 @@ export function notificationCopy(notification: NotificationRecord, pageTitle: st
   const actor = actorName ?? 'Someone'
   const page = pageTitle === undefined ? 'a page' : `“${pageTitle.trim() || 'Untitled'}”`
   if (notification.kind.startsWith('github_')) {
-    // the GitHub login: who acted may have no Orbit account
+    // the GitHub login: who acted may have no Nook account
     const who = notification.github_actor_login ?? 'Someone'
     const body = `${notification.github_repository ?? ''}#${notification.github_pull_number ?? ''}`
     if (notification.kind === 'github_review_requested') return { title: `${who} asked for your review`, body }

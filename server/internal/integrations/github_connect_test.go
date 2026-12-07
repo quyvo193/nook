@@ -40,7 +40,7 @@ func (f *fixture) start(cookie string) string {
 	return str(at(r.body, "authorize_url"))
 }
 
-// callback is GitHub sending the browser back; it returns where Orbit sends it next.
+// callback is GitHub sending the browser back; it returns where Nook sends it next.
 func (f *fixture) callback(code, state string) string {
 	f.t.Helper()
 	r := f.send("GET", "/api/v1/integrations/github/user/callback?code="+code+"&state="+state, "", nil)
@@ -66,7 +66,7 @@ func (f *fixture) connections() int64 { return f.count("SELECT COUNT(*) FROM git
 
 func (f *fixture) broken() int64 { return f.count("SELECT broken FROM github_user_connections") }
 
-// The manifest asks for what PR review needs, and sends members back to Orbit's OAuth callback.
+// The manifest asks for what PR review needs, and sends members back to Nook's OAuth callback.
 func TestManifestRequestsReviewPermissions(t *testing.T) {
 	each(t, func(t *testing.T, f *fixture) {
 		r := f.send("POST", "/api/v1/workspaces/"+f.ws()+"/github/manifest", f.cookie, obj{})
@@ -455,7 +455,7 @@ func TestConnectionAccessAndAvailability(t *testing.T) {
 }
 
 // A member who sends their GitHub link to someone else cannot connect that person's GitHub account to their own
-// Orbit account, and the code is never exchanged.
+// Nook account, and the code is never exchanged.
 func TestALinkOpenedBySomeoneElseCannotConnectTheirAccount(t *testing.T) {
 	each(t, func(t *testing.T, f *fixture) {
 		f.seedApp(true)

@@ -267,7 +267,7 @@ outer:
 
 // ---------------------------------------------------------------- verify_dmarc
 
-// dmarcOutput is the part of mail-auth's `DmarcOutput` Orbit reads.
+// dmarcOutput is the part of mail-auth's `DmarcOutput` Nook reads.
 type dmarcOutput struct {
 	domain    string
 	policy    dmarcPolicy

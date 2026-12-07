@@ -53,7 +53,7 @@ func c2World(t *testing.T, database *db.Database, edit func(*chat.Services)) (*w
 	server := httptest.NewServer(router)
 	t.Cleanup(server.Close)
 	ownerID := c2UserRow(t, database, "owner@example.com", "Owner")
-	w := &world{t: t, database: database, server: server, workspace: testdb.Workspace(t, database, ownerID, "Orbit")}
+	w := &world{t: t, database: database, server: server, workspace: testdb.Workspace(t, database, ownerID, "Nook")}
 	return w, user{w, ownerID, testdb.Session(t, database, ownerID)}
 }
 

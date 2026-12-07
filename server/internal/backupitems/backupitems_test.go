@@ -56,7 +56,7 @@ func each(t *testing.T, test func(t *testing.T, f *fixture)) {
 	})
 }
 
-// setup is the fixture: an installation admin who owns the workspace "Orbit" with its default teamspace and
+// setup is the fixture: an installation admin who owns the workspace "Nook" with its default teamspace and
 // the project "General" (statuses Todo, In Progress, Done), and encrypted backups.
 func setup(t *testing.T, database *db.Database) *fixture {
 	root := t.TempDir()
@@ -80,7 +80,7 @@ func setup(t *testing.T, database *db.Database) *fixture {
 		backups: backups}
 	f.ownerID = testdb.User(t, database, "owner@example.com")
 	f.exec("UPDATE users SET installation_admin = 1 WHERE id = $1", f.ownerID)
-	f.ws = testdb.Workspace(t, database, f.ownerID, "Orbit")
+	f.ws = testdb.Workspace(t, database, f.ownerID, "Nook")
 	ctx := context.Background()
 	tx, err := database.ImmediateTransaction(ctx)
 	if err != nil {
@@ -314,7 +314,7 @@ func TestListsTheWorkspacesAndItemsOfABackup(t *testing.T) {
 		f.createPage("Delta later", nil)
 
 		workspaces := f.ok("GET", "/api/v1/admin/backups/"+backupID+"/workspaces", nil, 200)
-		expect(t, "workspaces", workspaces["items"], []any{map[string]any{"id": f.ws.String(), "name": "Orbit",
+		expect(t, "workspaces", workspaces["items"], []any{map[string]any{"id": f.ws.String(), "name": "Nook",
 			"live": true}})
 
 		itemsURI := f.backupURI(backupID) + "/items"

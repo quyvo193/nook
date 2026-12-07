@@ -73,7 +73,7 @@ func itSetup(t *testing.T, database *db.Database) *itFixture {
 		files.DefaultUploadLimits())
 	f.store = NewStore(database, f.uploads, itAppKey)
 	f.owner = testdb.User(t, database, "owner@example.com")
-	f.workspace = testdb.Workspace(t, database, f.owner, "Orbit")
+	f.workspace = testdb.Workspace(t, database, f.owner, "Nook")
 	f.ownerMembership = f.membership(f.owner)
 	f.outsider = f.member("outsider@example.com", "member")
 	f.domain, f.mailbox, f.primary, f.alias = id.New(), id.New(), id.New(), id.New()

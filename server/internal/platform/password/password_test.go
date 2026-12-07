@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// The hash of "password" that the dev seed of Orbit 0.5.1 wrote.
+// The hash of "password" that the dev seed of Nook 0.5.1 wrote.
 const rustSeedHash = "$argon2id$v=19$m=19456,t=2,p=1$WUH9bzy7j6QyIqQ+iO+WUA$E+J7gy74Md7ZnwnccCH7oMqGdoj/u2SDc5QLvOzKMpA"
 
 func TestVerifiesAHashThatRustMade(t *testing.T) {

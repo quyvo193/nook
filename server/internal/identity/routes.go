@@ -39,7 +39,7 @@ type Options struct {
 	// Uploads stores profile pictures; nil: they cannot be uploaded or read.
 	Uploads        *files.UploadService
 	BillingEnabled bool
-	// PublicOrigin is where people open Orbit (passkeys, provider callbacks).
+	// PublicOrigin is where people open Nook (passkeys, provider callbacks).
 	PublicOrigin string
 	// NativeRedirects are ORBIT_DEV_NATIVE_REDIRECTS.
 	NativeRedirects []string
@@ -673,7 +673,7 @@ func (h *routes) recoveryComplete(c *httpx.Ctx) error {
 
 func registrationClosed() *httpx.Error {
 	return httpx.NewError(http.StatusForbidden, "registration_closed", "Registration closed",
-		"This Orbit does not accept new accounts. Ask an administrator for an invitation.")
+		"This Nook does not accept new accounts. Ask an administrator for an invitation.")
 }
 
 func (h *routes) registrationRequest(c *httpx.Ctx) error {

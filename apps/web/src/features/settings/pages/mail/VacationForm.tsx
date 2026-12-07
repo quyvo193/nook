@@ -101,7 +101,7 @@ function VacationFields({ mailboxId, mailboxName, saved }: { mailboxId: string; 
       <div className="flex items-center gap-3">
         <span className="flex min-w-0 flex-1 items-center gap-1.5 text-[0.8125rem] font-medium text-foreground">
           Vacation reply
-          <InfoTip text={`Orbit answers mail to ${mailboxName} with this reply, at most once a week for each sender. It never answers lists, bulk mail or automatic messages.`} />
+          <InfoTip text={`Nook answers mail to ${mailboxName} with this reply, at most once a week for each sender. It never answers lists, bulk mail or automatic messages.`} />
           {state === 'on' ? <span className="text-xs font-normal text-muted-foreground">On now</span> : null}
           {state === 'scheduled' ? <span className="text-xs font-normal text-muted-foreground">Starts later</span> : null}
         </span>

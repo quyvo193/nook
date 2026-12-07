@@ -62,7 +62,7 @@ var (
 // ErrStagedContentChanged is BlobStoreError::StagedContentChanged.
 var ErrStagedContentChanged = errors.New("staged upload contents changed after validation")
 
-// notFoundError is a blob that no tier has. Its text is the error text of Orbit 0.5.1.
+// notFoundError is a blob that no tier has. Its text is the error text of Nook 0.5.1.
 type notFoundError struct{}
 
 func (notFoundError) Error() string        { return "entity not found" }

@@ -11,7 +11,7 @@ import { useSession } from './session-context'
 // not the `./ui` barrel: its `Avatar` reads this context, and the barrel would make a require cycle
 import { ErrorView, LoadingView } from './ui/StateView'
 
-export interface Orbit {
+export interface Nook {
   client: OrbitClient
   session: StoredSession
   user: User
@@ -23,7 +23,7 @@ export interface Orbit {
   setUser: (user: User) => void
 }
 
-const OrbitContext = createContext<Orbit | null>(null)
+const OrbitContext = createContext<Nook | null>(null)
 
 /**
  * The signed-in session and its current workspace: the one the user chose last, else the first. Renders its children
@@ -66,7 +66,7 @@ export function OrbitProvider({ children, noWorkspace }: { children: ReactNode; 
 }
 
 /**
- * Orbit Cloud: the first screen waits for the billing state, so the trial or read-only line above the dock is there
+ * Nook Cloud: the first screen waits for the billing state, so the trial or read-only line above the dock is there
  * from the start and does not push the screen up when it arrives. A failed request does not hold the app.
  */
 function BillingReady({ children }: { children: ReactNode }) {
@@ -80,11 +80,11 @@ function BillingReady({ children }: { children: ReactNode }) {
 }
 
 /** `useOrbit()` for parts that also render outside a session (`src/ui`): `null` there. */
-export function useOrbitIfSignedIn(): Orbit | null {
+export function useOrbitIfSignedIn(): Nook | null {
   return use(OrbitContext)
 }
 
-export function useOrbit(): Orbit {
+export function useOrbit(): Nook {
   const value = use(OrbitContext)
   if (!value) throw new Error('useOrbit must be used inside <OrbitProvider>')
   return value

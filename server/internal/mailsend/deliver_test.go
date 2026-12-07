@@ -856,7 +856,7 @@ func TestDeliverOneDeadlineBoundsTheWholeRun(t *testing.T) {
 
 func TestDeliverRemoteTextNeverPicksTheKind(t *testing.T) {
 	eachDeliverBackend(t, "remote", func(t *testing.T, f *deliverFixture) {
-		// A remote 5xx that reads like Orbit's own refusals is still a refusal of the address.
+		// A remote 5xx that reads like Nook's own refusals is still a refusal of the address.
 		f.fake.answer("a@out.test", Bounce(mailstore.LocalDomainUnavailable))
 		f.fake.answer("b@out.test", Bounce(mailstore.RouteTooLarge+" (100 bytes)"))
 		// A remote deferral that reads like a route error is a temporary failure.

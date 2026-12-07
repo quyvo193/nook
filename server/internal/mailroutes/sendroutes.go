@@ -67,7 +67,7 @@ type mailSendRouteView struct {
 	// EventsURL is where the provider posts events; null for kinds without events and for an instance route
 	// listed to a workspace.
 	EventsURL *string `json:"events_url"`
-	// Generated is the secrets Orbit made for this route, shown once.
+	// Generated is the secrets Nook made for this route, shown once.
 	Generated map[string]string `json:"generated"`
 	// EventSecretFromProvider: a Cloudflare route made from a provider signs events with the provider's secret.
 	EventSecretFromProvider bool `json:"event_secret_from_provider"`
@@ -77,7 +77,7 @@ type mailSendRouteList struct {
 	Routes []mailSendRouteView `json:"routes"`
 	// WorkspaceProvidersEnabled is the instance switch.
 	WorkspaceProvidersEnabled bool `json:"workspace_providers_enabled"`
-	// DirectAvailable: the mail host name is set and this is not Orbit Cloud.
+	// DirectAvailable: the mail host name is set and this is not Nook Cloud.
 	DirectAvailable bool   `json:"direct_available"`
 	DefaultRouteID  *id.ID `json:"default_route_id"`
 	// EventsBaseURL is the start of every route's events URL: {events_base_url}/{kind}/{route id}.

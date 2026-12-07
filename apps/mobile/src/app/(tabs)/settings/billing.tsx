@@ -17,7 +17,7 @@ const CONFIRM_POLL_MS = 3000
 const CONFIRM_POLL_FOR_MS = 60_000
 
 /**
- * Orbit Cloud: the workspace's plan. The owner subscribes through Stripe Checkout and manages it in the Billing Portal, both in the browser.
+ * Nook Cloud: the workspace's plan. The owner subscribes through Stripe Checkout and manages it in the Billing Portal, both in the browser.
  * Not on iOS: App Store guideline 3.1.1 refuses purchases outside the app.
  */
 export default function BillingScreen() {

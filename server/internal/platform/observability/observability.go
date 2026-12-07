@@ -41,8 +41,8 @@ func Init(format Format) {
 }
 
 // LevelFromEnv reads the level of an EnvFilter directive list (RUST_LOG): the last bare level (trace, debug,
-// info, warn, error, off), default info. A directive for an Orbit module (a target that starts with "orbit",
-// such as orbit_server=debug) overrides it, as all Go log records come from Orbit code; with several, the most
+// info, warn, error, off), default info. A directive for an Nook module (a target that starts with "orbit",
+// such as orbit_server=debug) overrides it, as all Go log records come from Nook code; with several, the most
 // verbose wins. Directives for other targets named Rust libraries, which Go does not have, and change nothing.
 func LevelFromEnv(value string) slog.Level {
 	level := slog.LevelInfo

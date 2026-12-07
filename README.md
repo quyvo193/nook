@@ -1,4 +1,9 @@
-# Orbit
+# Nook
+
+> Nook is a fork of [Orbit](https://github.com/coollabsio/orbit) by coolLabs (Apache-2.0). The apps and the server's
+> messages say Nook. Everything you configure or script keeps its Orbit name: the `ORBIT_*` settings, the `orbit`
+> binary, HTTP header names and API token prefixes. So the documentation below and in `docs/` applies as written. The
+> Docker image it names is upstream's: build Nook's image from this repository (`docker build .`).
 
 A self-hosted workspace for teams: tasks, docs, chat, and mail in one app on
 your own server. AI clients connect over MCP and get the full context of your

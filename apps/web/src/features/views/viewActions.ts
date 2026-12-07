@@ -14,7 +14,7 @@ export async function copyViewLink(workspaceId: string, viewId: string): Promise
     await writeClipboard(`${window.location.origin}${switchWorkspaceHref(viewPath(viewId), '', workspaceId)}`)
     toast('Link copied')
   } catch {
-    toast.error("Orbit couldn't copy the link.")
+    toast.error("Nook couldn't copy the link.")
   }
 }
 

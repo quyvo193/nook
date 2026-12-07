@@ -75,7 +75,7 @@ const (
 
 	// Let's Encrypt production.
 	defaultACMEDirectory = "https://acme-v02.api.letsencrypt.org/directory"
-	// The bundle id of the Orbit iOS app.
+	// The bundle id of the Nook iOS app.
 	apnsDefaultTopic = "io.coollabs.orbit"
 	StripeAPIBase    = "https://api.stripe.com"
 )
@@ -97,7 +97,7 @@ type Config struct {
 	Mail        MailConfig
 	// The key for secrets saved in the database (ORBIT_APP_KEY). Validate refuses a configuration without it.
 	AppKey *AppKey
-	// Stripe billing for Orbit Cloud (ORBIT_CLOUD=true); nil on a self-hosted server.
+	// Stripe billing for Nook Cloud (ORBIT_CLOUD=true); nil on a self-hosted server.
 	Billing *BillingConfig
 	// Native iOS pushes (ORBIT_APNS_*); nil when the key is not set.
 	APNS *APNSConfig
@@ -181,7 +181,7 @@ type HTTPConfig struct {
 func (h HTTPConfig) ListenAddr() netip.AddrPort { return netip.AddrPortFrom(h.Bind, h.Port) }
 
 // ListenNetwork is the net.Listen network for a bind address. Go binds "0.0.0.0" on "tcp" dual-stack (as "[::]"), but
-// Orbit binds exactly the address it is given: 0.0.0.0 takes IPv4 only. An IPv6 address keeps "tcp", so "::" stays
+// Nook binds exactly the address it is given: 0.0.0.0 takes IPv4 only. An IPv6 address keeps "tcp", so "::" stays
 // dual-stack (Linux default).
 func ListenNetwork(a netip.Addr) string {
 	if a.Is4() {
@@ -420,7 +420,7 @@ func (a apnsEnvironment) config() (*APNSConfig, error) {
 	return &APNSConfig{Key: Secret(*a.key), KeyID: *a.keyID, TeamID: *a.teamID, Topic: topic}, nil
 }
 
-// BillingConfig is Orbit Cloud billing: every workspace needs a Stripe subscription to write.
+// BillingConfig is Nook Cloud billing: every workspace needs a Stripe subscription to write.
 type BillingConfig struct {
 	SecretKey     Secret
 	WebhookSecret Secret
@@ -676,7 +676,7 @@ func (c *Config) Validate() error {
 		if own, ok := FrameOrigin(c.HTTP.PublicOrigin); ok {
 			for _, origin := range policy.Origins {
 				if origin == own {
-					return invalid(frameOrigins, "cannot contain Orbit's own origin (ORBIT_PUBLIC_ORIGIN)")
+					return invalid(frameOrigins, "cannot contain Nook's own origin (ORBIT_PUBLIC_ORIGIN)")
 				}
 			}
 		}
@@ -894,7 +894,7 @@ func applyEnvironment(config *Config, env map[string]string) error {
 	}
 	if config.Billing != nil && config.Instance.RegistrationOpen != nil && *config.Instance.RegistrationOpen &&
 		config.Instance.SMTP == nil {
-		return invalid("ORBIT_OPEN_REGISTRATION", "Orbit Cloud needs ORBIT_SMTP_* to open registration")
+		return invalid("ORBIT_OPEN_REGISTRATION", "Nook Cloud needs ORBIT_SMTP_* to open registration")
 	}
 	return nil
 }
@@ -1045,7 +1045,7 @@ func (e *InvalidSettingError) Error() string {
 type UnknownEnvironmentError struct{ Key string }
 
 func (e *UnknownEnvironmentError) Error() string {
-	return "unknown Orbit environment setting " + e.Key
+	return "unknown Nook environment setting " + e.Key
 }
 
 type AmbiguousSecretError struct{ Key string }

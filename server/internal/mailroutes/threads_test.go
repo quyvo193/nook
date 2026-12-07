@@ -54,7 +54,7 @@ func rrSetup(t *testing.T, database *db.Database) *rrFixture {
 	t.Helper()
 	f := &rrFixture{t: t, ctx: context.Background(), database: database, tokens: map[id.ID]string{}}
 	f.owner = testdb.User(t, database, "owner@example.com")
-	f.workspace = testdb.Workspace(t, database, f.owner, "Orbit")
+	f.workspace = testdb.Workspace(t, database, f.owner, "Nook")
 	f.ann = testdb.User(t, database, "ann@example.com")
 	testdb.Member(t, database, f.workspace, f.ann, "member")
 	f.bob = testdb.User(t, database, "bob@example.com")

@@ -298,7 +298,7 @@ func NewNotionClient(token string, config NotionClientConfig) (*NotionClient, er
 	return client, nil
 }
 
-// newTransport is reqwest's client without gzip (Orbit builds it without the feature): a 10 s connect timeout.
+// newTransport is reqwest's client without gzip (Nook builds it without the feature): a 10 s connect timeout.
 func newTransport() *http.Transport {
 	transport := http.DefaultTransport.(*http.Transport).Clone()
 	transport.DialContext = (&net.Dialer{Timeout: 10 * time.Second, KeepAlive: 30 * time.Second}).DialContext

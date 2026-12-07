@@ -30,7 +30,7 @@ export function MessageItem({ message, expanded, onToggle }: { message: MailMess
   const address = message.from?.address
   const name = personName(message.from)
   const date = message.sent_at ?? message.received_at
-  // Orbit sent it, or DMARC confirmed the domain: only then may the sender get a member's photo
+  // Nook sent it, or DMARC confirmed the domain: only then may the sender get a member's photo
   const trusted = Boolean(message.delivery) || Boolean(message.auth.aligned_domain)
   const member = trusted && address ? members?.find((entry) => entry.email.toLowerCase() === address) : undefined
   const files = message.attachments.filter((attachment) => !attachment.inline)
@@ -179,7 +179,7 @@ function SafetyBanners({ message }: { message: MailMessageView }) {
       key: 'warning',
       icon: 'docText',
       title: 'Shown as plain text',
-      text: `${message.warning === 'limit' ? 'This message is too large or too complex to show in full.' : 'This message could not be read in full.'} Open it in Orbit on the web to download the original.`,
+      text: `${message.warning === 'limit' ? 'This message is too large or too complex to show in full.' : 'This message could not be read in full.'} Open it in Nook on the web to download the original.`,
     })
   }
   if (banners.length === 0) return null
@@ -200,7 +200,7 @@ const toneOf = (state: RecipientState, colors: Colors) =>
 const ICON: Record<RecipientState, IconName> = { sending: 'clock', delivered: 'checkCircle', delayed: 'warning', bounced: 'closeCircle', suppressed: 'closeCircle', cancelled: 'clock' }
 
 const DELIVERY_HELP =
-  'Delivered means the next mail server accepted the message. Orbit does not track whether it was opened. Delayed: the receiving server has not accepted it for more than 4 hours; Orbit keeps trying for 5 days.'
+  'Delivered means the next mail server accepted the message. Nook does not track whether it was opened. Delayed: the receiving server has not accepted it for more than 4 hours; Nook keeps trying for 5 days.'
 
 /**
  * The delivery of a sent message (web §9.1 U10): one quiet line with the summary. A tap shows the help text and, with

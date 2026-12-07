@@ -21,8 +21,8 @@ import (
 var (
 	// ErrEmailNotConfigured: registration needs a configured mail server.
 	ErrEmailNotConfigured = errors.New("registration needs a configured mail server")
-	// ErrSMTPRequired: Orbit Cloud needs a mail server.
-	ErrSMTPRequired = errors.New("Orbit Cloud needs a mail server")
+	// ErrSMTPRequired: Nook Cloud needs a mail server.
+	ErrSMTPRequired = errors.New("Nook Cloud needs a mail server")
 	// ErrOIDCNotConfigured: OpenID Connect is not set up.
 	ErrOIDCNotConfigured = errors.New("OpenID Connect is not set up")
 	// ErrStorageNotConfigured: save a bucket first.
@@ -34,7 +34,7 @@ var (
 // SettingsStore writes instance_settings, job_limits and sign_in_providers.
 type SettingsStore struct {
 	db *db.Database
-	// billing: Orbit Cloud (billing::enabled).
+	// billing: Nook Cloud (billing::enabled).
 	billing bool
 	// environment is the ORBIT_* instance settings.
 	environment *config.InstanceConfig
@@ -67,7 +67,7 @@ func (s *SettingsStore) count(ctx context.Context, q db.Querier, query string, a
 }
 
 // canConfirmSignUp: sign-up needs a way to prove the email, an emailed link or a sign-in provider that verified
-// it. Orbit Cloud needs the mail server even with a provider.
+// it. Nook Cloud needs the mail server even with a provider.
 func canConfirmSignUp(billing, smtp, signInProvider bool) bool {
 	return smtp || (signInProvider && !billing)
 }
@@ -204,7 +204,7 @@ func (s *SettingsStore) SaveSMTP(ctx context.Context, actorID id.ID, smtp instan
 	return tx.Commit()
 }
 
-// ClearSMTP removes the mail server; registration closes with it. Orbit Cloud refuses.
+// ClearSMTP removes the mail server; registration closes with it. Nook Cloud refuses.
 func (s *SettingsStore) ClearSMTP(ctx context.Context, actorID id.ID, requestID string, now timestamp.Millis) error {
 	if s.billing {
 		return ErrSMTPRequired
@@ -263,7 +263,7 @@ func (s *SettingsStore) SaveLimits(ctx context.Context, actorID id.ID, limits in
 	return tx.Commit()
 }
 
-// SaveS3 saves the bucket. The caller has checked that Orbit can write to it.
+// SaveS3 saves the bucket. The caller has checked that Nook can write to it.
 func (s *SettingsStore) SaveS3(ctx context.Context, actorID id.ID, s3 *objectstorage.S3Settings, requestID string,
 	now timestamp.Millis) error {
 	tx, err := s.db.ImmediateTransaction(ctx)
@@ -309,7 +309,7 @@ func (s *SettingsStore) ClearS3(ctx context.Context, actorID id.ID, requestID st
 	return tx.Commit()
 }
 
-// SaveStorageOptions saves where attachments and backups go, and how often Orbit backs up by itself.
+// SaveStorageOptions saves where attachments and backups go, and how often Nook backs up by itself.
 func (s *SettingsStore) SaveStorageOptions(ctx context.Context, actorID id.ID, attachmentsInS3, backupsInS3 bool,
 	schedule config.BackupSchedule, keepDeletedDays *uint32, requestID string, now timestamp.Millis) error {
 	tx, err := s.db.ImmediateTransaction(ctx)

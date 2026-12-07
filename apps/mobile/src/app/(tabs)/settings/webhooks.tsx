@@ -55,7 +55,7 @@ function Webhooks() {
     <>
       <SettingsCard
         title="Webhooks"
-        description="Orbit posts signed JSON to your URL when a task in a selected project is created, changed or moved to the trash. Deliveries are retried for about a day."
+        description="Nook posts signed JSON to your URL when a task in a selected project is created, changed or moved to the trash. Deliveries are retried for about a day."
         actions={<Button label="Add webhook" onPress={() => setEditing('new')} />}
       >
         <View className="gap-3">

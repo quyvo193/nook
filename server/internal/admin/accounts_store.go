@@ -168,11 +168,11 @@ func (s *AccountStore) setSuspended(ctx context.Context, actorID, userID id.ID, 
 
 // ActiveUserCounts are accounts with a signed-in session used in a rolling window. API tokens do not count.
 type ActiveUserCounts struct {
-	// Used Orbit in the last 24 hours.
+	// Used Nook in the last 24 hours.
 	Daily int64 `json:"daily"`
-	// Used Orbit in the last 7 days.
+	// Used Nook in the last 7 days.
 	Weekly int64 `json:"weekly"`
-	// Used Orbit in the last 30 days.
+	// Used Nook in the last 30 days.
 	Monthly int64 `json:"monthly"`
 }
 

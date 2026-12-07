@@ -255,7 +255,7 @@ func TestProviderCallbackRefusals(t *testing.T) {
 	})
 }
 
-// The authorization URL matches the bytes that Orbit 0.5.1 built.
+// The authorization URL matches the bytes that Nook 0.5.1 built.
 func TestAuthorizationURLMatchesRust(t *testing.T) {
 	client := newProviderClient(nil)
 	got, err := client.authorizationURL(context.Background(), "google", providerCredentials{ClientID: "id.apps.googleusercontent.com"},
@@ -267,7 +267,7 @@ func TestAuthorizationURLMatchesRust(t *testing.T) {
 	if err != nil || got != want {
 		t.Fatalf("%s %v", got, err)
 	}
-	if providerDisplayName(nil, nil) != "Orbit user" || len(providerDisplayName(ptr(strings.Repeat("x", 300)), nil)) != 100 {
+	if providerDisplayName(nil, nil) != "Nook user" || len(providerDisplayName(ptr(strings.Repeat("x", 300)), nil)) != 100 {
 		t.Fatal("display name")
 	}
 	for _, refused := range []string{"https://evil.example", "//evil.example", `/\evil`, "evil", "/a\nb"} {

@@ -9,7 +9,7 @@ import { Dialog } from '../Dialog'
 import { Badge, FieldLabel, Note, Select } from '../Shell'
 
 /**
- * **Create a mailbox for each member**: the admin picks a domain and a pattern, Orbit proposes an address for each
+ * **Create a mailbox for each member**: the admin picks a domain and a pattern, Nook proposes an address for each
  * member without a personal mailbox and marks the conflicts, the admin edits any address, then confirms. Members whose
  * address still conflicts get no mailbox.
  */

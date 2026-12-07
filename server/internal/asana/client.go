@@ -183,7 +183,7 @@ func (c *Client) allows(u *url.URL) bool {
 // credentials, on one of Asana's private S3 buckets (asana-user-private-<region>), virtual-hosted
 // (<bucket>.s3.amazonaws.com, <bucket>.s3.<region>.amazonaws.com or <bucket>.s3-<region>.amazonaws.com). An
 // attachment's download_url points there; other attachment kinds (Google Drive, Dropbox, links) are never
-// fetched, so a task cannot make Orbit request an arbitrary host.
+// fetched, so a task cannot make Nook request an arbitrary host.
 func IsAllowedAsanaFile(u *url.URL) bool {
 	if u.Scheme != "https" || (u.Port() != "" && u.Port() != "443") {
 		return false

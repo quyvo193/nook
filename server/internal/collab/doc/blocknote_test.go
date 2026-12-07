@@ -15,7 +15,7 @@ func TestSchemaTableLoadsAndVersionsAreStable(t *testing.T) {
 	if _, ok := Schema().Blocks["callout"]; !ok {
 		t.Fatal("no callout")
 	}
-	// The value that Orbit 0.5.1 computed for the same schema file.
+	// The value that Nook 0.5.1 computed for the same schema file.
 	if got := ConverterVersion(); got != 9170975219573642285 {
 		t.Fatalf("converter version %d", got)
 	}

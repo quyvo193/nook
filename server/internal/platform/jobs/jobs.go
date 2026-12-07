@@ -1,4 +1,4 @@
-// Package jobs is Orbit's durable job queue: the job store on the jobs table, the
+// Package jobs is Nook's durable job queue: the job store on the jobs table, the
 // worker that runs claimed jobs, and the scheduler that turns recurring schedules into jobs.
 package jobs
 

@@ -1,7 +1,7 @@
 package tasks
 
 // The field functions that the importers call (Asana custom fields, the
-// Orbit import's fields and values, time tracking for imported time entries).
+// Nook import's fields and values, time tracking for imported time entries).
 
 import (
 	"context"

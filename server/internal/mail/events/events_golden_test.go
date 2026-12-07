@@ -1,4 +1,4 @@
-// Golden parity of the inbound and events packages with golden files made by Orbit 0.5.1 (tag v0.5.1). Do not
+// Golden parity of the inbound and events packages with golden files made by Nook 0.5.1 (tag v0.5.1). Do not
 // regenerate cases.golden.json from Go output.
 //
 // Inputs:
@@ -360,7 +360,7 @@ func loadCorpus(t *testing.T) ([]goldenCase, map[string]any) {
 }
 
 // TestGolden runs every corpus case through the Go port and compares it with the golden output. A
-// panic in Orbit 0.5.1 is a known difference (Go returns an error instead) and is only counted.
+// panic in Nook 0.5.1 is a known difference (Go returns an error instead) and is only counted.
 func TestGolden(t *testing.T) {
 	cases, golden := loadCorpus(t)
 	type tally struct{ total, same, panics int }

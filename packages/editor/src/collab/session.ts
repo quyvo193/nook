@@ -69,7 +69,7 @@ export interface CollabSessionOptions {
 export const CLOSE = {
   BAD_MESSAGE: 4400,
   SESSION: 4401,
-  /** The workspace became read-only (Orbit Cloud, no subscription): refetch billing and reconnect read-only. */
+  /** The workspace became read-only (Nook Cloud, no subscription): refetch billing and reconnect read-only. */
   READ_ONLY: 4402,
   FORBIDDEN: 4403,
   GONE: 4404,

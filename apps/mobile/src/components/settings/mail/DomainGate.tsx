@@ -18,7 +18,7 @@ export function MailManagerGate({ title, children }: { title: string; children: 
   if (!enabled) {
     return (
       <SettingsCard title={title}>
-        <Text className="text-[14px] leading-[20px] text-muted-foreground">Mail is off on this Orbit server. An instance administrator can turn it on in Admin → Mail.</Text>
+        <Text className="text-[14px] leading-[20px] text-muted-foreground">Mail is off on this Nook server. An instance administrator can turn it on in Admin → Mail.</Text>
       </SettingsCard>
     )
   }

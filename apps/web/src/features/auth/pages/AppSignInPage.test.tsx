@@ -52,13 +52,13 @@ function setup(hash: string, finish: () => Response) {
 test('asks for the passkey only after a click, then sends the browser to the app with the handoff', async () => {
   const redirect = 'orbit://auth/callback?handoff=handoff-1'
   const { view, bodies, left } = setup('#flow=flow-1', () => Response.json({ redirect_url: redirect }))
-  await view.findByText('Sign in to the Orbit app')
+  await view.findByText('Sign in to the Nook app')
   // The flow token leaves the address, and nothing runs before the person acts.
   expect(view.getByTestId('location').textContent).toBe('/login/app')
   expect(bodies).toEqual([])
 
   await userEvent.click(view.getByRole('button', { name: 'Sign in with a passkey' }))
-  const link = await view.findByRole('link', { name: 'Open the Orbit app' })
+  const link = await view.findByRole('link', { name: 'Open the Nook app' })
   expect(link.getAttribute('href')).toBe(redirect)
   expect(left).toEqual([redirect])
   expect(bodies).toEqual([
@@ -73,7 +73,7 @@ test('a used or expired flow sends the person back to the app', async () => {
     { status: 400, headers: { 'content-type': 'application/problem+json' } },
   ))
   await userEvent.click(await view.findByRole('button', { name: 'Sign in with a passkey' }))
-  await view.findByText('This sign-in has expired or was already used. Go back to the Orbit app and start again.')
+  await view.findByText('This sign-in has expired or was already used. Go back to the Nook app and start again.')
   expect(view.queryByRole('button')).toBeNull()
   expect(left).toEqual([])
 })

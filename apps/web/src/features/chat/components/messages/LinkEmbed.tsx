@@ -8,7 +8,7 @@ const COUNT = new Intl.NumberFormat(undefined, { notation: 'compact', maximumFra
 const POSTED = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
 
 /**
- * An image of another site, loaded through Orbit, so the site does not learn who reads the message or where they
+ * An image of another site, loaded through Nook, so the site does not learn who reads the message or where they
  * are. Without a source, and when it does not load, it takes no space.
  */
 function EmbedImage({ src, className, ...props }: Omit<ComponentProps<'img'>, 'alt'>) {
@@ -58,7 +58,7 @@ const escapeAttribute = (value: string) => value.replace(/&/g, '&amp;').replace(
 /**
  * The video of a post, played in place. X's video host refuses a request that names another site as its referrer, and a
  * `<video>` has no referrer setting of its own, so the player is a small document of its own that sends none.
- * It has no poster: the sandboxed document cannot load it through Orbit, and the video starts at once.
+ * It has no poster: the sandboxed document cannot load it through Nook, and the video starts at once.
  */
 function PostVideo({ preview }: { preview: LinkPreview }) {
   const [playing, setPlaying] = useState(false)

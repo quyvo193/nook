@@ -1,6 +1,6 @@
 package integrations_test
 
-// GitHub pull request notices in the Orbit inbox, and live refresh events.
+// GitHub pull request notices in the Nook inbox, and live refresh events.
 
 import (
 	"context"
@@ -96,7 +96,7 @@ func TestGithubNoticeColumnsAreChecked(t *testing.T) {
 	})
 }
 
-// A review request notifies the connected reviewer, with the requester's Orbit user as actor.
+// A review request notifies the connected reviewer, with the requester's Nook user as actor.
 func TestReviewRequestNotifiesConnectedReviewer(t *testing.T) {
 	notified(t, func(t *testing.T, f *fixture, member id.ID) {
 		f.deliver("pull_request", "d-1", reviewRequest(obj{"id": 2, "login": "mia"}))

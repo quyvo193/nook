@@ -14,7 +14,7 @@ interface EditorLike {
   onChange: (callback: () => void) => (() => void) | void
 }
 
-/** The Orbit file URLs (`/api/…`) of the file blocks of a document, nested blocks included. */
+/** The Nook file URLs (`/api/…`) of the file blocks of a document, nested blocks included. */
 export function fileBlockUrls(blocks: readonly BlockLike[]): string[] {
   const urls = new Set<string>()
   const visit = (list: readonly BlockLike[]) => {
@@ -50,7 +50,7 @@ function markDeleted(url: string) {
 }
 
 /**
- * Checks each Orbit file of the editor's file blocks once per session (`isDeleted`, for example a HEAD request that
+ * Checks each Nook file of the editor's file blocks once per session (`isDeleted`, for example a HEAD request that
  * answers 410) and marks the deleted ones. Returns the unsubscribe.
  */
 export function watchDeletedFiles(editor: EditorLike, isDeleted: (url: string) => Promise<boolean>): () => void {

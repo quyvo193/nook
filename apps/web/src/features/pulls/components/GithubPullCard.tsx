@@ -6,7 +6,7 @@ import { PullLink } from '@/features/pulls/components/PullLink'
 
 const CHECK_DOT: Record<string, string> = { success: 'bg-emerald-500', failure: 'bg-red-500', pending: 'bg-amber-500' }
 
-/** A GitHub pull request link in chat, as a card that opens Orbit's viewer. Only a reader whose own GitHub account
+/** A GitHub pull request link in chat, as a card that opens Nook's viewer. Only a reader whose own GitHub account
  *  can see the pull request gets the card; everyone else sees nothing here (the link stays in the text). */
 export function GithubPullCard({ workspaceId, pullRef }: { workspaceId: string; pullRef: PullRef }) {
   const pull = usePull(workspaceId, pullRef)

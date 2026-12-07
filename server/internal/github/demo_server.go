@@ -2,7 +2,7 @@ package github
 
 // Development only: a local stand-in for GitHub with sample pull requests, so the PR review screens show data with
 // no real GitHub App. It keeps changes (comments, reviews, merges) in memory until the server stops.
-// The answers must stay byte for byte the same as in Orbit 0.5.1.
+// The answers must stay byte for byte the same as in Nook 0.5.1.
 
 import (
 	"bytes"
@@ -438,7 +438,7 @@ const demoWebhooksTSX = "" +
 const demoDocsMD = "" +
 	" # GitHub webhooks\n" +
 	"\n" +
-	" Orbit receives pull request, review and check events from your GitHub App.\n" +
+	" Nook receives pull request, review and check events from your GitHub App.\n" +
 	"\n" +
 	"-Every delivery is queued at once.\n" +
 	"+Every installation may send 60 deliveries in a burst, then one each second.\n" +
@@ -482,7 +482,7 @@ func demoSample() *demoState {
 			body: "A busy repository can send hundreds of deliveries in a minute (a rebase of a long branch, a CI " +
 				"matrix). Today they all go into the queue at once and other workspaces wait.\n\n" +
 				"## What changes\n\n- A token bucket for each installation: a burst of **60**, then 1 each second.\n" +
-				"- Over the limit, Orbit answers `429`; GitHub retries the delivery with backoff.\n" +
+				"- Over the limit, Nook answers `429`; GitHub retries the delivery with backoff.\n" +
 				"- Settings → Webhooks shows these deliveries as *Retried later*.\n\n" +
 				"## How to test\n\n1. `cargo test -p orbit-server --test github_limit`\n2. Send 100 test deliveries " +
 				"from the GitHub App settings and look at the deliveries list.",
@@ -1275,7 +1275,7 @@ func (demo *demoState) graphql(viewer string, body any) demoAnswer {
 		if !ok {
 			return demoGraphqlError("NOT_FOUND", "no such thread")
 		}
-		// The id is taken before the thread is looked up, as in the Orbit 0.5.1 demo.
+		// The id is taken before the thread is looked up, as in the Nook 0.5.1 demo.
 		id := demo.id()
 		comment := demoComment{id: id, author: viewer, body: demoStringOr(demoField(vars, "body"), ""), created: now}
 		if reviewID, ok := demoNode(demoField(vars, "reviewId"), "PRR_demo_"); ok {

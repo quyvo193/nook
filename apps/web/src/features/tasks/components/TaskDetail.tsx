@@ -86,10 +86,10 @@ export function TaskDetail({ task, project, state, onClose, onOpenTask, onOpenPr
   const githubLinks = useTaskGithubLinks(workspace.id, task?.id)
   const workspaceReadOnly = useWorkspaceReadOnly()
   const githubContentReadOnly = !githubLinks.isSuccess || githubLinks.data.some((link) => link.source)
-  // Orbit Cloud without a subscription: the description socket drops edits, so offer none.
+  // Nook Cloud without a subscription: the description socket drops edits, so offer none.
   const contentReadOnly = githubContentReadOnly || workspaceReadOnly
   const githubSyncPaused = githubLinks.data?.some((link) => link.source && link.state === 'paused')
-  // a synced pull request (`source`) is listed too: its row opens Orbit's viewer, the source link opens GitHub
+  // a synced pull request (`source`) is listed too: its row opens Nook's viewer, the source link opens GitHub
   const githubPullRequests = githubLinks.data?.filter((link) => link.kind === 'pull_request') ?? []
   // the task is the GitHub issue or pull request it syncs from: the server refuses to move it to another project
   const githubIssueLinked = githubLinks.data?.some((link) => link.source) ?? false

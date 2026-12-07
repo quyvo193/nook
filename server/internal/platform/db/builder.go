@@ -78,7 +78,7 @@ func (s *Separated) PushBind(value any) *Separated {
 	return s
 }
 
-// Flag is a boolean column: Orbit stores flags as 0/1 BIGINT, while Postgres expressions such as EXISTS (…)
+// Flag is a boolean column: Nook stores flags as 0/1 BIGINT, while Postgres expressions such as EXISTS (…)
 // return a real boolean. It scans both and binds as an i64.
 type Flag bool
 

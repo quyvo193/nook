@@ -18,7 +18,7 @@ export function useReconcileImport<K extends api.ImportKind>(kind: K) {
   }
 }
 
-/** What an import changes once it ends: the page tree, the projects and tasks, or (Orbit) both and the channels. */
+/** What an import changes once it ends: the page tree, the projects and tasks, or (Nook) both and the channels. */
 function useRefreshImported(kind: api.ImportKind) {
   const { workspaceId } = useOrbit()
   const queryClient = useQueryClient()

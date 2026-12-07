@@ -1,7 +1,7 @@
 package oauth
 
 // A body or query that the OAuth routes cannot read gets a text/plain rejection. Clients match its text, which
-// Orbit 0.5.1 made from its JSON and form decoders, with the path of the field. This file reads
+// Nook 0.5.1 made from its JSON and form decoders, with the path of the field. This file reads
 // the four request types in the same order, so the same input gets the same status and text.
 
 import (
@@ -107,7 +107,7 @@ func contains(list []string, value string) bool {
 
 // ---------------------------------------------------------------------------------- JSON errors
 
-// serdeError is a JSON error with the path of the field. Its texts are those of Orbit 0.5.1.
+// serdeError is a JSON error with the path of the field. Its texts are those of Nook 0.5.1.
 type serdeError struct {
 	msg    string
 	offset int // the byte index of the reported position
@@ -115,7 +115,7 @@ type serdeError struct {
 	path   string
 }
 
-// decoder reads one JSON document for the structs below, with the error texts of Orbit 0.5.1.
+// decoder reads one JSON document for the structs below, with the error texts of Nook 0.5.1.
 type decoder struct {
 	data []byte
 	pos  int

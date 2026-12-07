@@ -50,7 +50,7 @@ func TestRenewAfter(t *testing.T) {
 
 // The account key is stored as instant-acme (ring) writes it: PKCS#8 v1 with the curve in the algorithm and an
 // ECPrivateKey with the public key and no parameters. ring reads only this shape, so a Go account stays usable by
-// Orbit 0.5.1.
+// Nook 0.5.1.
 func TestAccountKeyHasRingsPKCS8Layout(t *testing.T) {
 	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	if err != nil {
@@ -144,7 +144,7 @@ func TestCloudflareAnswers(t *testing.T) {
 		{429, ``, "Cloudflare limits the requests. Try again in a few minutes."},
 		{500, `{"errors":[{"code":1,"message":"boom"}]}`, "Cloudflare answered 500 Internal Server Error: boom"},
 		{502, `nope`, "Cloudflare answered 502 Bad Gateway."},
-		{200, `[]`, "Cloudflare sent an answer Orbit cannot read."},
+		{200, `[]`, "Cloudflare sent an answer Nook cannot read."},
 	} {
 		fake.mu.Lock()
 		fake.status, fake.body = c.status, c.body

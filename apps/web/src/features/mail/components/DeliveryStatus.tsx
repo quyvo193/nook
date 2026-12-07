@@ -45,7 +45,7 @@ function StateIcon({ state, className }: { state: RecipientState; className?: st
 }
 
 const HELP =
-  'Delivered means the next mail server accepted the message. Orbit does not track whether it was opened. Delayed: the receiving server has not accepted it for more than 4 hours; Orbit keeps trying for 5 days.'
+  'Delivered means the next mail server accepted the message. Nook does not track whether it was opened. Delayed: the receiving server has not accepted it for more than 4 hours; Nook keeps trying for 5 days.'
 
 /**
  * The delivery of a sent message (§9.1 U10): one quiet line with the summary (the help text on hover). With more than

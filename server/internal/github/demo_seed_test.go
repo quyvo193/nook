@@ -18,7 +18,7 @@ func TestTheDemoSeedRunsTwiceAndAddsNotices(t *testing.T) {
 		ctx := context.Background()
 		owner := testdb.User(t, database, "owner@example.com")
 		member := testdb.User(t, database, "mia@example.com")
-		workspace := testdb.Workspace(t, database, owner, "Orbit")
+		workspace := testdb.Workspace(t, database, owner, "Nook")
 		testdb.Member(t, database, workspace, member, "member")
 		project, err := tasks.NewStore(database).CreateProject(ctx, workspace, owner, "General", "GEN", "#7c3aed", false,
 			"setup", timestamp.Now())

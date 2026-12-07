@@ -272,7 +272,7 @@ func (h *routes) sendTestPush(c *httpx.Ctx) error {
 		return err
 	}
 	notice := Notice{
-		Title: "Orbit",
+		Title: "Nook",
 		Body:  "Push notifications work on this device.",
 		URL:   "/profile/notifications",
 		Tag:   "test",

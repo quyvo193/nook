@@ -120,13 +120,13 @@ func (s *Service) importFields(ctx context.Context, r *run, workspace *Workspace
 			if failure := taskimport.FailureOf(err); failure.Kind == taskimport.Transient {
 				return failure
 			}
-			slog.Warn("Orbit import: task field refused", "import_id", r.importID.String(), "error", err)
+			slog.Warn("Nook import: task field refused", "import_id", r.importID.String(), "error", err)
 		case ok:
 			if err := s.recordLink(ctx, r, "task_field", field.ID, record.ID); err != nil {
 				return err
 			}
 		default:
-			slog.Warn("Orbit import: task field left out (gallery full or name taken)",
+			slog.Warn("Nook import: task field left out (gallery full or name taken)",
 				"import_id", r.importID.String())
 		}
 	}

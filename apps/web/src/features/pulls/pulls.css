@@ -1,7 +1,7 @@
 /*
  * Pierre Diffs writes its theme (CSS variables, color-scheme) into a <style> element inside each diff's shadow root.
- * The production CSP (style-src 'self') blocks that element. CSS variables inherit into a shadow root, so Orbit sets
- * them here, on the host element, from Orbit's own theme. Token colors are inline style attributes, which the CSP
+ * The production CSP (style-src 'self') blocks that element. CSS variables inherit into a shadow root, so Nook sets
+ * them here, on the host element, from Nook's own theme. Token colors are inline style attributes, which the CSP
  * allows (style-src-attr 'unsafe-inline'). Host styles from this sheet win over Pierre's own :host rules, so dev
  * (no CSP) and production look the same.
  */

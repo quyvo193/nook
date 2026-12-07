@@ -2,7 +2,7 @@ package doc
 
 // The converter against the BlockNote goldens in apps/server/tests/fixtures/collab (written by the web
 // test collabParity.test.ts from the real editor schema), and ReconcileBlocks on them. The goldens in
-// fixtures/collab/rust were made by the Orbit 0.5.1 server.
+// fixtures/collab/rust were made by the Nook 0.5.1 server.
 
 import (
 	"encoding/base64"
@@ -189,7 +189,7 @@ func TestGoBuiltDocumentsMatchBlockNoteStructureAndProjection(t *testing.T) {
 		if got := DocToBlocks(goDoc); !Equal(roundTrip(got), get(golden, "expected")) {
 			t.Errorf("%s: Go round trip\n go:   %s\n want: %s", name, Marshal(got), Marshal(get(golden, "expected")))
 		}
-		// The update built by Orbit 0.5.1 (checked in, read by the web test) means the same document.
+		// The update built by Nook 0.5.1 (checked in, read by the web test) means the same document.
 		stored := readFixture(t, filepath.Join(collabFixtures, "rust", name+".json"))
 		rustDoc := docFrom(t, unbase64(t, get(stored, "update")), 99)
 		if got, want := dump(goDoc), dump(rustDoc); !Equal(got, want) {
