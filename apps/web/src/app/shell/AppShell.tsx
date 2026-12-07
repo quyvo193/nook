@@ -37,7 +37,6 @@ import { Topbar } from './Topbar'
 import { UserMenu } from './UserMenu'
 import { NAV_WIDTH, PAGE_LIST_WIDTH, SidebarResizeHandle, useSidebarWidth } from './pageListWidth'
 import { MobileDock } from './MobileDock'
-import { DonationReminder } from './DonationReminder'
 import { ProfilePopoverProvider } from './ProfilePopover'
 import { NoWorkspaceShell } from './NoWorkspaceShell'
 import { setOpenPage, useAppSidebarTheme } from '@/lib/customTheme'
@@ -224,7 +223,6 @@ function Shell() {
           </ErrorBoundary>
         </div>
         <MobileDock chatBadge={chatBadge} chatUnread={chatUnread} mailBadge={mailBadge} mailEnabled={mailEnabled} />
-        {!guest && <DonationReminder />}
       </div>
 
       <SideSheet open={drawerOpen} onOpenChange={setDrawerOpen}>

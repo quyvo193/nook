@@ -105,7 +105,8 @@ type Config struct {
 	FCM *FCMConfig
 	// Instance settings from the environment: each one replaces the value saved in Admin.
 	Instance InstanceConfig
-	// ORBIT_UPDATE_CHECK=false.
+	// Unless ORBIT_UPDATE_CHECK=true. This fork turns it off by default: the check reads upstream's latest
+	// release (cdn.coollabs.io), which a server of this fork does not install.
 	NoUpdateCheck bool
 }
 
@@ -123,8 +124,9 @@ func Default() Config {
 			Attachments: "data/attachments",
 			Backups:     "backups",
 		},
-		Jobs:    JobsConfig{Concurrency: 4},
-		Uploads: UploadConfig{MaxFileBytes: 25 * 1024 * 1024, MaxRequestBytes: 100 * 1024 * 1024},
+		NoUpdateCheck: true,
+		Jobs:          JobsConfig{Concurrency: 4},
+		Uploads:       UploadConfig{MaxFileBytes: 25 * 1024 * 1024, MaxRequestBytes: 100 * 1024 * 1024},
 		RateLimits: RateLimitConfig{
 			AuthenticationPerMinute:            30,
 			RecoveryPerMinute:                  10,

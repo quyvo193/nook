@@ -38,9 +38,10 @@ files() {
 
 # "Orbit" as a word, but not in an HTTP header or user agent (X-Orbit-Signature, Orbit-Webhooks/1.0), nor in an
 # email address or host name (Me@Orbit.test, MX.Orbit.Test). A string escape before it (\nOrbit) is no letter.
-forward='s/(?:(?<![\w@.])(?<!X-)|(?<=\\[nrt]))Orbit(?![\w]|-[A-Z]|\.[A-Za-z])/Nook/g'
-reverse='s/(?:(?<![\w@.])|(?<=\\[nrt]))Nook(?![\w]|\.[A-Za-z])/Orbit/g'
-needs='(?:(?<![\w@.])(?<!X-)|(?<=\\[nrt]))Orbit(?![\w]|-[A-Z]|\.[A-Za-z])'
+# "Nook or Orbit" names both products on purpose (the import from another server): both directions keep it.
+forward='s/(?:(?<![\w@.])(?<!X-)|(?<=\\[nrt]))(?<!Nook or )Orbit(?![\w]|-[A-Z]|\.[A-Za-z])/Nook/g'
+reverse='s/(?:(?<![\w@.])|(?<=\\[nrt]))Nook(?![\w]|\.[A-Za-z]| or Orbit)/Orbit/g'
+needs='(?:(?<![\w@.])(?<!X-)|(?<=\\[nrt]))(?<!Nook or )Orbit(?![\w]|-[A-Z]|\.[A-Za-z])'
 
 case "$mode" in
   forward) files | xargs -0 perl -pi -e "$forward" ;;

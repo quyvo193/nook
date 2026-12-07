@@ -19,7 +19,7 @@ const HOME = '/settings/import/orbit'
 
 const SOURCE: FlowSource<'orbit'> = {
   kind: 'orbit',
-  title: 'Import from Nook',
+  title: 'Import from Nook or Orbit',
   chooseTitle: 'Choose what to import',
   home: HOME,
   detail: orbitImportName,
@@ -87,7 +87,7 @@ function ConnectStep() {
       <ImportBody>
         <ConnectSection
           title="Connect another Nook"
-          help="Copy projects, pages and chats from another Nook instance into this workspace. Nobody is notified."
+          help="Copy projects, pages and chats from another Nook or Orbit server into this workspace. Nobody is notified."
           intro={
             <Paragraph>
               On the other instance, open <Strong>Settings → API tokens</Strong> and create a token with <Strong>Workspace export</Strong> (owners and administrators: the whole workspace) or <Strong>Personal export</Strong> (any member: your private pages, channels and direct messages). Nook keeps the token encrypted only until the export is downloaded.

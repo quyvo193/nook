@@ -85,9 +85,13 @@ func TestAppKeyIsCanonicalBase64Of32Bytes(t *testing.T) {
 
 // Values parse with the strict rules (a leading '+', exact booleans), not like Go's strconv.
 func TestValuesParseLikeRust(t *testing.T) {
-	config, err := FromEnvironment(production(map[string]string{"ORBIT_PORT": "+8443", "ORBIT_UPDATE_CHECK": "false"}))
-	if err != nil || config.HTTP.Port != 8443 || !config.NoUpdateCheck {
+	config, err := FromEnvironment(production(map[string]string{"ORBIT_PORT": "+8443", "ORBIT_UPDATE_CHECK": "true"}))
+	if err != nil || config.HTTP.Port != 8443 || config.NoUpdateCheck {
 		t.Fatalf("%v %+v", err, config.HTTP)
+	}
+	// The fork's default: no update check without ORBIT_UPDATE_CHECK=true.
+	if config, err := FromEnvironment(production(map[string]string{})); err != nil || !config.NoUpdateCheck {
+		t.Fatalf("default: %v %v", err, config.NoUpdateCheck)
 	}
 	for key, value := range map[string]string{
 		"ORBIT_PORT":         "65536",

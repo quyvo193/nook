@@ -36,7 +36,7 @@ import {
 import { writeClipboard } from '@/lib/clipboard'
 
 const ROOT = '/settings/import/orbit'
-const TITLE = 'Import from Nook'
+const TITLE = 'Import from Nook or Orbit'
 
 const linkClass = 'text-primary underline underline-offset-2'
 
@@ -109,7 +109,7 @@ function ConnectStep({ workspaceId }: { workspaceId: string }) {
 
   return (
     <>
-      <SettingsCard title={TITLE} description="Copy projects, pages and chats from another Nook instance into this workspace. Nobody is notified.">
+      <SettingsCard title={TITLE} description="Copy projects, pages and chats from another Nook or Orbit server into this workspace. Nobody is notified.">
         <div className="flex flex-col gap-4 text-sm">
           <p className="text-muted-foreground">
             On the other instance, open <span className="font-medium text-foreground">Settings → API & MCP</span> and create a token
