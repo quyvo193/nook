@@ -10,9 +10,11 @@ Everything a deployment or a client depends on keeps its Orbit name: `ORBIT_*` s
 module, `orbit:*` browser storage keys, cookies, the `orb_` token prefix, `X-Orbit-*` headers, `orbit.test`. Do
 not rename those, and do not edit the documentation in `docs/` for the name.
 
-`scripts/nook-rebrand.sh` does the rename (and lists what it leaves alone). To merge upstream: run
-`scripts/nook-rebrand.sh --reverse` and commit, merge `upstream/main`, then run `scripts/nook-rebrand.sh` and commit.
-`scripts/nook-rebrand.sh --check` fails when a file still says Orbit. The logo is the pixel arch in
+`scripts/nook-rebrand.sh` does the rename (and lists what it leaves alone); `--check` fails when a file still says
+Orbit. The fork keeps following upstream: merge it with `scripts/nook-merge-upstream.sh` (never with a plain
+`git merge upstream/main`, which conflicts in each renamed line). The script reverses the rename, merges, renames
+again and records one merge commit. Then run the tests, as upstream's changes are new code here. A test that derives
+a value from the name (a search for `orb`, a project key `ORBIT`) needs its expected value changed by hand. The logo is the pixel arch in
 `apps/web/public/logo.svg`; the loaders (`index.html`, `OrbitLoader` on web and mobile) and the PNG icons draw the
 same mark.
 
