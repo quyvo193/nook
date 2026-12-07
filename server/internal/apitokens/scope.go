@@ -5,16 +5,19 @@ package apitokens
 import "strings"
 
 // Scope is ApiTokenScope: what a credential may do. API tokens and OAuth grants use the same names; tasks:write
-// includes tasks:read, docs:write includes docs:read, and mail:write includes mail:read.
+// includes tasks:read, docs:write includes docs:read, chat:write includes chat:read, and mail:write includes
+// mail:read.
 type Scope string
 
 const (
-	TasksRead               Scope = "tasks:read"
-	TasksWrite              Scope = "tasks:write"
-	TasksImport             Scope = "tasks:import"
-	DocsRead                Scope = "docs:read"
-	DocsWrite               Scope = "docs:write"
-	ChatRead                Scope = "chat:read"
+	TasksRead   Scope = "tasks:read"
+	TasksWrite  Scope = "tasks:write"
+	TasksImport Scope = "tasks:import"
+	DocsRead    Scope = "docs:read"
+	DocsWrite   Scope = "docs:write"
+	ChatRead    Scope = "chat:read"
+	// ChatWrite posts messages as a bot named after the credential, never as its creator.
+	ChatWrite               Scope = "chat:write"
 	MailRead                Scope = "mail:read"
 	MailWrite               Scope = "mail:write"
 	WorkspaceExport         Scope = "workspace:export"
@@ -23,8 +26,8 @@ const (
 )
 
 // AllScopes is ApiTokenScope::ALL, the canonical order.
-var AllScopes = [...]Scope{TasksRead, TasksWrite, TasksImport, DocsRead, DocsWrite, ChatRead, MailRead, MailWrite,
-	WorkspaceExport, WorkspaceExportPersonal, WebhooksManage}
+var AllScopes = [...]Scope{TasksRead, TasksWrite, TasksImport, DocsRead, DocsWrite, ChatRead, ChatWrite, MailRead,
+	MailWrite, WorkspaceExport, WorkspaceExportPersonal, WebhooksManage}
 
 func (s Scope) String() string { return string(s) }
 

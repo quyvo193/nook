@@ -13,7 +13,7 @@ workspace without your data leaving your server.
 - **Chat**: channels, direct messages, threads, files, and search.
 - **Mail**: shared mail client (in progress, mock data).
 - **AI**: [MCP server](docs/mcp.md) with OAuth. Read and write tasks and docs,
-  read chat. Set it up in **Account settings → Agentic**.
+  read chat and post in channels as a bot. Set it up in **Account settings → Agentic**.
 - **Admin**: workspaces, members, roles, API tokens, audit log, email, rate
   limits, storage, and workspace export.
 - **Backups**: scheduled, verified backups to S3, with restore of single pages

@@ -22,7 +22,7 @@ import (
 
 const scope = "tasks:read"
 
-var scopes = []string{"tasks:read", "tasks:write", "docs:read", "docs:write", "chat:read", "mail:read", "mail:write"}
+var scopes = []string{"tasks:read", "tasks:write", "docs:read", "docs:write", "chat:read", "chat:write", "mail:read", "mail:write"}
 
 func validScopes(value string) bool {
 	if value == "" || len(value) >= 128 {

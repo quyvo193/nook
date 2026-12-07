@@ -83,7 +83,7 @@ export function tokenResources(serviceAccount: boolean): ScopeResource[] {
   return [
     { name: 'Tasks', hint: 'In the selected projects. Write includes delete.', read: 'tasks:read', write: 'tasks:write' },
     { name: 'Docs', hint: 'Including your private docs', read: 'docs:read', write: 'docs:write', disabled: serviceAccount },
-    { name: 'Chat', hint: 'Including your private channels and DMs. Read only.', read: 'chat:read', disabled: serviceAccount },
+    { name: 'Chat', hint: 'Reads include your private channels and DMs. Write posts in your channels as a bot with the name of this token, never as you.', read: 'chat:read', write: 'chat:write', disabled: serviceAccount },
     { name: 'Mail', hint: 'Your mailboxes, drafts and mail settings. Write includes sending mail.', read: 'mail:read', write: 'mail:write', disabled: serviceAccount },
   ]
 }

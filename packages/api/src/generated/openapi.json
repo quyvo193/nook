@@ -978,6 +978,179 @@
             "bearerAuth": []
           }
         ]
+      },
+      "post": {
+        "tags": [
+          "public-api"
+        ],
+        "summary": "Post a message as a bot",
+        "description": "Scope: `chat:write`. Posts into a channel that the token's member is in, or as a reply in one of its threads (`thread_root_id`). The message is a bot message with the token's name (`bot.name`): it never shows as written by the member, and it is unread for every member. Direct messages are refused. A body over the instance's message limit is refused, not cut.",
+        "operationId": "public_post_message",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "description": "The token's workspace, from `GET /me`.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "conversation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Orbit-Contract",
+            "in": "header",
+            "description": "Frontend contract identifier. Unsupported values return contract_mismatch; current value: orbit-api-v1.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicPostChatMessageBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The new message, with `bot` set",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageRecord"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_proxy_headers, invalid_request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "workspace_read_only",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "insufficient_scope, origin_forbidden, workspace_action_forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "contract_mismatch",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "request_too_large",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limit_exceeded",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "internal_error or another documented stable code",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/public/v1/workspaces/{workspace_id}/chat/search": {
@@ -107250,7 +107423,7 @@
       },
       "ApiTokenScope": {
         "type": "string",
-        "description": "What a credential may do. API tokens and OAuth grants use the same names; `tasks:write`\nincludes `tasks:read`, `docs:write` includes `docs:read`, and `mail:write` includes\n`mail:read`. The two export scopes are for personal API tokens only, each as the token's only\nscope (see [`ApiTokenScope::export_mode`]). `webhooks:manage` is for personal tokens only.",
+        "description": "What a credential may do. API tokens and OAuth grants use the same names; `tasks:write`\nincludes `tasks:read`, `docs:write` includes `docs:read`, `chat:write` includes `chat:read`, and\n`mail:write` includes `mail:read`. `chat:write` posts as a bot named after the credential. The two export scopes are for personal API tokens only, each as the token's only\nscope (see [`ApiTokenScope::export_mode`]). `webhooks:manage` is for personal tokens only.",
         "enum": [
           "tasks:read",
           "tasks:write",
@@ -107258,6 +107431,7 @@
           "docs:read",
           "docs:write",
           "chat:read",
+          "chat:write",
           "mail:read",
           "mail:write",
           "workspace:export",
@@ -130087,6 +130261,26 @@
             "type": "string"
           }
         }
+      },
+      "PublicPostChatMessageBody": {
+        "type": "object",
+        "required": [
+          "body"
+        ],
+        "properties": {
+          "body": {
+            "type": "string",
+            "description": "The message as Markdown, up to the instance's message limit. Mention a member with\n`<@user id>` and a channel with `<#conversation id>`; `<!channel>` and `<!here>` notify the channel."
+          },
+          "thread_root_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Reply in the thread of this root message, from\n`GET /chat/conversations/{conversation_id}/messages`. Without it the message is a root message."
+          }
+        },
+        "additionalProperties": false
       },
       "PublicPreviewDatabaseFormulaBody": {
         "type": "object",

@@ -193,11 +193,11 @@ export type ApiTokenRecord = {
 
 /**
  * What a credential may do. API tokens and OAuth grants use the same names; `tasks:write`
- * includes `tasks:read`, `docs:write` includes `docs:read`, and `mail:write` includes
- * `mail:read`. The two export scopes are for personal API tokens only, each as the token's only
+ * includes `tasks:read`, `docs:write` includes `docs:read`, `chat:write` includes `chat:read`, and
+ * `mail:write` includes `mail:read`. `chat:write` posts as a bot named after the credential. The two export scopes are for personal API tokens only, each as the token's only
  * scope (see [`ApiTokenScope::export_mode`]). `webhooks:manage` is for personal tokens only.
  */
-export type ApiTokenScope = 'tasks:read' | 'tasks:write' | 'tasks:import' | 'docs:read' | 'docs:write' | 'chat:read' | 'mail:read' | 'mail:write' | 'workspace:export' | 'workspace:export:personal' | 'webhooks:manage';
+export type ApiTokenScope = 'tasks:read' | 'tasks:write' | 'tasks:import' | 'docs:read' | 'docs:write' | 'chat:read' | 'chat:write' | 'mail:read' | 'mail:write' | 'workspace:export' | 'workspace:export:personal' | 'webhooks:manage';
 
 export type ApnsDeviceBody = {
     /**
@@ -9808,6 +9808,19 @@ export type PublicPerson = {
     name: string;
 };
 
+export type PublicPostChatMessageBody = {
+    /**
+     * The message as Markdown, up to the instance's message limit. Mention a member with
+     * `<@user id>` and a channel with `<#conversation id>`; `<!channel>` and `<!here>` notify the channel.
+     */
+    body: string;
+    /**
+     * Reply in the thread of this root message, from
+     * `GET /chat/conversations/{conversation_id}/messages`. Without it the message is a root message.
+     */
+    thread_root_id?: string | null;
+};
+
 export type PublicPreviewDatabaseFormulaBody = {
     /**
      * The expression, as a formula property's `config.expression`; `prop("…")` takes a
@@ -13701,6 +13714,83 @@ export type PublicListMessagesResponses = {
 };
 
 export type PublicListMessagesResponse = PublicListMessagesResponses[keyof PublicListMessagesResponses];
+
+export type PublicPostMessageData = {
+    body: PublicPostChatMessageBody;
+    headers?: {
+        /**
+         * Frontend contract identifier. Unsupported values return contract_mismatch; current value: orbit-api-v1.
+         */
+        'X-Orbit-Contract'?: string;
+    };
+    path: {
+        /**
+         * The token's workspace, from `GET /me`.
+         */
+        workspace_id: string;
+        conversation_id: string;
+    };
+    query?: never;
+    url: '/api/public/v1/workspaces/{workspace_id}/chat/conversations/{conversation_id}/messages';
+};
+
+export type PublicPostMessageErrors = {
+    /**
+     * invalid_proxy_headers, invalid_request
+     */
+    400: Problem;
+    /**
+     * unauthorized
+     */
+    401: Problem;
+    /**
+     * workspace_read_only
+     */
+    402: Problem;
+    /**
+     * insufficient_scope, origin_forbidden, workspace_action_forbidden
+     */
+    403: Problem;
+    /**
+     * not_found
+     */
+    404: Problem;
+    /**
+     * contract_mismatch
+     */
+    409: Problem;
+    /**
+     * request_too_large
+     */
+    413: Problem;
+    /**
+     * rate_limit_exceeded
+     */
+    429: Problem;
+    /**
+     * internal_error
+     */
+    500: Problem;
+    /**
+     * service_unavailable
+     */
+    503: Problem;
+    /**
+     * internal_error or another documented stable code
+     */
+    default: Problem;
+};
+
+export type PublicPostMessageError = PublicPostMessageErrors[keyof PublicPostMessageErrors];
+
+export type PublicPostMessageResponses = {
+    /**
+     * The new message, with `bot` set
+     */
+    201: MessageRecord;
+};
+
+export type PublicPostMessageResponse = PublicPostMessageResponses[keyof PublicPostMessageResponses];
 
 export type PublicSearchMessagesData = {
     body?: never;

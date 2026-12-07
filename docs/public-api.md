@@ -54,7 +54,7 @@ disables the service account; its past work keeps its
 name. A new token with the same service-account name enables it again. The
 GitHub integration's service account (named `GitHub`) is never disabled this way.
 A service-account token can use tasks only, not docs, chat or mail. Orbit refuses to create a
-service-account token with `docs:read`, `docs:write`, `chat:read`, `mail:read` or `mail:write` (`422`). Its writes show the service account as the author:
+service-account token with `docs:read`, `docs:write`, `chat:read`, `chat:write`, `mail:read` or `mail:write` (`422`). Its writes show the service account as the author:
 as the creator of the tasks that it makes, and as the author of its comments.
 Its writes do not send notifications (assignments and mentions), because no
 member made them.
@@ -77,15 +77,16 @@ scopes and a webhook scope, which MCP does not use.
 | `tasks:import` | Tasks: **Write** with **Import mode** | With `tasks:write`: the import fields of new tasks and comments. See [Import from another tool](#import-from-another-tool). |
 | `docs:read` | Docs: **Read** | `GET /docs`, `GET /docs/trash`, `GET /teamspaces`, `GET /docs/{page_id}`, `GET /docs/{page_id}/comments`, `GET /docs/{page_id}/versions`, `GET /docs/{page_id}/versions/{version_id}`, `GET /docs/{page_id}/database`, `POST /docs/{page_id}/database/query`, `GET /docs/{page_id}/database/views` and `…/views/{view_id}` |
 | `docs:write` | Docs: **Write** | `POST /docs`, `PATCH /docs/{page_id}`, `POST /docs/{page_id}/move`, `DELETE /docs/{page_id}`, `POST /docs/{page_id}/restore`, `POST /docs/{page_id}/comments`, `POST /docs/{page_id}/rows`, `PATCH /docs/{page_id}/rows/{row_id}`, `POST /docs/{page_id}/rows/trash`, `POST /databases`, the schema, view and linked view endpoints under `/docs/{page_id}/database` |
-| `chat:read` | Chat: **Read** | `GET /chat/conversations`, `GET /chat/conversations/{conversation_id}/messages`, `GET /chat/threads/{message_id}`, `GET /chat/search`. Chat has no write endpoint: a bot that reads and writes one channel uses a [chat webhook with events](chat-webhooks.md#events). |
+| `chat:read` | Chat: **Read** | `GET /chat/conversations`, `GET /chat/conversations/{conversation_id}/messages`, `GET /chat/threads/{message_id}`, `GET /chat/search` |
+| `chat:write` | Chat: **Write** | `POST /chat/conversations/{conversation_id}/messages`: post as a bot with the token's name. A bot without a member behind it uses a [chat webhook with events](chat-webhooks.md#events). |
 | `mail:read` | Mail: **Read** | `GET /mail/mailboxes`, `GET /mail/threads`, `GET /mail/threads/{thread_id}`, `GET /mail/search`, `GET /mail/counts`, `GET /mail/attachments/{attachment_id}`, `GET /mail/drafts`, `GET /mail/drafts/{draft_id}`, `POST /mail/drafts/{draft_id}/check`, `GET /mail/outbound`, `GET /mail/labels`, `GET /mail/contacts`, `GET /mail/from-addresses`, `GET /mail/signatures/{address_id}`, `GET /mail/snippets`, `GET /mail/settings`, `GET /mail/mailboxes/{mailbox_id}/vacation` |
 | `mail:write` | Mail: **Write** | Change threads (`PATCH /mail/threads/{thread_id}`, `POST /mail/threads/bulk`), create, change, delete and **send** drafts, draft files, cancel a send, change labels, signatures, snippets, settings and vacation replies. See [Mail](#mail). |
 | `workspace:export` | **Workspace export** | `POST /exports` with `mode: "full"`, `GET /exports/{export_id}`, `GET /exports/{export_id}/download` |
 | `workspace:export:personal` | **Personal export** | The same, with `mode: "personal"` |
 | `webhooks:manage` | **Manage webhooks** | The `/webhooks` endpoints. See [Webhooks](#webhooks). |
 
-`tasks:write` includes `tasks:read`, `docs:write` includes `docs:read`, and `mail:write` includes
-`mail:read`.
+`tasks:write` includes `tasks:read`, `docs:write` includes `docs:read`, `chat:write` includes
+`chat:read`, and `mail:write` includes `mail:read`.
 `GET /me` works with each valid token.
 
 An export scope must be the only scope of a personal token: Orbit refuses a
@@ -1191,8 +1192,17 @@ web page for people; `POST …/rows` writes every property).
 
 ### Chat
 
-Chat is read-only and shows only the conversations that the token's creator can see. A bot that
-writes uses a [chat webhook](chat-webhooks.md).
+Chat shows only the conversations that the token's creator can see. A token with `chat:write` posts
+as a bot; a bot without a member behind it uses a [chat webhook](chat-webhooks.md).
+
+`POST /workspaces/{workspace_id}/chat/conversations/{conversation_id}/messages`. Scope: `chat:write`.
+Body: `{body, thread_root_id?}`. `body` is Markdown, up to the instance's message limit (a longer
+body is `400`, not cut). `thread_root_id` replies in the thread of that root message. Returns `201`
+with the message. The message is a bot message: `bot.name` is the token's name, and the caller
+cannot set another one, so a message never shows as written by the token's creator. It is unread
+for every member. The creator must be a member of the channel, the channel must not be archived
+(`403`), and a direct message is refused (`403`). A conversation that the creator cannot see is
+`404`.
 
 `GET /workspaces/{workspace_id}/chat/conversations`. Scope: `chat:read`. Every visible
 conversation, on one page. Item: `{id, kind, name, topic, category_id, position, member_ids,
