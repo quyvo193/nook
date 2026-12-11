@@ -19,3 +19,4 @@ node_modules
 marketing/releases/*/build/
 marketing/releases/*/*.mp4
 /orbit
+deploy/nook/.env
