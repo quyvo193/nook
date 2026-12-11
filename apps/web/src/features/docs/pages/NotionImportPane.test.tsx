@@ -335,7 +335,7 @@ test('done: database notes read as sentences; other kinds stay in the lists', as
       )
   })
   expect(await view.findByText('2 Notion databases became Nook databases with properties, views and rows.')).toBeTruthy()
-  expect(view.getByText('1 row was not imported: an Nook database holds at most 5,000 rows.')).toBeTruthy()
+  expect(view.getByText('1 row was not imported: an Nook database holds at most 50,000 rows.')).toBeTruthy()
   expect(view.getByText('1 formula property was imported as fixed values (Nook does not recompute them).')).toBeTruthy()
   expect(view.getByText('3 people in person properties have no Nook member with the same email and were left out.')).toBeTruthy()
   expect(view.getByText('Views imported as tables (Nook has table and board views only): calendar (2), gallery (1).')).toBeTruthy()

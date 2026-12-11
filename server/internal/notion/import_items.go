@@ -579,7 +579,7 @@ func (s *NotionImportService) createRow(ic *itemContext, it *item, pageID, datab
 		if err := s.saveProgress(ic.db, ic.importID, report, 0, 0); err != nil {
 			return err
 		}
-		return pageFailure("The database already holds 5,000 rows, the most Nook allows.")
+		return pageFailure("The database already holds 50,000 rows, the most Nook allows.")
 	}
 	return rowFailure(err)
 }
