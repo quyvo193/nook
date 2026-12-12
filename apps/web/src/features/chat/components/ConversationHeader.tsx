@@ -14,6 +14,7 @@ import type { ChatPane } from '@/features/chat/chatRoutes'
 import { EditChannelDialog } from '@/features/chat/components/dialogs/EditChannelDialog'
 import { conversationTitle, dmProfilePerson } from '@/features/chat/lib/sidebar'
 import { useChatLocation, useChatNavigation, useOpenPane } from '@/features/chat/useChatNavigation'
+import { HuddleButton } from '@/features/huddles/HuddleButton'
 import { useMembers } from '@/features/workspaces/api'
 import { ChatBackLink } from './sidebar/ChatRow'
 import { ConversationIcon } from './sidebar/ConversationIcon'
@@ -143,6 +144,7 @@ export function ConversationHeader({ conversation }: { conversation: Conversatio
             <Search4 size={20} />
           </Button>
         </Tip>
+        <HuddleButton conversation={conversation} title={title} workspaceId={workspaceId} />
         <PaneToggle label="Threads" pressed={openPane === 'threads'} className="max-[899px]:hidden" onToggle={toggle('threads')}>
           <Layer size={20} />
         </PaneToggle>

@@ -3628,6 +3628,42 @@ export type HookMessages = {
     ok: boolean;
 };
 
+/**
+ * What a client needs to join a conversation's call: the LiveKit URL and a token for its room.
+ */
+export type HuddleJoin = {
+    room: string;
+    token: string;
+    url: string;
+};
+
+/**
+ * The calls going on in the conversations the caller can read.
+ */
+export type HuddleList = {
+    /**
+     * Whether this server has calls (ORBIT_LIVEKIT_*).
+     */
+    enabled: boolean;
+    huddles: Array<HuddleRecord>;
+};
+
+/**
+ * A person in a call.
+ */
+export type HuddleParticipant = {
+    joined_at: number;
+    user_id: string;
+};
+
+/**
+ * The call of one conversation; no participants when nobody is in it.
+ */
+export type HuddleRecord = {
+    conversation_id: string;
+    participants: Array<HuddleParticipant>;
+};
+
 export type ImportDatabaseCsvBody = {
     /**
      * One per CSV column, in order (at most 100). Exactly one maps to the title property.
@@ -37809,6 +37845,132 @@ export type ListChatPinsResponses = {
 
 export type ListChatPinsResponse = ListChatPinsResponses[keyof ListChatPinsResponses];
 
+export type JoinChatHuddleData = {
+    body?: never;
+    headers?: {
+        /**
+         * Frontend contract identifier. Unsupported values return contract_mismatch; current value: orbit-api-v1.
+         */
+        'X-Orbit-Contract'?: string;
+    };
+    path: {
+        workspace_id: string;
+        conversation_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/chat/conversations/{conversation_id}/huddle/join';
+};
+
+export type JoinChatHuddleErrors = {
+    /**
+     * invalid_proxy_headers
+     */
+    400: TaskProblem;
+    /**
+     * authentication_required
+     */
+    401: TaskProblem;
+    /**
+     * origin_forbidden, chat_forbidden
+     */
+    403: TaskProblem;
+    /**
+     * chat_not_found
+     */
+    404: TaskProblem;
+    /**
+     * contract_mismatch
+     */
+    409: TaskProblem;
+    /**
+     * request_too_large
+     */
+    413: TaskProblem;
+    /**
+     * validation_failed
+     */
+    422: TaskProblem;
+    /**
+     * internal_error
+     */
+    500: TaskProblem;
+    /**
+     * internal_error or another documented stable code
+     */
+    default: TaskProblem;
+};
+
+export type JoinChatHuddleError = JoinChatHuddleErrors[keyof JoinChatHuddleErrors];
+
+export type JoinChatHuddleResponses = {
+    200: HuddleJoin;
+};
+
+export type JoinChatHuddleResponse = JoinChatHuddleResponses[keyof JoinChatHuddleResponses];
+
+export type SyncChatHuddleData = {
+    body?: never;
+    headers?: {
+        /**
+         * Frontend contract identifier. Unsupported values return contract_mismatch; current value: orbit-api-v1.
+         */
+        'X-Orbit-Contract'?: string;
+    };
+    path: {
+        workspace_id: string;
+        conversation_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/chat/conversations/{conversation_id}/huddle/sync';
+};
+
+export type SyncChatHuddleErrors = {
+    /**
+     * invalid_proxy_headers
+     */
+    400: TaskProblem;
+    /**
+     * authentication_required
+     */
+    401: TaskProblem;
+    /**
+     * origin_forbidden, chat_forbidden
+     */
+    403: TaskProblem;
+    /**
+     * chat_not_found
+     */
+    404: TaskProblem;
+    /**
+     * contract_mismatch
+     */
+    409: TaskProblem;
+    /**
+     * request_too_large
+     */
+    413: TaskProblem;
+    /**
+     * validation_failed
+     */
+    422: TaskProblem;
+    /**
+     * internal_error
+     */
+    500: TaskProblem;
+    /**
+     * internal_error or another documented stable code
+     */
+    default: TaskProblem;
+};
+
+export type SyncChatHuddleError = SyncChatHuddleErrors[keyof SyncChatHuddleErrors];
+
+export type SyncChatHuddleResponses = {
+    200: HuddleRecord;
+};
+
+export type SyncChatHuddleResponse = SyncChatHuddleResponses[keyof SyncChatHuddleResponses];
+
 export type PlaceChatChannelData = {
     body: ChatPlaceBody;
     headers?: {
@@ -38692,6 +38854,60 @@ export type OpenChatDmResponses = {
 };
 
 export type OpenChatDmResponse = OpenChatDmResponses[keyof OpenChatDmResponses];
+
+export type ListChatHuddlesData = {
+    body?: never;
+    headers?: {
+        /**
+         * Frontend contract identifier. Unsupported values return contract_mismatch; current value: orbit-api-v1.
+         */
+        'X-Orbit-Contract'?: string;
+    };
+    path: {
+        workspace_id: string;
+    };
+    query?: never;
+    url: '/api/v1/workspaces/{workspace_id}/chat/huddles';
+};
+
+export type ListChatHuddlesErrors = {
+    /**
+     * invalid_proxy_headers
+     */
+    400: TaskProblem;
+    /**
+     * authentication_required
+     */
+    401: TaskProblem;
+    /**
+     * chat_not_found
+     */
+    404: TaskProblem;
+    /**
+     * contract_mismatch
+     */
+    409: TaskProblem;
+    /**
+     * request_too_large
+     */
+    413: TaskProblem;
+    /**
+     * internal_error
+     */
+    500: TaskProblem;
+    /**
+     * internal_error or another documented stable code
+     */
+    default: TaskProblem;
+};
+
+export type ListChatHuddlesError = ListChatHuddlesErrors[keyof ListChatHuddlesErrors];
+
+export type ListChatHuddlesResponses = {
+    200: HuddleList;
+};
+
+export type ListChatHuddlesResponse = ListChatHuddlesResponses[keyof ListChatHuddlesResponses];
 
 export type ListChatEmojiData = {
     body?: never;

@@ -330,10 +330,12 @@ func addSecurityHeaders(header http.Header, secure bool, csp cspSources, custom 
 		}
 		frameSource.WriteString(" " + origin)
 	}
+	// Nook: the LiveKit server and the devices of calls, when they are set up (security_calls.go).
+	connectSource, devices := callPolicy()
 	// A handler that sets its own policy keeps it (the sandboxed mail view document).
 	_, handlerPolicy := header["Content-Security-Policy"]
 	if !handlerPolicy {
-		header.Set("Content-Security-Policy", "default-src 'self'; "+scriptSource+
+		header.Set("Content-Security-Policy", "default-src 'self'; "+connectSource+scriptSource+
 			"style-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src-attr 'unsafe-inline'; "+
 			"img-src 'self' data: blob: https:; frame-src 'self'"+frameSource.String()+
 			" blob: https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' https:; "+
@@ -347,7 +349,7 @@ func addSecurityHeaders(header http.Header, secure bool, csp cspSources, custom 
 	if _, ok := header["Referrer-Policy"]; !ok {
 		header.Set("Referrer-Policy", "strict-origin-when-cross-origin")
 	}
-	header.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()")
+	header.Set("Permissions-Policy", devices+", geolocation=(), payment=()")
 	if secure {
 		header.Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
 	}

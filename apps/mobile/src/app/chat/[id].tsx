@@ -17,6 +17,7 @@ import { useChatStates, useConversations, useMembers, usePeople } from '../../qu
 import { useTheme } from '../../theme'
 import { Avatar, Button, ErrorView, Icon, IconButton, LoadingView, KeyboardSpace, SafeAreaView, Text } from '../../ui'
 import { useShownPresence } from '../../components/chat/Pane'
+import { HuddlePill } from '../../components/huddles/HuddlePill'
 
 /**
  * A conversation on a phone, painted on the card surface like the web. `?message=` opens it around that message (a
@@ -92,6 +93,7 @@ export default function ConversationScreen() {
             {name}
           </Text>
         </View>
+        <HuddlePill conversationId={id} />
         <View className="flex-row gap-0.5">
           {/* the web's `size={20}` loses to the button's svg `size-4`: 16px */}
           <IconButton icon="search" label="Search" size={32} iconSize={16} color={colors.mutedForeground} onPress={() => router.push(`/chat/${id}/search`)} />

@@ -8,6 +8,7 @@ import type { Conversation } from '@/features/chat/api/types'
 import { conversationPath } from '@/features/chat/chatRoutes'
 import { useHasDraft } from '@/features/chat/lib/drafts'
 import { conversationBadge, conversationTitle } from '@/features/chat/lib/sidebar'
+import { HuddleMark } from '@/features/huddles/HuddleMark'
 import type { User } from '@/features/workspaces/models'
 import { ChatRow, ChatRowEnd, ChatRowLink, ChatRowName, CountBadge, UnreadMarker } from './ChatRow'
 import { ConversationIcon } from './ConversationIcon'
@@ -81,6 +82,7 @@ export function ConversationRow({
           <ConversationIcon conversation={conversation} people={people} currentUserId={currentUserId} size={conversation.kind === 'dm' ? 20 : 18} />
         )}
         <ChatRowName>{title}</ChatRowName>
+        <HuddleMark conversationId={conversation.id} workspaceId={workspaceId} />
       </ChatRowLink>
       <ChatRowEnd>
         <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>

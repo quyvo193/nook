@@ -16,6 +16,10 @@ services:
       ORBIT_DATABASE_URL: postgres://orbit:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/nook/.env}@postgres:5432/orbit?sslmode=disable
       # Off, hourly or daily. Backups go to the orbit-backups volume, or to S3 once a bucket is saved in Admin → Storage.
       ORBIT_AUTOMATIC_BACKUPS: ${NOOK_AUTOMATIC_BACKUPS:-daily}
+      # Calls (huddles) through LiveKit: all three in deploy/nook/.env, or none (calls off). Empty means unset.
+      ORBIT_LIVEKIT_URL: ${ORBIT_LIVEKIT_URL:-}
+      ORBIT_LIVEKIT_API_KEY: ${ORBIT_LIVEKIT_API_KEY:-}
+      ORBIT_LIVEKIT_API_SECRET: ${ORBIT_LIVEKIT_API_SECRET:-}
     depends_on:
       postgres:
         condition: service_healthy

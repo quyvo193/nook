@@ -8,6 +8,7 @@ import { useCommand } from '@/shortcuts/useCommand'
 import { useContext, useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react'
 import { useWorkspaceEvents } from '@/features/realtime/useWorkspaceEvents'
 import { ChatProvider } from '@/features/chat/api/ChatProvider'
+import { HuddleProvider } from '@/features/huddles/HuddleProvider'
 import { emitMailEvent, resyncMail } from '@/features/mail/api/events'
 import { useMailInboxUnread } from '@/features/mail/api/queries'
 import { useMailEnabled } from '@/features/mail/enabled'
@@ -65,7 +66,10 @@ function WorkspaceShell() {
     <ShortcutProvider overrides={overrides}>
       {/* mail shares the live socket: app/ wires its handlers, so chat does not import mail */}
       <ChatProvider enabled={chatEnabled} onMailEvent={emitMailEvent} onResync={resyncMail}>
-        <Shell />
+        {/* calls of chat conversations (Nook): the panel of the current call floats over every page */}
+        <HuddleProvider>
+          <Shell />
+        </HuddleProvider>
       </ChatProvider>
     </ShortcutProvider>
   )

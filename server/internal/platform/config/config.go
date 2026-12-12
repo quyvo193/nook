@@ -103,6 +103,8 @@ type Config struct {
 	APNS *APNSConfig
 	// Native Android pushes (ORBIT_FCM_SERVICE_ACCOUNT); nil when it is not set.
 	FCM *FCMConfig
+	// Calls through LiveKit (ORBIT_LIVEKIT_*, livekit.go); nil when calls are off.
+	LiveKit *LiveKitConfig
 	// Instance settings from the environment: each one replaces the value saved in Admin.
 	Instance InstanceConfig
 	// Unless ORBIT_UPDATE_CHECK=true. This fork turns it off by default: the check reads upstream's latest
@@ -872,7 +874,7 @@ func applyEnvironment(config *Config, env map[string]string) error {
 					break
 				}
 			}
-			if isInstanceKey(key) {
+			if isInstanceKey(key) || isLiveKitKey(key) {
 				// Read below, as a group.
 				break
 			}
@@ -892,6 +894,9 @@ func applyEnvironment(config *Config, env map[string]string) error {
 		return err
 	}
 	if config.Instance, err = instanceFromEnvironment(env); err != nil {
+		return err
+	}
+	if config.LiveKit, err = liveKitFromEnvironment(env); err != nil {
 		return err
 	}
 	if config.Billing != nil && config.Instance.RegistrationOpen != nil && *config.Instance.RegistrationOpen &&

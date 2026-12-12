@@ -51,6 +51,7 @@ import {
   updateChatState,
 } from '@orbit/api/generated/sdk.gen'
 import type { ChatEvent as WireEvent, ChatFileRecord } from '@orbit/api/generated/types.gen'
+import { emitHuddleSignal, isHuddleSignal } from '@/features/huddles/signals'
 import type { Notice } from '@/features/realtime/notify'
 import type { PresenceEntry, PresenceMap } from '@/features/realtime/presence'
 import { shrinkUpload } from '@/lib/shrinkUpload'
@@ -200,7 +201,9 @@ export function createHttpChatClient(options: HttpChatClientOptions): ChatClient
           options.onMailEvent?.(event)
         } else if (topic === 'chat') {
           const wire = event as WireEvent | WireTyping
-          if (wire.type === 'typing') {
+          if (isHuddleSignal(wire)) {
+            emitHuddleSignal(workspaceId, wire)
+          } else if (wire.type === 'typing') {
             emit({ type: 'typing', conversationId: wire.conversation_id, threadRootId: wire.thread_root_id, userId: wire.user_id })
           } else {
             emit(toEvent(wire, me))

@@ -49,6 +49,21 @@ Nook works without SMTP. In **Settings → Members**, enter the email, pick the 
 it through chat. A person who forgot their password gets a link from the root user: **Admin → Users → Manage →
 Create password recovery link** (valid 30 minutes). Once SMTP is set in **Admin → System email**, Nook can send both.
 
+## Calls
+
+Chat conversations get calls (huddles: voice, camera, screen sharing) once Nook has a LiveKit server. Audio and
+video go between the browsers and LiveKit; Nook only signs the join tokens.
+
+1. Create a project in [LiveKit Cloud](https://cloud.livekit.io) (the free plan is enough for a small team), or run
+   your own LiveKit server.
+2. In the project's **Settings → API keys**, create a key. Put the URL (`wss://…livekit.cloud`), the key and the
+   secret in `deploy/nook/.env` as `ORBIT_LIVEKIT_URL`, `ORBIT_LIVEKIT_API_KEY` and `ORBIT_LIVEKIT_API_SECRET`.
+3. In **Settings → Webhooks**, add `https://<your domain>/api/v1/livekit/webhook` with the same key. Without it,
+   the list of who is in a call is still correct, but up to a minute late when somebody closes the tab.
+4. `deploy/nook/nook.sh up`.
+
+The mobile app shows who is in a call; joining from the app comes later.
+
 ## Backups
 
 Nook makes a backup every day (`NOOK_AUTOMATIC_BACKUPS` in `deploy/nook/.env`) in the `orbit-backups` volume.
