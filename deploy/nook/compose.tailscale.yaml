@@ -1,0 +1,15 @@
+# Tailscale Serve instead of Caddy: for a machine in your tailnet, without a domain or open ports.
+# nook.sh adds this file when deploy/nook/.env has NOOK_PROXY=tailscale (see deploy/nook/README.md).
+# Tailscale on the host gives HTTPS at https://<machine>.<tailnet>.ts.net and forwards to 127.0.0.1:8080:
+#   tailscale serve --bg http://127.0.0.1:8080
+services:
+  orbit:
+    # Only this machine reaches the port; Tailscale Serve forwards to it.
+    ports: ['127.0.0.1:${NOOK_PORT:-8080}:8080']
+    environment:
+      # Docker's port forward reaches the container from the network's gateway (172.30.0.1), so Nook trusts the
+      # forwarding headers of Tailscale Serve from there. Only processes on this machine can use that port.
+      ORBIT_TRUSTED_PROXIES: 127.0.0.1/32,172.30.0.1/32
+  proxy:
+    # Caddy does not start (no service lists this profile).
+    profiles: [caddy]

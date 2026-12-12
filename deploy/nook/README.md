@@ -25,6 +25,24 @@ restored database cannot read its saved secrets.
 
 The root account is the only one that opens Admin. Check `https://<domain>/health/ready`.
 
+## In your tailnet, without a domain
+
+On a machine in your [Tailscale](https://tailscale.com) network (a Mac mini at home, an office server), Tailscale
+Serve gives HTTPS at `https://<machine>.<tailnet>.ts.net` and Caddy does not run. Only devices in your tailnet reach
+it; share the machine with others in the Tailscale admin console (**Share**).
+
+```sh
+deploy/nook/nook.sh init --tailscale   # the domain is this machine's tailnet name; adds NOOK_PROXY=tailscale
+deploy/nook/nook.sh up
+deploy/nook/nook.sh serve              # tailscale serve --bg http://127.0.0.1:8080
+deploy/nook/nook.sh setup-url
+```
+
+The tailnet needs HTTPS certificates (admin console → DNS → HTTPS Certificates); `serve` prints a link when they
+are off. Nook listens on `127.0.0.1:8080` (`NOOK_PORT`). The machine must not sleep: on macOS, check
+`pmset -g` (`sleep 0`), and let Docker start at login. To move to a server with a domain later, restore a backup
+there (both use Postgres) and keep the same `ORBIT_APP_KEY`.
+
 ## Members without a mail server
 
 Nook works without SMTP. In **Settings → Members**, enter the email, pick the role and create the link, then send
